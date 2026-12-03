@@ -1,5 +1,7 @@
 # BookHelper · 书海人物志
 
+简体中文 | [English](./README_EN.md)
+
 一个轻量、零依赖的本地网页读书伴侣，专为**容易记混人名、理不清人物关系与地理场景**的读者打造。每本书用 **1~2 张清晰的交互总览图**（分区人物关系图 + 定制手绘风场景地图），配合**鼠标悬浮记忆卡**、**防剧透折叠机制**与**个人阅读笔记**，让你边读边查、一目了然。
 
 ---
@@ -59,7 +61,15 @@
 
 ## 作者与许可
 
-- **Author**: [czr27](https://github.com/czr27/)
-- **Email**: [czr27@qq.com](mailto:czr27@qq.com)
-- **GitHub**: https://github.com/czr27/
-- **License**: MIT
+- **作者**：[czr27](https://github.com/czr27)
+- **邮箱**：[czr27@qq.com](mailto:czr27@qq.com)
+- **GitHub**：https://github.com/czr27
+- **开源协议**：[CC BY-NC-SA 4.0](./LICENSE)（署名-非商业性使用-相同方式共享 4.0 国际许可协议，**仅供个人学习与非商业用途，严禁任何商业使用**）
+
+## 支持与赞赏
+
+如果这个项目对你有帮助，欢迎点亮右上角的 **⭐ Star** 支持一下！你的鼓励是持续维护与更新的最大动力。也欢迎通过微信扫码赞赏，请作者喝杯咖啡 ☕：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/czr27/.github/main/assets/wechat-sponsor.jpg" width="200" alt="微信赞赏码" />
+</p>
