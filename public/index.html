@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHelper · 书海人物志</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧书架导航栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" id="brandHome" title="返回书架首页">
+          <div class="brand-emblem">志</div>
+          <div class="brand-text">
+            <div class="brand-title">书海人物志</div>
+            <div class="brand-sub">BookHelper</div>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="折叠侧边栏" aria-label="折叠侧边栏">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-route="shelf" id="navShelf">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>书架索引</span>
+        </button>
+        <button class="nav-item" data-route="admin" id="navAdmin">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>加书与管理</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">
+        <span>藏书目录</span>
+        <div class="sidebar-sort-wrap">
+          <select class="sort-select compact" id="sidebarSortSelect" title="切换书籍排序方式">
+            <option value="custom">自定义</option>
+            <option value="lastVisited">最近看</option>
+            <option value="addedAt">最新加</option>
+          </select>
+          <span class="badge-count" id="sidebarBookCount">0</span>
+        </div>
+      </div>
+
+      <div class="sidebar-books" id="sidebarBookList">
+        <!-- 动态渲染书目 -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-tip">悬浮人名/地名看记忆卡 · 点击可编辑与记笔记</div>
+        <div class="sidebar-author">
+          by <a href="https://github.com/czr27/" target="_blank" rel="noopener">czr27</a> ·
+          <a href="mailto:czr27@qq.com">czr27@qq.com</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-area">
+      <!-- 顶部栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="展开侧边栏">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-title-group" id="topbarTitleGroup">
+            <h1 class="topbar-title" id="topbarTitle">书架索引</h1>
+            <span class="topbar-meta" id="topbarMeta"></span>
+          </div>
+        </div>
+
+        <div class="topbar-center" id="bookViewTabs" hidden>
+          <button class="tab-pill active" data-tab="graph">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/>
+              <line x1="8.5" y1="7.5" x2="10.5" y2="15.5"/><line x1="15.5" y1="7.5" x2="13.5" y2="15.5"/><line x1="9" y1="6" x2="15" y2="6"/>
+            </svg>
+            人物关系图
+          </button>
+          <button class="tab-pill" data-tab="map" id="tabMapBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+              <line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+            </svg>
+            场景与地图
+          </button>
+          <button class="tab-pill" data-tab="roster">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            人物速查表
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="pill-toggle active" id="spoilerGuardBtn" title="防剧透模式：默认隐藏剧透关系与结局">
+            <span class="dot"></span>
+            <span id="spoilerGuardLabel">防剧透：开</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="切换浅色/夜间模式" aria-label="切换主题">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden>
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 视图 1：书架索引 -->
+      <main class="view-container" id="viewShelf">
+        <div class="shelf-hero">
+          <div>
+            <h2 class="serif-heading">我的阅读图谱书架</h2>
+            <p class="muted-text">每本书一两张总览图，悬浮即可唤醒人物与地点记忆，专治读书脸盲与人名混乱。</p>
+          </div>
+          <div class="shelf-actions">
+            <div class="sort-pills" id="shelfSortPills" title="选择排序方式">
+              <button class="sort-pill active" data-sort="custom">自定义（可拖拽）</button>
+              <button class="sort-pill" data-sort="lastVisited">最后访问</button>
+              <button class="sort-pill" data-sort="addedAt">最新添加</button>
+            </div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="shelfSearchInput" placeholder="搜索书名、作者或译本..." />
+            </div>
+            <button class="btn btn-primary" id="shelfAddBookBtn">+ 加新书 / 导入</button>
+          </div>
+        </div>
+        <div class="shelf-grid" id="shelfGrid">
+          <!-- 动态书籍卡片 -->
+        </div>
+      </main>
+
+      <!-- 视图 2：单本书阅读图谱 -->
+      <main class="view-container book-workspace" id="viewBook" hidden>
+        <!-- 子视图 A：人物关系图 -->
+        <section class="canvas-stage" id="subviewGraph">
+          <div class="stage-toolbar">
+            <div class="stage-toolbar-left">
+              <div class="search-box compact">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="graphSearchInput" placeholder="查找人名/原名/别称..." />
+              </div>
+              <div class="faction-pills" id="factionFilterPills"></div>
+            </div>
+            <div class="stage-toolbar-right">
+              <div class="zoom-controls">
+                <button class="icon-btn small" id="graphZoomOut" title="缩小">−</button>
+                <button class="icon-btn small" id="graphZoomReset" title="重置视图">重置</button>
+                <button class="icon-btn small" id="graphZoomIn" title="放大">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-viewport" id="graphViewport">
+            <svg id="graphSvg" width="100%" height="100%"></svg>
+          </div>
+
+          <div class="stage-legend" id="graphLegend">
+            <span class="legend-item"><i class="line family"></i>家族血缘</span>
+            <span class="legend-item"><i class="line marriage"></i>婚姻</span>
+            <span class="legend-item"><i class="line love"></i>情感倾慕</span>
+            <span class="legend-item"><i class="line friend"></i>挚友/盟友</span>
+            <span class="legend-item"><i class="line rival"></i>对立/冲突</span>
+            <span class="legend-item"><i class="line servant"></i>主仆/照料</span>
+          </div>
+        </section>
+
+        <!-- 子视图 B：场景与地图总览 -->
+        <section class="canvas-stage" id="subviewMap" hidden>
+          <div class="stage-toolbar">
+            <div class="stage-toolbar-left">
+              <div class="map-header-info">
+                <span class="map-title-badge" id="mapTitleBadge"></span>
+                <span class="muted-text small-text" id="mapSubtitleText"></span>
+              </div>
+            </div>
+            <div class="stage-toolbar-right">
+              <div class="zoom-controls">
+                <button class="icon-btn small" id="mapZoomOut" title="缩小">−</button>
+                <button class="icon-btn small" id="mapZoomReset" title="重置地图">重置</button>
+                <button class="icon-btn small" id="mapZoomIn" title="放大">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-viewport map-paper" id="mapViewport">
+            <svg id="mapSvg" width="100%" height="100%"></svg>
+          </div>
+
+          <div class="stage-legend">
+            <span class="legend-item"><i class="pin-dot estate"></i>庄园/宅邸</span>
+            <span class="legend-item"><i class="pin-dot city"></i>城镇/都会</span>
+            <span class="legend-item"><i class="pin-dot landmark"></i>地标/街道</span>
+            <span class="legend-item"><i class="pin-dot region"></i>区域/周边</span>
+            <span class="legend-hint">悬浮地点或人名标签查看详情 · 点击固定并跳转</span>
+          </div>
+        </section>
+
+        <!-- 子视图 C：人物速查表 -->
+        <section class="roster-stage" id="subviewRoster" hidden>
+          <div class="roster-header">
+            <div>
+              <h2 class="serif-heading" id="rosterBookTitle">人物速查表</h2>
+              <p class="muted-text" id="rosterReadingTips"></p>
+            </div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="rosterSearchInput" placeholder="按人名、身份或特征筛选..." />
+            </div>
+          </div>
+          <div class="roster-groups" id="rosterGroups"></div>
+        </section>
+
+        <!-- 右侧详情抽屉 -->
+        <aside class="detail-drawer" id="detailDrawer" aria-hidden="true">
+          <div class="drawer-header">
+            <span class="drawer-type-badge" id="drawerTypeBadge">人物</span>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-xs" id="drawerEditBtn" title="修改名称、注释或添加个人笔记">✎ 编辑 / 笔记</button>
+              <button class="icon-btn small" id="drawerCloseBtn" title="关闭详情">✕</button>
+            </div>
+          </div>
+          <div class="drawer-body" id="drawerBody"></div>
+        </aside>
+      </main>
+
+      <!-- 视图 3：加书与管理后台 -->
+      <main class="view-container admin-view" id="viewAdmin" hidden>
+        <div class="admin-header">
+          <div>
+            <h2 class="serif-heading">加书与书库管理</h2>
+            <p class="muted-text">无需配置 API：生成专属提示词发给任意 AI，拿到 JSON 后一键导入即可入库（重名自动编号）。</p>
+          </div>
+          <div class="admin-tabs">
+            <button class="tab-pill active" data-admin-tab="ai-create">生成 AI 提示词 & 一键导入</button>
+            <button class="tab-pill" data-admin-tab="books">书库管理（增删改）</button>
+          </div>
+        </div>
+
+        <!-- Admin Tab 1: 生成外部 AI 提示词 + 一键导入 JSON -->
+        <section class="admin-panel" id="adminPanelAiCreate">
+          <div class="admin-split two-col">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>① 生成外部 AI 提示词（Prompt）</h3>
+                <button type="button" class="btn btn-primary btn-sm" id="btnCopyPrompt">复制提示词</button>
+              </div>
+              <form class="form-stack" id="promptBuilderForm">
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>书名 *</span>
+                    <input type="text" id="aiTitle" placeholder="例如：百年孤独 / 简·爱" />
+                  </label>
+                  <label class="field">
+                    <span>译本 / 译者（选填）</span>
+                    <input type="text" id="aiTranslator" placeholder="例如：范晔译本 / 李美华译本" />
+                  </label>
+                </div>
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>作者（选填）</span>
+                    <input type="text" id="aiAuthor" placeholder="可留空，让 AI 自动补全" />
+                  </label>
+                  <label class="checkbox-field" style="align-self:end;padding-bottom:8px;">
+                    <input type="checkbox" id="aiIncludeMap" checked />
+                    <span>同时生成「场景与地图总览」</span>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>额外要求（选填）</span>
+                  <input type="text" id="aiExtraNotes" placeholder="例如：重点区分同名人；人物控制在 16 个左右；配手绘风地图" />
+                </label>
+                <label class="field">
+                  <span>生成的提示词（复制发给 DeepSeek / ChatGPT / Claude / Kimi 等任意 AI）</span>
+                  <textarea class="code-editor prompt-box" id="generatedPromptBox" readonly></textarea>
+                </label>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>② 一键导入 AI 生成的 JSON</h3>
+                <div class="btn-row">
+                  <label class="btn btn-secondary btn-sm file-upload-btn">
+                    选择 .json 文件
+                    <input type="file" id="importJsonFileInput" accept=".json,application/json,text/plain" hidden />
+                  </label>
+                  <button class="btn btn-primary btn-sm" id="btnImportJson" disabled>一键导入到书架</button>
+                </div>
+              </div>
+              <div class="generated-summary" id="importPreviewBox">
+                在下方粘贴外部 AI 返回的整段回复（支持自动提取 ```json 代码块），或点击右上角选择本地 <code>.json</code> 文件。系统会自动识别书名、译本与人物数；重复导入会自动命名为「书名（2）」「书名（3）」。
+              </div>
+              <textarea class="code-editor" id="importJsonInput" spellcheck="false" placeholder="在此粘贴外部 AI 生成的 JSON 内容..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Tab 2: 书籍管理 -->
+        <section class="admin-panel" id="adminPanelBooks" hidden>
+          <div class="admin-split">
+            <div class="admin-list-col">
+              <div class="panel-card">
+                <div class="panel-card-header">
+                  <h3>已有书籍</h3>
+                  <button class="btn btn-secondary btn-sm" id="btnNewBlankBook">+ 新建模板</button>
+                </div>
+                <div class="admin-book-list" id="adminBookList"></div>
+              </div>
+            </div>
+            <div class="admin-editor-col">
+              <div class="panel-card">
+                <div class="panel-card-header">
+                  <h3 id="editorTitle">选择左侧书籍编辑，或新建模板</h3>
+                  <div class="btn-row">
+                    <button class="btn btn-secondary btn-sm" id="btnCopyEnrichPrompt" disabled>复制 AI 补全提示词</button>
+                    <button class="btn btn-primary btn-sm" id="btnSaveBookJson">保存书籍</button>
+                  </div>
+                </div>
+                <textarea class="code-editor" id="bookJsonEditor" spellcheck="false" placeholder="在此编辑书籍 JSON 数据..."></textarea>
+                <div class="editor-status" id="editorStatus">提示：所有修改会直接保存到本地 data/books/*.json 文件。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 悬浮精简记忆卡 -->
+  <div class="hover-card" id="hoverCard" hidden></div>
+
+  <!-- Toast 提示 -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

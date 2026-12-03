@@ -1,0 +1,11 @@
+# Local private & personal runtime state
+data/config.json
+data/meta.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

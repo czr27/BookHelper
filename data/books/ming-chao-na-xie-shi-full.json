@@ -1,0 +1,1087 @@
+{
+  "id": "ming-chao-na-xie-shi-full",
+  "title": "明朝那些事（全集）",
+  "originalTitle": "",
+  "author": "当年明月",
+  "translator": "",
+  "publisher": "浙江人民出版社 / 中国海关出版社",
+  "themeColor": "#8B261D",
+  "era": "1368–1644 · 大明王朝二百七十六年兴衰史",
+  "summary": "以幽默通俗的现代白话与严谨史料，从放牛娃朱元璋白手起家写起，全景勾勒大明王朝十七位皇帝统治下的宫廷博弈、内阁党争、边疆烽火与思想激荡。全书不仅还原了历史大势的残酷逻辑，更刻画了无数在时代洪流中坚守理想或深陷权谋的鲜活灵魂。",
+  "readingTips": "阅读全书抓住四大阵营即可轻松理清脉络：①大明皇室（建议按“年号”而非本名记皇帝，如嘉靖、万历、崇祯）；②内阁与文臣（从辅政重臣到铁腕改革家与清流圣贤）；③铁血名将（开国勋贵、下西洋统帅、抗倭与辽东守将）；④权阉、劲敌与起义军（司礼监大太监、关外后金政权与晚明农民军）。",
+  "factions": [
+    {
+      "id": "imperial",
+      "name": "大明皇室（紫禁城之主）",
+      "color": "#9B2226",
+      "bg": "rgba(155, 34, 38, 0.07)",
+      "description": "掌管帝国最高权柄的朱氏帝王，性格迥异，或铁血刚毅、或深居修道，深刻塑造着时代走向"
+    },
+    {
+      "id": "cabinet",
+      "name": "内阁与文臣（士大夫精英）",
+      "color": "#1D4E89",
+      "bg": "rgba(29, 78, 137, 0.07)",
+      "description": "科举出身的帝国大脑，在朝堂上推行改革、运筹帷幄、捍卫道统或展开激烈权斗"
+    },
+    {
+      "id": "military",
+      "name": "铁血名将与航海家",
+      "color": "#2D6A4F",
+      "bg": "rgba(45, 106, 79, 0.08)",
+      "description": "驰骋沙场与大洋的军事统帅，从开国定鼎、抗倭御敌到镇守辽东，用鲜血守卫大明疆土"
+    },
+    {
+      "id": "adversaries",
+      "name": "权阉、劲敌与起义军",
+      "color": "#5A189A",
+      "bg": "rgba(90, 24, 154, 0.07)",
+      "description": "游走于体制暗面的司礼监权宦，以及崛起于关外与陕北、最终改写中原格局的强悍对手"
+    }
+  ],
+  "characters": [
+    {
+      "id": "zhu-yuanzhang",
+      "name": "朱元璋",
+      "shortName": "朱元璋",
+      "originalName": "",
+      "aliases": [
+        "朱重八",
+        "朱国瑞",
+        "洪武帝",
+        "明太祖"
+      ],
+      "faction": "imperial",
+      "role": "明朝开国皇帝",
+      "importance": 3,
+      "memoryHook": "从要饭的放牛娃与游方和尚起步，凭钢铁意志白手起家的传奇帝王。",
+      "bio": "出身濠州钟离贫苦农家，早年历经瘟疫丧亲与流浪乞讨，后投身红巾军。他极具军事与政治天赋，行事果决严厉，对贪官污吏痛恨至极，一手建立起大明王朝的制度根基。",
+      "spoiler": "晚年为替皇太孙朱允炆扫清障碍，借胡惟庸案、蓝玉案大杀开国功臣，废除延续千年的丞相制度，集皇权于一身，也埋下了藩王坐大的隐患。",
+      "locations": [
+        "fengyang",
+        "nanjing"
+      ],
+      "pos": {
+        "x": 14,
+        "y": 18
+      }
+    },
+    {
+      "id": "zhu-yunwen",
+      "name": "朱允炆",
+      "shortName": "建文帝",
+      "originalName": "",
+      "aliases": [
+        "建文帝",
+        "明惠宗"
+      ],
+      "faction": "imperial",
+      "role": "宽仁儒雅的皇太孙",
+      "importance": 2,
+      "memoryHook": "性格温和仁厚、深受儒家礼教熏陶的年轻皇帝，却要面对手握重兵的叔叔们。",
+      "bio": "朱元璋嫡长子朱标之子，自幼孝顺宽厚，深得祖父喜爱。登基后重用齐泰、黄子澄等书生谋士，试图以仁政缓和洪武朝的严酷氛围，并着手解决藩王尾大不掉的问题。",
+      "spoiler": "因削藩操之过急且用人不当，逼反了实力最强的燕王朱棣；靖难之役历时三年，最终南京城破，朱允炆在皇宫大火中下落不明，成为明史第一大悬案。",
+      "locations": [
+        "nanjing"
+      ],
+      "pos": {
+        "x": 26,
+        "y": 16
+      }
+    },
+    {
+      "id": "zhu-di",
+      "name": "朱棣",
+      "shortName": "朱棣",
+      "originalName": "",
+      "aliases": [
+        "燕王",
+        "永乐帝",
+        "明成祖"
+      ],
+      "faction": "imperial",
+      "role": "镇守北平的军事强人",
+      "importance": 3,
+      "memoryHook": "朱元璋第四子，常年驻守北疆、雄才大略且野心勃勃的铁血藩王。",
+      "bio": "自幼受父皇器重，被封为燕王镇守北平，屡次率军北伐蒙古，深谙兵法且精力充沛。他性格刚烈果敢，极具帝王气魄，在众多藩王中实力与威望最为突出。",
+      "spoiler": "发动“靖难之役”夺取侄子皇位，迁都北京以“天子守国门”；在位期间派郑和下西洋、编修《永乐大典》、五征漠北，开创永乐盛世，但也在登基初期残酷清洗建文旧臣（如诛方孝孺十族）。",
+      "locations": [
+        "nanjing",
+        "beijing"
+      ],
+      "pos": {
+        "x": 39,
+        "y": 18
+      }
+    },
+    {
+      "id": "zhu-qizhen",
+      "name": "朱祁镇",
+      "shortName": "朱祁镇",
+      "originalName": "",
+      "aliases": [
+        "正统帝",
+        "天顺帝",
+        "明英宗"
+      ],
+      "faction": "imperial",
+      "role": "九岁登基的少年天子",
+      "importance": 2,
+      "memoryHook": "心地不坏、待人宽厚，却极易轻信身边近侍的温和皇帝。",
+      "bio": "明宣宗长子，九岁即位，初期在“三杨”等贤臣辅佐下朝政平稳。他性格随和，私德颇佳，但缺乏政治决断力，在亲政后格外宠信司礼监太监王振。",
+      "spoiler": "受王振怂恿御驾亲征瓦剌，酿成“土木堡之变”并沦为俘虏；归国后被弟弟景泰帝软禁南宫七年，后借“夺门之变”复辟，却听信谗言冤杀了救国功臣于谦。",
+      "locations": [
+        "beijing",
+        "tumu"
+      ],
+      "pos": {
+        "x": 15,
+        "y": 32
+      }
+    },
+    {
+      "id": "zhu-houzhao",
+      "name": "朱厚照",
+      "shortName": "正德帝",
+      "originalName": "",
+      "aliases": [
+        "正德帝",
+        "明武宗",
+        "朱寿"
+      ],
+      "faction": "imperial",
+      "role": "叛逆爱玩的顽童皇帝",
+      "importance": 2,
+      "memoryHook": "讨厌礼教束缚、自封“威武大将军朱寿”，满脑子奇思妙想的叛逆天子。",
+      "bio": "明孝宗独子，天资聪颖却极其厌恶枯燥的朝堂礼仪与文官说教。他喜爱骑射、动物与微服私访，修建豹房居住，常与以刘瑾为首的“八虎”太监混在一起。",
+      "spoiler": "虽被文官视为荒唐，却在应州大捷中亲自上阵击退蒙古小王子；后因南巡落水染病，年仅三十一岁无嗣而终，导致皇位由旁支堂弟朱厚熜继承。",
+      "locations": [
+        "beijing",
+        "nanjing"
+      ],
+      "pos": {
+        "x": 28,
+        "y": 31
+      }
+    },
+    {
+      "id": "zhu-houcong",
+      "name": "朱厚熜",
+      "shortName": "嘉靖帝",
+      "originalName": "",
+      "aliases": [
+        "嘉靖帝",
+        "明世宗"
+      ],
+      "faction": "imperial",
+      "role": "旁支入继的权谋帝王",
+      "importance": 3,
+      "memoryHook": "十四岁从湖广进京继位，却凭惊人权谋将满朝老臣玩弄于股掌之间的帝王。",
+      "bio": "本是兴献王之子，因明武宗无嗣而被内阁迎立为帝。他天资极高、心思深沉，精于权术平衡，执政后期沉迷修道炼丹，长期居于西苑却牢牢掌控着朝局。",
+      "spoiler": "在“大礼议”之争中彻底击垮杨廷和为首的文官集团；后期长期不上朝，任用严嵩与徐阶相互制衡，直至临终前才因海瑞上《治安疏》而震怒醒悟。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 41,
+        "y": 32
+      }
+    },
+    {
+      "id": "zhu-yijun",
+      "name": "朱翊钧",
+      "shortName": "万历帝",
+      "originalName": "",
+      "aliases": [
+        "万历帝",
+        "明神宗"
+      ],
+      "faction": "imperial",
+      "role": "十岁继位的帝国之主",
+      "importance": 2,
+      "memoryHook": "幼年勤勉好学，被首辅张居正严格管教的少年天子。",
+      "bio": "明穆宗之子，十岁登基，在母亲李太后与帝师张居正的严厉督导下成长。他聪慧敏感，登基初期颇有励精图治之象，对天下大事充满热忱。",
+      "spoiler": "亲政后因对张居正长期压制的逆反心理，对其进行抄家清算；此后因“国本之争”与文官集团彻底决裂，创下近三十年不上朝的纪录，虽发动万历三大征获胜，却也让大明由盛转衰。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 21,
+        "y": 45
+      }
+    },
+    {
+      "id": "zhu-youjian",
+      "name": "朱由检",
+      "shortName": "崇祯帝",
+      "originalName": "",
+      "aliases": [
+        "信王",
+        "崇祯帝",
+        "明思宗"
+      ],
+      "faction": "imperial",
+      "role": "临危受命的年轻君主",
+      "importance": 3,
+      "memoryHook": "勤俭克己、夙兴夜寐，一心想中兴大明的焦灼皇帝。",
+      "bio": "原为信王，十七岁兄终弟及继承皇位。他生活极度节俭，批阅奏章常至深夜，痛恨贪腐与阉党，渴望以雷霆手段挽救内忧外患的帝国。",
+      "spoiler": "登基后迅速剪除魏忠贤阉党，但生性多疑刚愎，十七年间频繁更换内阁首辅与边疆统帅，自毁长城冤杀袁崇焕，最终在李自成攻破北京城时自缢于煤山，大明覆亡。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 36,
+        "y": 45
+      }
+    },
+    {
+      "id": "liu-ji",
+      "name": "刘基",
+      "shortName": "刘伯温",
+      "originalName": "",
+      "aliases": [
+        "刘伯温",
+        "诚意伯"
+      ],
+      "faction": "cabinet",
+      "role": "明朝开国第一谋士",
+      "importance": 2,
+      "memoryHook": "通晓天文兵法、深谋远虑，被后世神化为“三分天下诸葛亮，一统江山刘伯温”。",
+      "bio": "浙江青田人，元末进士，因不满元廷腐败隐居青田，后受朱元璋诚意邀请出山辅佐。他极富战略眼光，主张先灭强敌陈友谅、再取张士诚，为明朝统一奠定蓝图。",
+      "spoiler": "明朝建立后因看透朱元璋猜忌之心，主动辞官归隐；却仍卷入与胡惟庸的党争，晚年忧愤成疾，在服下胡惟庸派御医送来的汤药后不久病逝。",
+      "locations": [
+        "nanjing",
+        "jiangnan"
+      ],
+      "pos": {
+        "x": 57,
+        "y": 17
+      }
+    },
+    {
+      "id": "yu-qian",
+      "name": "于谦",
+      "shortName": "于谦",
+      "originalName": "",
+      "aliases": [
+        "于廷益",
+        "于忠肃"
+      ],
+      "faction": "cabinet",
+      "role": "清廉刚直的兵部侍郎",
+      "importance": 3,
+      "memoryHook": "写下“粉骨碎身浑不怕，要留清白在人间”的铁骨清官。",
+      "bio": "浙江钱塘人，自幼以文天祥为榜样，为官清正廉明，赴京办事从不贿赂权贵。他兼具文人风骨与卓越的军事组织才能，在朝野享有极高声望。",
+      "spoiler": "在土木堡之变后力排南迁之议，拥立景泰帝，亲自指挥北京保卫战击退瓦剌大军，挽救大明于危亡；却在明英宗复辟后以“谋逆”罪名被冤杀，抄家时家中竟无余财。",
+      "locations": [
+        "beijing",
+        "tumu"
+      ],
+      "pos": {
+        "x": 70,
+        "y": 16
+      }
+    },
+    {
+      "id": "wang-shouren",
+      "name": "王守仁",
+      "shortName": "王阳明",
+      "originalName": "",
+      "aliases": [
+        "王阳明",
+        "王伯安",
+        "阳明先生"
+      ],
+      "faction": "cabinet",
+      "role": "特立独行的文官与思想家",
+      "importance": 3,
+      "memoryHook": "少年时便立志做“圣贤”、对着竹子格物七天病倒的奇才。",
+      "bio": "出身状元世家，自幼聪颖叛逆，好谈兵法与佛道。进入仕途后因刚直不阿得罪权宦刘瑾，被贬往偏远的贵州龙场，在绝境中探寻人生与宇宙的终极答案。",
+      "spoiler": "在贵州龙场悟道创立“心学”（致良知、知行合一），后以文官之身用兵如神，平定江西匪患并在极短时间内生擒造反的宁王朱宸濠，成为明代唯一立德、立功、立言“三不朽”的圣人。",
+      "locations": [
+        "guizhou",
+        "nanchang",
+        "jiangnan"
+      ],
+      "pos": {
+        "x": 84,
+        "y": 17
+      }
+    },
+    {
+      "id": "yan-song",
+      "name": "严嵩",
+      "shortName": "严嵩",
+      "originalName": "",
+      "aliases": [
+        "严惟中",
+        "严介溪"
+      ],
+      "faction": "cabinet",
+      "role": "擅长撰写青词的内阁老臣",
+      "importance": 2,
+      "memoryHook": "忍辱负重二十年才步入权力核心，深谙帝王心思的政坛老手。",
+      "bio": "早年曾是清流才子，步入晚年后逐渐转向迎合嘉靖帝修道癖好，以文采斐然的“青词”深得圣心。他城府极深，行事圆滑老练，在朝堂上结党营私。",
+      "spoiler": "独揽内阁大权近二十年，纵容其子严世蕃卖官鬻爵、迫害忠良，最终在徐阶长达十余年的隐忍反击下彻底倒台，被削籍抄家，晚年寄食墓舍凄惨病死。",
+      "locations": [
+        "beijing",
+        "nanchang"
+      ],
+      "pos": {
+        "x": 58,
+        "y": 31
+      }
+    },
+    {
+      "id": "xu-jie",
+      "name": "徐阶",
+      "shortName": "徐阶",
+      "originalName": "",
+      "aliases": [
+        "徐子升",
+        "徐少湖"
+      ],
+      "faction": "cabinet",
+      "role": "深藏不露的内阁次辅",
+      "importance": 2,
+      "memoryHook": "面对政敌打压始终笑脸相迎、能忍常人所不能忍的顶级权谋家。",
+      "bio": "探花出身，早年曾因直言敢谏遭贬谪，此后彻底收敛锋芒，改走温和隐忍路线。他学识渊博、心思缜密，在嘉靖朝复杂的政治漩涡中步步为营。",
+      "spoiler": "在严嵩手下隐忍十余年，甚至不惜联姻示弱，最终精准抓住嘉靖帝心理变化一击扳倒严氏父子，出任首辅并提拔了张居正等一代名臣，重整朝纲。",
+      "locations": [
+        "beijing",
+        "jiangnan"
+      ],
+      "pos": {
+        "x": 71,
+        "y": 31
+      }
+    },
+    {
+      "id": "hai-rui",
+      "name": "海瑞",
+      "shortName": "海瑞",
+      "originalName": "",
+      "aliases": [
+        "海刚峰",
+        "海青天"
+      ],
+      "faction": "cabinet",
+      "role": "刚正不阿的底层清官",
+      "importance": 2,
+      "memoryHook": "买好棺材、遣散家仆，敢把大明皇帝骂得狗血淋头的道德圣人。",
+      "bio": "海南琼山人，举人出身，一生严守儒家教条，生活清苦到给母亲过寿才舍得买二斤肉。他不通官场潜规则，只认《大明律》与天下公理，令贪官豪强闻风丧胆。",
+      "spoiler": "冒死向嘉靖帝呈上《治安疏》痛陈时弊，下狱待死却因嘉靖驾崩获释；后巡抚应天严厉打击江南兼并土地的乡绅（包括曾救过他的徐阶家族），终因过于耿直难容于官场，去世时仅余几两碎银。",
+      "locations": [
+        "beijing",
+        "jiangnan"
+      ],
+      "pos": {
+        "x": 85,
+        "y": 31
+      }
+    },
+    {
+      "id": "zhang-juzheng",
+      "name": "张居正",
+      "shortName": "张居正",
+      "originalName": "",
+      "aliases": [
+        "张叔大",
+        "张太岳",
+        "张江陵"
+      ],
+      "faction": "cabinet",
+      "role": "才华横溢的帝师与改革家",
+      "importance": 3,
+      "memoryHook": "少年神童出身，立志用铁腕手腕拯救积弊深重帝国的顶级政治家。",
+      "bio": "荆州才子，十二岁中秀才，步入官场后跟随徐阶历练，深谙官场规则与治国方略。他做事雷厉风行，既极具政治理想，又懂得灵活运用权术来推动目标。",
+      "spoiler": "出任万历朝首辅后联合太监冯保独掌大权十年，推行“考成法”与“一条鞭法”使国库充盈，开创万历中兴；但因强硬专权得罪清流与皇室，死后惨遭万历帝清算抄家。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 65,
+        "y": 45
+      }
+    },
+    {
+      "id": "gao-gong",
+      "name": "高拱",
+      "shortName": "高拱",
+      "originalName": "",
+      "aliases": [
+        "高肃卿",
+        "高中玄"
+      ],
+      "faction": "cabinet",
+      "role": "脾气火爆的内阁首辅",
+      "importance": 1,
+      "memoryHook": "才干卓绝、直来直去，连皇帝和太监都敢当面顶撞的硬脾气宰相。",
+      "bio": "隆庆帝潜邸旧臣，极富政治与军事眼光，主张开放海禁、促成与蒙古俺答汗的“隆庆和议”。他与张居正早年亦师亦友，但性格过于刚烈急躁。",
+      "spoiler": "在隆庆帝驾崩后因试图剪除司礼监太监冯保，反被冯保与张居正联手发动政变逐出朝堂，黯然回乡，目睹昔日盟友走上权力巅峰。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 80,
+        "y": 45
+      }
+    },
+    {
+      "id": "xu-da",
+      "name": "徐达",
+      "shortName": "徐达",
+      "originalName": "",
+      "aliases": [
+        "徐天德",
+        "魏国公",
+        "中山王"
+      ],
+      "faction": "military",
+      "role": "明朝开国第一名将",
+      "importance": 2,
+      "memoryHook": "朱元璋的发小与左膀右臂，沉稳谨慎、用兵滴水不漏的常胜将军。",
+      "bio": "出身濠州农家，自幼与朱元璋相识，追随其南征北战。他治军严明，攻克城池从不滥杀无辜，既能统领千军万马决胜千里，在功成名就后依然保持谦逊低调。",
+      "spoiler": "率军北伐攻克元大都，彻底推翻元朝在中原的统治；在朱元璋大杀功臣的洪武朝，凭借极高的政治智慧与谨小慎微得以善终，其长女嫁给了燕王朱棣成为仁孝文皇后。",
+      "locations": [
+        "fengyang",
+        "nanjing",
+        "beijing"
+      ],
+      "pos": {
+        "x": 14,
+        "y": 61
+      }
+    },
+    {
+      "id": "zheng-he",
+      "name": "郑和",
+      "shortName": "郑和",
+      "originalName": "",
+      "aliases": [
+        "马和",
+        "三保太监"
+      ],
+      "faction": "military",
+      "role": "永乐朝大航海统帅",
+      "importance": 2,
+      "memoryHook": "身材魁梧、精通兵法与外交，率领世界最庞大宝船舰队扬帆远航的传奇人物。",
+      "bio": "原姓马，云南回族出身，早年入燕王府侍奉朱棣，在靖难之役中立下赫赫战功。他兼具非凡的组织才能、航海勇气与外交手腕，深得永乐帝信任。",
+      "spoiler": "受命率领两万余人七下西洋，最远抵达东非沿岸与红海，宣扬大明国威并建立朝贡体系；第七次下西洋归途中病逝于古里，葬于大海。",
+      "locations": [
+        "nanjing",
+        "jiangnan"
+      ],
+      "pos": {
+        "x": 28,
+        "y": 60
+      }
+    },
+    {
+      "id": "hu-zongxian",
+      "name": "胡宗宪",
+      "shortName": "胡宗宪",
+      "originalName": "",
+      "aliases": [
+        "胡汝贞",
+        "胡梅林"
+      ],
+      "faction": "military",
+      "role": "统筹东南抗倭的浙直总督",
+      "importance": 2,
+      "memoryHook": "为了搞钱搞兵打倭寇，不惜忍辱依附严党、背负骂名的实干政治家。",
+      "bio": "安徽绩溪人，精通权谋与兵���，在东南倭患最猖獗时临危受命。他深知光靠清谈无法御敌，因此不拘一格提拔了戚继光、俞大猷等抗倭名将，并善用离间计瓦解海盗集团。",
+      "spoiler": "成功诱捕倭寇头目汪直、平定东南大局；却因早年依附严嵩父子，在严党倒台后遭政敌反复弹劾，最终含冤死于狱中。",
+      "locations": [
+        "jiangnan",
+        "beijing"
+      ],
+      "pos": {
+        "x": 42,
+        "y": 62
+      }
+    },
+    {
+      "id": "qi-jiguang",
+      "name": "戚继光",
+      "shortName": "戚继光",
+      "originalName": "",
+      "aliases": [
+        "戚元敬",
+        "戚南塘",
+        "戚少保"
+      ],
+      "faction": "military",
+      "role": "镇守东南沿海的抗倭名将",
+      "importance": 3,
+      "memoryHook": "写下“封侯非我意，但愿海波平”，发明鸳鸯阵的军事奇才。",
+      "bio": "出身将门世家，面对东南沿海肆虐的倭寇，他发现传统明军腐朽不堪，遂在浙江义乌招募矿工与农民，打造出纪律严明、配合默契的“戚家军”。",
+      "spoiler": "率戚家军百战百胜，基本肃清东南倭患；后调任蓟州镇守长城十六年，令蒙古骑兵不敢南下，晚年因靠山张居正倒台而遭政敌排挤，被免职回乡郁郁而终。",
+      "locations": [
+        "jiangnan",
+        "beijing"
+      ],
+      "pos": {
+        "x": 16,
+        "y": 77
+      }
+    },
+    {
+      "id": "li-rusong",
+      "name": "李如松",
+      "shortName": "李如松",
+      "originalName": "",
+      "aliases": [
+        "李子茂",
+        "李提督"
+      ],
+      "faction": "military",
+      "role": "辽东将门虎子",
+      "importance": 1,
+      "memoryHook": "脾气暴躁、傲气冲天，却在战场上悍不畏死的晚明铁血骑兵统帅。",
+      "bio": "辽东总兵李成梁长子，出身显赫军事世家，自幼精通骑射与兵法。他性格狂傲不羁，瞧不起酸腐文官，但每逢大战总是身先士卒。",
+      "spoiler": "在万历三大征中接连平定宁夏叛乱，并率明军跨过鸭绿江在平壤大捷中重创日军精锐，迫使丰臣秀吉撤军；后在辽东追击蒙古骑兵时中伏阵亡。",
+      "locations": [
+        "shanhaiguan",
+        "beijing"
+      ],
+      "pos": {
+        "x": 30,
+        "y": 82
+      }
+    },
+    {
+      "id": "yuan-chonghuan",
+      "name": "袁崇焕",
+      "shortName": "袁崇焕",
+      "originalName": "",
+      "aliases": [
+        "袁元素",
+        "袁督师"
+      ],
+      "faction": "military",
+      "role": "弃文从武的辽东守将",
+      "importance": 3,
+      "memoryHook": "一介进士书生，却敢在辽东危局时单骑出关巡视边防的铁血硬汉。",
+      "bio": "广东东莞人，进士出身却痴迷兵法。在关外明军节节败退之际，他主动请缨驻守孤城宁远，凭坚城大炮构筑防线，以过人胆略与毅力硬扛强敌。",
+      "spoiler": "在宁远大捷中用红夷大炮重创努尔哈赤，后受崇祯帝重用承诺“五年复辽”；却因擅杀毛文龙及皇太极绕道奇袭北京中了反间计，最终被崇祯帝以通敌罪凌迟处死。",
+      "locations": [
+        "shanhaiguan",
+        "beijing"
+      ],
+      "pos": {
+        "x": 43,
+        "y": 78
+      }
+    },
+    {
+      "id": "liu-jin",
+      "name": "刘瑾",
+      "shortName": "刘瑾",
+      "originalName": "",
+      "aliases": [
+        "立皇帝"
+      ],
+      "faction": "adversaries",
+      "role": "正德朝司礼监权阉",
+      "importance": 1,
+      "memoryHook": "陪正德帝玩乐起家的“八虎”之首，趁皇帝贪玩大权独揽的贪婪太监。",
+      "bio": "早年侍奉太子朱厚照，极尽阿谀讨好之能事。正德帝登基后，他掌管司礼监与东西厂，借机打压正直文官（包括贬谪王阳明），大肆索贿聚敛财富。",
+      "spoiler": "因贪婪跋扈引起朝野公愤，最终被同党张永与杨一清联手告发谋反，被正德帝下令凌迟处死，抄家所得黄金白银竟富可敌国。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 58,
+        "y": 61
+      }
+    },
+    {
+      "id": "wei-zhongxian",
+      "name": "魏忠贤",
+      "shortName": "魏忠贤",
+      "originalName": "",
+      "aliases": [
+        "魏进忠",
+        "九千岁"
+      ],
+      "faction": "adversaries",
+      "role": "天启朝东厂与司礼监权阉",
+      "importance": 2,
+      "memoryHook": "目不识丁的赌徒自宫入宫，却凭察言观色一步步爬上权力巅峰。",
+      "bio": "早年在河北肃宁混迹市井，入宫后极尽阿谀奉承之能事，结交客氏并深得喜爱木工的天启帝信任。他虽不识字，却极懂笼络人心与排除异己。",
+      "spoiler": "天启年间号称“九千岁”，残酷迫害杨涟、左光斗等东林党人，令朝政彻底腐败；崇祯帝继位后迅速失势，在流放途中自缢身亡。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 72,
+        "y": 60
+      }
+    },
+    {
+      "id": "nurhaci",
+      "name": "努尔哈赤",
+      "shortName": "努尔哈赤",
+      "originalName": "Nurhaci",
+      "aliases": [
+        "清太祖",
+        "天命汗"
+      ],
+      "faction": "adversaries",
+      "role": "建州女真部落首领",
+      "importance": 3,
+      "memoryHook": "凭父祖遗留的“十三副铠甲”起兵，在白山黑水间崛起的枭雄。",
+      "bio": "早年曾归附明朝辽东总兵李成梁，熟读《三国演义》，精通汉人文化与军事谋略。他性格坚忍凶悍，创立八旗制度，将分散的女真各部整合成一支极具战斗力的铁军。",
+      "spoiler": "以“七大恨”誓师反明，建立后金政权，在萨尔浒之战中以少胜多彻底击溃明军主力，夺取辽东大片土地；但在宁远城下惨败于袁崇焕的红夷大炮，不久后忧愤病逝。",
+      "locations": [
+        "shenyang",
+        "shanhaiguan"
+      ],
+      "pos": {
+        "x": 86,
+        "y": 62
+      }
+    },
+    {
+      "id": "hong-taiji",
+      "name": "皇太极",
+      "shortName": "皇太极",
+      "originalName": "Hong Taiji",
+      "aliases": [
+        "清太宗",
+        "天聪汗"
+      ],
+      "faction": "adversaries",
+      "role": "后金（清）第二代大汗",
+      "importance": 2,
+      "memoryHook": "比父亲更具政治远见、深谙攻心计与汉化改革的顶级战略家。",
+      "bio": "努尔哈赤第八子，智勇双全，不仅擅长骑兵突袭，更懂得重用汉人降臣、完善国家制度。他在继位后迅速稳住阵脚，成为晚明最可怕的战略对手。",
+      "spoiler": "绕道蒙古奇袭北京并用反间计借崇祯之手除掉袁崇焕；改国号为“大清”，在松锦大战中彻底歼灭明朝关外主力，为清军入关铺平道路。",
+      "locations": [
+        "shenyang",
+        "shanhaiguan",
+        "beijing"
+      ],
+      "pos": {
+        "x": 82,
+        "y": 79
+      }
+    },
+    {
+      "id": "li-zicheng",
+      "name": "李自成",
+      "shortName": "李自成",
+      "originalName": "",
+      "aliases": [
+        "闯王",
+        "李鸿基"
+      ],
+      "faction": "adversaries",
+      "role": "陕北起义军首领",
+      "importance": 2,
+      "memoryHook": "因朝廷裁撤驿站失业的驿卒，在灾荒与战火中掀翻大明江山的闯王。",
+      "bio": "陕西米脂人，本是银川驿站一名普通驿卒，因晚明陕北大旱与朝廷裁驿走投无路，遂投身农民起义。他吃苦耐劳、屡败屡战，最终整合各路义军打出“均田免赋”的旗号。",
+      "spoiler": "在西安建立大顺政权后挥师北上，于1644年攻破北京逼死崇祯帝；但入京后军纪涣散，在山海关一片石之战中惨败于吴三桂与清军联军，最终败走湖北九宫山遇害。",
+      "locations": [
+        "xian",
+        "beijing",
+        "shanhaiguan"
+      ],
+      "pos": {
+        "x": 64,
+        "y": 80
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "zhu-yuanzhang",
+      "to": "zhu-yunwen",
+      "label": "祖孙与传位",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-yuanzhang",
+      "to": "zhu-di",
+      "label": "父子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-di",
+      "to": "zhu-yunwen",
+      "label": "叔侄/靖难夺位",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "zhu-yuanzhang",
+      "to": "xu-da",
+      "label": "发小与君臣",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-yuanzhang",
+      "to": "liu-ji",
+      "label": "君臣与谋主",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-di",
+      "to": "xu-da",
+      "label": "翁婿",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-di",
+      "to": "zheng-he",
+      "label": "君臣/下西洋",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-qizhen",
+      "to": "yu-qian",
+      "label": "君臣反目",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "zhu-houzhao",
+      "to": "liu-jin",
+      "label": "宠信与诛杀",
+      "type": "servant",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "wang-shouren",
+      "to": "liu-jin",
+      "label": "贬谪结怨",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-houcong",
+      "to": "yan-song",
+      "label": "君臣利用",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-houcong",
+      "to": "hai-rui",
+      "label": "死谏与震怒",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "yan-song",
+      "to": "xu-jie",
+      "label": "隐忍与死敌",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "yan-song",
+      "to": "hu-zongxian",
+      "label": "依附与提拔",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "hu-zongxian",
+      "to": "qi-jiguang",
+      "label": "伯乐与抗倭",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "xu-jie",
+      "to": "zhang-juzheng",
+      "label": "师徒与提携",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhang-juzheng",
+      "to": "gao-gong",
+      "label": "由友反目",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "zhu-yijun",
+      "to": "zhang-juzheng",
+      "label": "帝师与清算",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "zhang-juzheng",
+      "to": "qi-jiguang",
+      "label": "信任与重用",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zhu-youjian",
+      "to": "wei-zhongxian",
+      "label": "铲除阉党",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "zhu-youjian",
+      "to": "yuan-chonghuan",
+      "label": "重用与冤杀",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "yuan-chonghuan",
+      "to": "nurhaci",
+      "label": "宁远死敌",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "nurhaci",
+      "to": "hong-taiji",
+      "label": "父子与继位",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "hong-taiji",
+      "to": "yuan-chonghuan",
+      "label": "反间计对手",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "li-zicheng",
+      "to": "zhu-youjian",
+      "label": "攻破北京",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    }
+  ],
+  "map": {
+    "title": "大明两京十三省 · 核心地理总览",
+    "subtitle": "北抵长城辽东 · 南控江南海疆 · 贯通大运河与二百七十六年风云轨迹",
+    "viewBox": "0 0 1000 620",
+    "backgroundSvg": "<defs><linearGradient id='eastSea' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#3A6B8C' stop-opacity='0.06'/><stop offset='100%' stop-color='#2A5470' stop-opacity='0.22'/></linearGradient><linearGradient id='jiangnanGlow' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#2D6A4F' stop-opacity='0.14'/><stop offset='100%' stop-color='#2D6A4F' stop-opacity='0.03'/></linearGradient><linearGradient id='liaodongGlow' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#5A189A' stop-opacity='0.14'/><stop offset='100%' stop-color='#5A189A' stop-opacity='0.03'/></linearGradient><linearGradient id='capitalGlow' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#9B2226' stop-opacity='0.14'/><stop offset='100%' stop-color='#9B2226' stop-opacity='0.03'/></linearGradient></defs><rect x='18' y='18' width='964' height='584' rx='18' fill='none' stroke='var(--border-strong)' stroke-width='1.5' opacity='0.75'/><rect x='25' y='25' width='950' height='570' rx='14' fill='none' stroke='var(--border)' stroke-width='0.9' stroke-dasharray='6 4'/><path d='M 760 200 Q 720 225 745 255 Q 815 270 790 320 Q 825 380 865 440 Q 830 510 740 580 L 970 580 L 970 180 Q 880 185 830 225 Q 785 215 760 200 Z' fill='url(#eastSea)'/><text x='895' y='315' font-family='serif' font-size='13' fill='#2A5470' opacity='0.65' letter-spacing='3'>东海</text><text x='740' y='242' font-family='serif' font-size='11' fill='#2A5470' opacity='0.6' letter-spacing='2'>渤海</text><path d='M 730 95 Q 850 75 935 120 Q 945 185 855 195 Q 765 185 730 95 Z' fill='url(#liaodongGlow)' stroke='#5A189A' stroke-opacity='0.28' stroke-width='1.2' stroke-dasharray='4 4'/><text x='800' y='96' font-family='serif' font-size='11.5' fill='#5A189A' opacity='0.72' letter-spacing='2'>关外 · 辽东女真</text><path d='M 460 120 Q 570 105 665 155 Q 675 230 570 240 Q 475 220 460 120 Z' fill='url(#capitalGlow)' stroke='#9B2226' stroke-opacity='0.25' stroke-width='1.2' stroke-dasharray='4 4'/><path d='M 635 350 Q 765 340 830 430 Q 835 520 715 520 Q 625 480 635 350 Z' fill='url(#jiangnanGlow)' stroke='#2D6A4F' stroke-opacity='0.28' stroke-width='1.2' stroke-dasharray='4 4'/><text x='695' y='508' font-family='serif' font-size='11.5' fill='#2D6A4F' opacity='0.72' letter-spacing='2'>江南财赋与抗倭前线</text><path d='M 170 215 Q 270 190 365 215 Q 430 235 450 285 Q 540 290 620 275 Q 690 265 735 245' fill='none' stroke='#C48A3A' stroke-width='4.5' stroke-linecap='round' opacity='0.32'/><path d='M 170 215 Q 270 190 365 215 Q 430 235 450 285 Q 540 290 620 275 Q 690 265 735 245' fill='none' stroke='#B57622' stroke-width='1.4' stroke-dasharray='7 4' opacity='0.6'/><text x='465' y='273' font-family='serif' font-size='11.5' fill='#9E651C' opacity='0.8'>黄河</text><path d='M 135 425 Q 250 450 375 415 Q 485 385 575 400 Q 675 395 795 365' fill='none' stroke='#4A80A4' stroke-width='5' stroke-linecap='round' opacity='0.32'/><path d='M 135 425 Q 250 450 375 415 Q 485 385 575 400 Q 675 395 795 365' fill='none' stroke='#3A6B8C' stroke-width='1.5' stroke-dasharray='9 5' opacity='0.6'/><text x='425' y='392' font-family='serif' font-size='11.5' fill='#3A6B8C' opacity='0.8'>长江</text><path d='M 185 170 Q 335 160 495 145 Q 560 155 610 165 Q 685 165 755 155' fill='none' stroke='#6B4E3D' stroke-width='3.2' stroke-dasharray='8 4' opacity='0.58'/><path d='M 185 170 Q 335 160 495 145 Q 560 155 610 165 Q 685 165 755 155' fill='none' stroke='#FBF8F2' stroke-width='1' stroke-dasharray='3 9' opacity='0.9'/><text x='360' y='148' font-family='serif' font-size='11' fill='#6B4E3D' opacity='0.78' letter-spacing='2'>万里长城防线</text><path d='M 610 185 Q 645 265 655 320 Q 675 355 695 385 Q 735 425 780 465' fill='none' stroke='#55483F' stroke-width='2.4' stroke-dasharray='5 5' opacity='0.5'/><text x='662' y='282' font-family='serif' font-size='11' fill='var(--text-muted)' transform='rotate(72 662 282)'>京杭大运河</text><path d='M 355 275 Q 480 230 610 185' fill='none' stroke='#8B261D' stroke-width='1.6' stroke-dasharray='4 5' opacity='0.45'/><path d='M 265 495 Q 410 475 555 455 Q 625 420 695 385' fill='none' stroke='#1D4E89' stroke-width='1.5' stroke-dasharray='4 5' opacity='0.4'/><g transform='translate(918, 535)' opacity='0.65'><circle r='26' fill='none' stroke='var(--text-muted)' stroke-width='1.2'/><circle r='21' fill='none' stroke='var(--text-muted)' stroke-width='0.6' stroke-dasharray='2 2'/><path d='M 0 -22 L 5 0 L 0 22 L -5 0 Z' fill='var(--text-muted)'/><path d='M -22 0 L 0 -5 L 22 0 L 0 5 Z' fill='var(--text-muted)' opacity='0.45'/><text x='0' y='-30' text-anchor='middle' font-family='serif' font-size='11' fill='var(--text-muted)'>北 N</text></g><g transform='translate(55, 68)' opacity='0.82'><text x='0' y='0' font-family='serif' font-size='19' font-weight='700' fill='var(--text-main)'>大明王朝 · 核心地理与风云图</text><text x='0' y='20' font-size='11.5' fill='var(--text-muted)'>两京一十三省 · 北拒草原与后金，南通海疆与财赋</text></g>",
+    "locations": [
+      {
+        "id": "beijing",
+        "name": "顺天府 · 北京",
+        "originalName": "Beijing",
+        "type": "city",
+        "x": 610,
+        "y": 185,
+        "memoryHook": "天子守国门的帝国心脏，紫禁城皇权、内阁与司礼监三方博弈的终极舞台。",
+        "description": "背靠长城、直面北方游牧民族威胁的战略重镇。永乐帝迁都于此后，这里汇聚了全天下最顶尖的政治家、权阉与帝王，见证了大明中后期几乎所有的改革兴衰与宫廷风暴。",
+        "spoiler": "于谦在此打赢北京保卫战挽救大明；1644年李自成攻破外城，崇祯帝在煤山自缢，大明王朝在此画上句号。",
+        "characters": [
+          "zhu-di",
+          "zhu-qizhen",
+          "zhu-houzhao",
+          "zhu-houcong",
+          "zhu-yijun",
+          "zhu-youjian",
+          "yu-qian",
+          "yan-song",
+          "xu-jie",
+          "hai-rui",
+          "zhang-juzheng",
+          "gao-gong",
+          "xu-da",
+          "hu-zongxian",
+          "qi-jiguang",
+          "li-rusong",
+          "yuan-chonghuan",
+          "liu-jin",
+          "wei-zhongxian",
+          "hong-taiji",
+          "li-zicheng"
+        ]
+      },
+      {
+        "id": "tumu",
+        "name": "土木堡",
+        "originalName": "Tumu",
+        "type": "landmark",
+        "x": 495,
+        "y": 145,
+        "memoryHook": "居庸关外的一座普通驿站，却成为大明由盛转衰的惊天转折点。",
+        "description": "位于京师西北怀来境内，地势高燥缺水，本是明军北征途中的一个临时驻扎点，却因战略失误沦为绝地。",
+        "spoiler": "正统十四年，明英宗朱祁镇率二十万大军在此被瓦剌骑兵包围歼灭，皇帝被俘，精锐尽丧，史称“土木堡之变”。",
+        "characters": [
+          "zhu-qizhen",
+          "yu-qian"
+        ]
+      },
+      {
+        "id": "shanhaiguan",
+        "name": "山海关与宁远",
+        "originalName": "Shanhaiguan & Ningyuan",
+        "type": "landmark",
+        "x": 755,
+        "y": 155,
+        "memoryHook": "扼守辽西走廊的天下第一关，晚明抵御后金的钢铁防线。",
+        "description": "北倚燕山、南临渤海，是连接华北平原与东北辽东的咽喉要道。晚明时期，明军在此构筑了著名的关宁锦防线，寸土必争。",
+        "spoiler": "袁崇焕在宁远城用红夷大炮重创努尔哈赤；明亡之际，吴三桂在此引清军入关击溃李自成，彻底改变了中国历史走向。",
+        "characters": [
+          "yuan-chonghuan",
+          "li-rusong",
+          "nurhaci",
+          "hong-taiji",
+          "li-zicheng"
+        ]
+      },
+      {
+        "id": "shenyang",
+        "name": "赫图阿拉与盛京",
+        "originalName": "Hetu Ala & Shengjing",
+        "type": "region",
+        "x": 855,
+        "y": 125,
+        "memoryHook": "白山黑水间的女真龙兴之地，后金（大清）政权的军事大本营。",
+        "description": "位于辽东关外，气候严寒、民风彪悍。努尔哈赤由此起兵统一女真各部，并逐步建立起极具战斗力的八旗制度。",
+        "spoiler": "萨尔浒之战后，努尔哈赤迁都沈阳（盛京）；皇太极在此改国号为“大清”，成为最终入主中原的强悍对手。",
+        "characters": [
+          "nurhaci",
+          "hong-taiji"
+        ]
+      },
+      {
+        "id": "xian",
+        "name": "西安与陕北",
+        "originalName": "Xi'an & Northern Shaanxi",
+        "type": "region",
+        "x": 355,
+        "y": 275,
+        "memoryHook": "晚明灾荒最惨烈的黄土高原，也是掀起农民起义风暴的策源地。",
+        "description": "地处西北内陆，崇祯年间遭遇连年特大旱灾与蝗灾，民不聊生，朝廷又因财政枯竭裁撤驿站，彻底点燃了民变星火。",
+        "spoiler": "李自成在此起兵并最终攻克西安建立大顺政权，随后由此挥师东进直扑北京城。",
+        "characters": [
+          "li-zicheng"
+        ]
+      },
+      {
+        "id": "fengyang",
+        "name": "凤阳（濠州）",
+        "originalName": "Fengyang",
+        "type": "region",
+        "x": 595,
+        "y": 330,
+        "memoryHook": "大明开国皇帝朱元璋的贫寒起点与淮西勋贵摇篮。",
+        "description": "位于淮河流域的古老州郡，元末天灾频发、流民遍地。这里走出了朱元璋、徐达等一大批开国将领，是大明最初的班底故乡。",
+        "spoiler": "朱元璋称帝后曾在此大兴土木营建中都，后因劳民伤财及地理局限而放弃。",
+        "characters": [
+          "zhu-yuanzhang",
+          "xu-da"
+        ]
+      },
+      {
+        "id": "nanjing",
+        "name": "应天府 · 南京",
+        "originalName": "Nanjing",
+        "type": "city",
+        "x": 695,
+        "y": 385,
+        "memoryHook": "虎踞龙盘的六朝古都，大明王朝的开国都城与留都。",
+        "description": "朱元璋定鼎天下后的政治中心，城墙宏伟、秦淮繁华，也是郑和宝船厂所在地。即使迁都北京后，南京依然保留着一套完整的留都官僚机构。",
+        "spoiler": "靖难之役末期燕王朱棣攻破金川门进入南京，建文帝在宫中大火里下落不明；明亡后南明弘光政权亦曾短暂立国于此。",
+        "characters": [
+          "zhu-yuanzhang",
+          "zhu-yunwen",
+          "zhu-di",
+          "zhu-houzhao",
+          "liu-ji",
+          "xu-da",
+          "zheng-he"
+        ]
+      },
+      {
+        "id": "jiangnan",
+        "name": "东南沿海（浙闽江南）",
+        "originalName": "Jiangnan & Southeast Coast",
+        "type": "region",
+        "x": 780,
+        "y": 465,
+        "memoryHook": "大明最富庶的财税与科举重地，也是抗倭烽火的前线。",
+        "description": "涵盖苏松杭嘉湖及浙闽沿海，商业繁荣、文风鼎盛，是朝廷赋税的主要来源地，但也因富庶与海禁政策而屡遭倭寇侵扰。",
+        "spoiler": "胡宗宪与戚继光在此组建戚家军屡破倭寇，彻底平定东南海患；海瑞亦曾巡抚此地铁腕打击土地兼并。",
+        "characters": [
+          "qi-jiguang",
+          "hu-zongxian",
+          "xu-jie",
+          "hai-rui",
+          "wang-shouren",
+          "liu-ji",
+          "zheng-he"
+        ]
+      },
+      {
+        "id": "nanchang",
+        "name": "南昌与赣南",
+        "originalName": "Nanchang & Southern Jiangxi",
+        "type": "city",
+        "x": 555,
+        "y": 455,
+        "memoryHook": "江西腹地的兵家重镇，王阳明以文官之身展现神级兵法的战场。",
+        "description": "山高林密、水网纵横，明代中叶匪患猖獗，同时也是宁王朱宸濠的封地与严嵩的故乡。",
+        "spoiler": "正德十四年宁王朱宸濠在此起兵造反，王守仁仅用三十五天便集结义兵奇袭南昌并生擒宁王，震惊朝野。",
+        "characters": [
+          "wang-shouren",
+          "yan-song"
+        ]
+      },
+      {
+        "id": "guizhou",
+        "name": "贵州龙场",
+        "originalName": "Longchang, Guizhou",
+        "type": "region",
+        "x": 265,
+        "y": 495,
+        "memoryHook": "瘴气弥漫的西南蛮荒驿站，阳明心学的诞生地。",
+        "description": "地处西南群山深处，明代时人烟稀少、交通闭塞，是朝廷流放获罪官员的苦寒之地。",
+        "spoiler": "王守仁因得罪刘瑾被贬至此，在绝境中于石棺旁日夜静思，终于大彻大悟创立“心学”，深刻影响了明清乃至东亚的思想史。",
+        "characters": [
+          "wang-shouren"
+        ]
+      }
+    ]
+  }
+}
