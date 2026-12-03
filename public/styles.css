@@ -977,8 +977,26 @@ html, body {
 }
 
 .graph-node {
-  cursor: pointer;
+  cursor: grab;
   transition: opacity 0.2s ease;
+}
+
+.graph-node.is-dragging,
+.map-pin-label-group.is-dragging,
+.map-char-tag.is-dragging {
+  cursor: grabbing;
+}
+
+.map-pin-label-group {
+  cursor: grab;
+}
+
+.map-leader-line {
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+  opacity: 0.72;
 }
 
 .graph-node.dimmed {
@@ -1034,7 +1052,7 @@ html, body {
 }
 
 .map-char-tag {
-  cursor: pointer;
+  cursor: grab;
 }
 
 .map-char-tag rect {

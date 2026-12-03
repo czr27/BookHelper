@@ -1,0 +1,708 @@
+{
+  "id": "wang-yangming-meihan",
+  "title": "知行合一：王阳明传",
+  "originalTitle": "",
+  "author": "梅寒",
+  "translator": "",
+  "publisher": "江苏凤凰文艺出版社",
+  "themeColor": "#4A5D5E",
+  "era": "1472–1529 · 明朝中叶（成化至嘉靖年间）",
+  "summary": "以明代大儒王守仁（王阳明）跌宕起伏的一生为经纬，展现他从余姚少年、京师受杖、龙场悟道，到南赣剿匪、平定宁王之乱与晚年讲学的传奇历程，还原心学宗师“立德、立功、立言”的完整轨迹。",
+  "readingTips": "建议先抓住五条人物脉络：余姚王氏本家、正德与嘉靖两朝中枢、阻挠陷害的阉党权臣、阳明心学门生同道，以及赣南与南昌的叛乱势力。",
+  "factions": [
+    {
+      "id": "wang-family",
+      "name": "余姚王氏家族",
+      "color": "#4A5D5E",
+      "bg": "rgba(74, 93, 94, 0.08)",
+      "description": "浙江余姚书香官宦世家，王阳明成长与精神归宿的起点"
+    },
+    {
+      "id": "ming-court",
+      "name": "明廷皇室与中枢",
+      "color": "#8B5A2B",
+      "bg": "rgba(139, 90, 43, 0.08)",
+      "description": "正德、嘉靖两朝帝王及内阁、六部重臣，决定王阳明仕途起伏的权力核心"
+    },
+    {
+      "id": "eunuchs-rivals",
+      "name": "阉党与权奸集团",
+      "color": "#8E3B3B",
+      "bg": "rgba(142, 59, 59, 0.08)",
+      "description": "把持朝政的司礼监太监与边将宠臣，屡次对王阳明施以打压与构陷"
+    },
+    {
+      "id": "disciples-allies",
+      "name": "阳明门生与同道",
+      "color": "#3E6B5C",
+      "bg": "rgba(62, 107, 92, 0.08)",
+      "description": "追随王阳明问学、整理语录或并肩作战的挚友、弟子与地方干吏"
+    },
+    {
+      "id": "rebels-foes",
+      "name": "叛藩与匪患势力",
+      "color": "#6B4C7A",
+      "bg": "rgba(107, 76, 122, 0.08)",
+      "description": "盘踞江南与赣南的宗室野心家及山林盗匪，是王阳明军功生涯的直接对手"
+    }
+  ],
+  "characters": [
+    {
+      "id": "wang-yangming",
+      "name": "王守仁",
+      "shortName": "王阳明",
+      "originalName": "",
+      "aliases": [
+        "伯安",
+        "阳明子",
+        "王云（幼名）"
+      ],
+      "faction": "wang-family",
+      "role": "传主 · 心学集大成者",
+      "importance": 3,
+      "memoryHook": "幼年立志“读书做圣贤”，文能开创心学一脉，武能运筹帷幄平定大乱。",
+      "bio": "生于浙江余姚书香门第，早年痴迷兵法、辞章与佛道，历经科场挫败后中进士入仕。因直言上疏触怒权宦，人生跌入谷底，由此开启颠沛而壮阔的悟道与立功之路。",
+      "spoiler": "在贵州龙场绝境中悟出“心即理”，后创立“致良知”与“知行合一”学说；仅用四十余天平定宁王之乱却遭权臣妒忌，晚年带病平定思田之乱，病逝于江西南安归途舟中，留下“此心光明，亦复何言”的遗言。",
+      "locations": [
+        "yuyao",
+        "beijing",
+        "longchang",
+        "nanchang",
+        "jian",
+        "sitian",
+        "nanan"
+      ],
+      "pos": {
+        "x": 50,
+        "y": 48
+      }
+    },
+    {
+      "id": "wang-hua",
+      "name": "王华",
+      "shortName": "王华",
+      "originalName": "",
+      "aliases": [
+        "德辉",
+        "海日翁",
+        "龙山公"
+      ],
+      "faction": "wang-family",
+      "role": "王阳明之父 · 成化状元",
+      "importance": 2,
+      "memoryHook": "成化十七年状元，官至南京吏部尚书，性格刚正且深爱却常忧心长子。",
+      "bio": "出身余姚寒门，凭苦读高中状元，一生清廉谨慎。面对少年王阳明不拘一格的奇行与志向，既严厉管束又暗中庇护，是儿子早年最重要的精神参照。",
+      "spoiler": "因儿子得罪刘瑾而受牵连被外放致仕，后见儿子平叛立功受封新建伯，在余姚安享晚年后病逝。",
+      "locations": [
+        "yuyao",
+        "beijing"
+      ],
+      "pos": {
+        "x": 22,
+        "y": 24
+      }
+    },
+    {
+      "id": "zhu-shi",
+      "name": "诸氏",
+      "shortName": "诸夫人",
+      "originalName": "",
+      "aliases": [
+        "诸养和之女"
+      ],
+      "faction": "wang-family",
+      "role": "王阳明原配夫人",
+      "importance": 2,
+      "memoryHook": "新婚之夜新郎却跑去道观与道士静坐至天明，依然贤淑包容的结发妻子。",
+      "bio": "江西布政司参议诸养和之女，与王阳明在南昌成婚。她温和端庄，在丈夫仕途沉浮、常年在外奔波期间默默操持家务，悉心照料公婆。",
+      "spoiler": "与王阳明相伴三十余年却未能生育，最终在王阳明封爵后不久因病去世。",
+      "locations": [
+        "nanchang",
+        "yuyao"
+      ],
+      "pos": {
+        "x": 32,
+        "y": 36
+      }
+    },
+    {
+      "id": "zhu-houzhao",
+      "name": "朱厚照",
+      "shortName": "正德帝",
+      "originalName": "",
+      "aliases": [
+        "明武宗",
+        "威武大将军朱寿"
+      ],
+      "faction": "ming-court",
+      "role": "大明第十位皇帝",
+      "importance": 3,
+      "memoryHook": "贪玩好武、自封“威武大将军”，宠信宦官与边将，令朝政动荡不安。",
+      "bio": "少年继位，厌倦文官集团的繁文缛节，热衷于豹房享乐与带兵出巡。其喜怒无常的统治风格，直接导致宦官专权与地方藩王蠢蠢欲动。",
+      "spoiler": "宁王叛乱被王阳明迅速平定后，他竟因没能亲自领兵出征而大为不悦，执意南巡并纵容亲信刁难王阳明；最终在南巡落水染病后英年早逝，无子嗣。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 74,
+        "y": 20
+      }
+    },
+    {
+      "id": "zhu-houcong",
+      "name": "朱厚熜",
+      "shortName": "嘉靖帝",
+      "originalName": "",
+      "aliases": [
+        "明世宗"
+      ],
+      "faction": "ming-court",
+      "role": "大明第十一位皇帝",
+      "importance": 2,
+      "memoryHook": "藩王入继大统的少年天子，心思深沉，精于权术平衡。",
+      "bio": "以兴献王世子身份入主紫禁城，即位后迅速展现强硬手腕，与内阁展开激烈的礼仪与权力博弈。他对王阳明的功绩与声望既需借重，又存忌惮。",
+      "spoiler": "虽封王阳明为新建伯并起用其平定两广，却在王阳明病逝后听信谗言，一度削夺其世袭爵位并禁止心学传播。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 85,
+        "y": 32
+      }
+    },
+    {
+      "id": "wang-qiong",
+      "name": "王琼",
+      "shortName": "王琼",
+      "originalName": "",
+      "aliases": [
+        "德华",
+        "晋溪先生"
+      ],
+      "faction": "ming-court",
+      "role": "兵部尚书 · 阳明头号伯乐",
+      "importance": 3,
+      "memoryHook": "眼光毒辣的铁腕尚书，力排众议授予王阳明“便宜行事”的军政大权。",
+      "bio": "正德朝极具才干与权谋的兵部尚书，虽与清流文官多有摩擦，却极其赏识王阳明的军事与政治才华。正是他的鼎力举荐，让王阳明得以出镇南赣。",
+      "spoiler": "宁王叛乱爆发时，他在朝中镇定断言“有王伯安在，必能擒之”，力保王阳明后方无忧；正德帝驾崩后因政敌清算而遭流放。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 63,
+        "y": 32
+      }
+    },
+    {
+      "id": "yang-tinghe",
+      "name": "杨廷和",
+      "shortName": "杨廷和",
+      "originalName": "",
+      "aliases": [
+        "介夫"
+      ],
+      "faction": "ming-court",
+      "role": "内阁首辅 · 朝廷柱石",
+      "importance": 2,
+      "memoryHook": "老成持重的内阁首辅，维系正德、嘉靖交替之际的朝局稳定。",
+      "bio": "正德朝后期至嘉靖初年的核心重臣，以正统理学与文官规矩自居。他虽认可国家大局，但对与王琼关系密切且标新立异的王阳明始终保持审慎距离。",
+      "spoiler": "在正德帝驾崩后力主迎立嘉靖帝，却在论功行赏时对王阳明有所压制，后因“大礼议”之争与嘉靖帝彻底决裂而致仕。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 78,
+        "y": 44
+      }
+    },
+    {
+      "id": "liu-jin",
+      "name": "刘瑾",
+      "shortName": "刘瑾",
+      "originalName": "",
+      "aliases": [
+        "立皇帝",
+        "八虎之首"
+      ],
+      "faction": "eunuchs-rivals",
+      "role": "司礼监掌印太监 · 权宦",
+      "importance": 3,
+      "memoryHook": "人称“立皇帝”，将王阳明廷杖下狱并贬谪贵州的头号死敌。",
+      "bio": "正德帝最为宠信的宦官集团“八虎”之首，把持朝政、排斥异己。因王阳明上疏营救言官戴铣，刘瑾大怒，对其施以酷刑并远贬边陲。",
+      "spoiler": "曾派锦衣卫沿途暗杀王阳明未遂；最终因贪腐专权、涉嫌谋反被正德帝下令凌迟处死，王阳明也因此得以重返仕途。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 76,
+        "y": 62
+      }
+    },
+    {
+      "id": "zhang-zhong",
+      "name": "张忠",
+      "shortName": "张忠",
+      "originalName": "",
+      "aliases": [
+        "张太监"
+      ],
+      "faction": "eunuchs-rivals",
+      "role": "正德宠宦 · 贪功构陷者",
+      "importance": 2,
+      "memoryHook": "随驾南巡的骄横太监，试图抢夺平叛功劳并百般刁难王阳明。",
+      "bio": "正德帝身边的亲信宦官，贪婪狭隘。在朝廷大军南下期间，他嫉恨地方文官抢尽风头，屡次在皇帝面前进谗言，企图罗织罪名陷害功臣。",
+      "spoiler": "强迫王阳明交出俘虏甚至要求“放虎归山”让皇帝重捉，又在南昌校场设局羞辱王阳明，皆被王阳明以定力与智谋化解。",
+      "locations": [
+        "beijing",
+        "nanchang"
+      ],
+      "pos": {
+        "x": 85,
+        "y": 76
+      }
+    },
+    {
+      "id": "jiang-bin",
+      "name": "江彬",
+      "shortName": "江彬",
+      "originalName": "",
+      "aliases": [
+        "平虏伯"
+      ],
+      "faction": "eunuchs-rivals",
+      "role": "边将权臣 · 正德心腹",
+      "importance": 2,
+      "memoryHook": "手握边军重兵的骄横武夫，与张忠狼狈为奸，视文官如草芥。",
+      "bio": "本为大同边将，因迎合正德帝好武之性而平步青云，成为皇帝最信任的近臣之一。他纵容麾下边军在江南骚扰百姓，对王阳明的威望极为敌视。",
+      "spoiler": "正德帝驾崩后，被杨廷和与皇太后联手设计诱捕，最终以谋反罪伏诛。",
+      "locations": [
+        "beijing",
+        "nanchang"
+      ],
+      "pos": {
+        "x": 68,
+        "y": 78
+      }
+    },
+    {
+      "id": "zhan-ruoshui",
+      "name": "湛若水",
+      "shortName": "湛若水",
+      "originalName": "",
+      "aliases": [
+        "元明",
+        "甘泉先生"
+      ],
+      "faction": "disciples-allies",
+      "role": "岭南大儒 · 一生挚友",
+      "importance": 2,
+      "memoryHook": "与王阳明一见如故的学术知音，世称“王湛之学”。",
+      "bio": "广东增城人，陈献章弟子。在京师与王阳明结识后，二人志同道合，共同倡导重振圣学，打破僵化科举学风，是王阳明早年最重要的思想同道。",
+      "spoiler": "二人晚年虽在“格物”见解上各有侧重，但始终相敬如宾；王阳明去世后，湛若水为其撰写墓志铭，深情悼念。",
+      "locations": [
+        "beijing"
+      ],
+      "pos": {
+        "x": 18,
+        "y": 56
+      }
+    },
+    {
+      "id": "xu-ai",
+      "name": "徐爱",
+      "shortName": "徐爱",
+      "originalName": "",
+      "aliases": [
+        "曰仁",
+        "横山先生"
+      ],
+      "faction": "disciples-allies",
+      "role": "妹夫兼首席弟子 · 《传习录》整理者",
+      "importance": 3,
+      "memoryHook": "王阳明最器重的“颜回”式弟子，用笔墨留存了心学最早的核心语录。",
+      "bio": "余姚人，娶王阳明之妹为妻，自幼便倾心追随内兄问学。他悟性极高、性情温润，善于将王阳明深奥的思想整理为浅白精炼的问答记录。",
+      "spoiler": "年仅三十一岁便英年早逝，令王阳明悲痛欲绝，哀叹“吾道无托”，其整理的语录成为《传习录》首卷。",
+      "locations": [
+        "yuyao",
+        "beijing"
+      ],
+      "pos": {
+        "x": 32,
+        "y": 64
+      }
+    },
+    {
+      "id": "qian-dehong",
+      "name": "钱德洪",
+      "shortName": "钱德洪",
+      "originalName": "",
+      "aliases": [
+        "洪甫",
+        "绪山先生"
+      ],
+      "faction": "disciples-allies",
+      "role": "晚年核心弟子 · 稳健派代表",
+      "importance": 2,
+      "memoryHook": "注重踏实修行的心学传人，与王畿并称阳明门下“二大教授师”。",
+      "bio": "浙江余姚人，在王阳明回乡丁忧讲学期间拜入师门。他为人笃实沉稳，长期协助师父接待四方求学者，主讲功夫修养。",
+      "spoiler": "在“天泉证道”中与王畿就四句教展开辩论并获师父印证；王阳明病逝后，他奔赴千里护丧归乡，并主持编纂《王文成公全书》与《年谱》。",
+      "locations": [
+        "yuyao"
+      ],
+      "pos": {
+        "x": 18,
+        "y": 76
+      }
+    },
+    {
+      "id": "wang-ji",
+      "name": "王畿",
+      "shortName": "王畿",
+      "originalName": "",
+      "aliases": [
+        "汝中",
+        "龙溪先生"
+      ],
+      "faction": "disciples-allies",
+      "role": "晚年核心弟子 · 顿悟派代表",
+      "importance": 2,
+      "memoryHook": "才思敏捷、主张“四无”说的心学奇才，毕生致力于传播阳明之学。",
+      "bio": "浙江山阴人，天资聪颖且不拘一格，拜入王阳明门下后迅速成为讲席骨干，擅长从本体上启发弟子直悟良知。",
+      "spoiler": "与钱德洪共同经历“天泉证道”，晚年云游讲学四十余年，极大推动了阳明心学在江南的普及。",
+      "locations": [
+        "yuyao"
+      ],
+      "pos": {
+        "x": 32,
+        "y": 82
+      }
+    },
+    {
+      "id": "wu-wending",
+      "name": "伍文定",
+      "shortName": "伍文定",
+      "originalName": "",
+      "aliases": [
+        "时泰"
+      ],
+      "faction": "disciples-allies",
+      "role": "吉安知府 · 平叛第一悍将",
+      "importance": 2,
+      "memoryHook": "刚烈果敢、火攻破敌的铁血知府，王阳明最信赖的战场先锋。",
+      "bio": "湖广松滋人，任江西吉安知府，性格豪爽、极具胆略。在地方军务与剿匪事宜中，他坚定追随王阳明，是文官中罕见的实战派猛将。",
+      "spoiler": "宁王叛乱时率先响应王阳明勤王，在鄱阳湖决战中冒着炮火烧伤胡须仍死战不退，最终火攻大破叛军，立下头功。",
+      "locations": [
+        "jian",
+        "nanchang"
+      ],
+      "pos": {
+        "x": 47,
+        "y": 76
+      }
+    },
+    {
+      "id": "zhu-chenhao",
+      "name": "朱宸濠",
+      "shortName": "宁王",
+      "originalName": "",
+      "aliases": [
+        "宁庶人"
+      ],
+      "faction": "rebels-foes",
+      "role": "南昌藩王 · 野心叛首",
+      "importance": 3,
+      "memoryHook": "坐镇南昌、蓄谋多年的宗室亲王，企图趁正德无子夺取大明江山。",
+      "bio": "明太祖第十七子宁献王后裔，封藩江西南昌。他表面礼贤下士，暗中贿赂朝中权贵、招揽江湖亡命之徒，私造兵器，意图起兵北上。",
+      "spoiler": "在南昌仓促起兵反叛，却被王阳明用疑兵之计拖延并直捣老巢，最终在鄱阳湖兵败被俘，押解京师后伏诛。",
+      "locations": [
+        "nanchang"
+      ],
+      "pos": {
+        "x": 52,
+        "y": 20
+      }
+    },
+    {
+      "id": "xie-zhishan",
+      "name": "谢志山",
+      "shortName": "谢志山",
+      "originalName": "",
+      "aliases": [
+        "横水匪首"
+      ],
+      "faction": "rebels-foes",
+      "role": "南赣山贼首领",
+      "importance": 1,
+      "memoryHook": "盘踞横水、桶冈险峻山寨的积年悍匪，令明廷数十年束手无策。",
+      "bio": "活跃于赣南、湘南交界深山的盗匪头目，凭借复杂地形与官军周旋多年，甚至僭称王号，是王阳明出任南赣巡抚后面对的首要军事难题。",
+      "spoiler": "被王阳明以“兵不厌诈”之策麻痹，在出其不意的夜袭与合围中全军覆没，本人被生擒斩首。",
+      "locations": [
+        "nanchang",
+        "nanan"
+      ],
+      "pos": {
+        "x": 38,
+        "y": 20
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "wang-hua",
+      "to": "wang-yangming",
+      "label": "父子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "zhu-shi",
+      "label": "结发夫妻",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "liu-jin",
+      "label": "上疏弹劾遭廷杖贬谪",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-qiong",
+      "to": "wang-yangming",
+      "label": "力排众议举荐重用",
+      "type": "ally",
+      "bidirectional": false,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "zhan-ruoshui",
+      "label": "讲学知音",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "xu-ai",
+      "label": "内兄兼师徒",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "qian-dehong",
+      "label": "师徒（稳健传人）",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "wang-ji",
+      "label": "师徒（顿悟传人）",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "qian-dehong",
+      "to": "wang-ji",
+      "label": "同门辩道",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "wu-wending",
+      "label": "平叛臂助",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "xie-zhishan",
+      "label": "南赣剿匪",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wang-yangming",
+      "to": "zhu-chenhao",
+      "label": "平定宁王之乱",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "zhu-houzhao",
+      "to": "liu-jin",
+      "label": "早期宠信后凌迟处死",
+      "type": "ally",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "zhang-zhong",
+      "to": "jiang-bin",
+      "label": "联手构陷阳明",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "zhang-zhong",
+      "to": "wang-yangming",
+      "label": "贪功刁难",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "yang-tinghe",
+      "to": "zhu-houcong",
+      "label": "迎立新君后因礼仪决裂",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    }
+  ],
+  "map": {
+    "title": "王阳明行迹与明代山河总览",
+    "subtitle": "京师朝堂 · 余姚故里 · 龙场悟道 · 赣南平叛 · 思田晚途",
+    "viewBox": "0 0 1000 620",
+    "backgroundSvg": "<defs><linearGradient id='seaGrad' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='#5A8AA8' stop-opacity='0.04'/><stop offset='100%' stop-color='#5A8AA8' stop-opacity='0.16'/></linearGradient><linearGradient id='swMount' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#6E7B68' stop-opacity='0.14'/><stop offset='100%' stop-color='#4A5D5E' stop-opacity='0.05'/></linearGradient></defs><rect x='18' y='18' width='964' height='584' rx='18' fill='none' stroke='var(--border-strong)' stroke-width='1.5' opacity='0.75'/><rect x='25' y='25' width='950' height='570' rx='14' fill='none' stroke='var(--border)' stroke-width='0.9' stroke-dasharray='6 4'/><path d='M 760 60 Q 820 130 855 215 Q 890 310 830 415 Q 765 505 640 570 L 960 570 L 960 60 Z' fill='url(#seaGrad)'/><path d='M 760 60 Q 820 130 855 215 Q 890 310 830 415 Q 765 505 640 570' fill='none' stroke='var(--border-strong)' stroke-width='1.3' opacity='0.55'/><path d='M 110 340 Q 250 320 390 390 Q 430 480 350 555 Q 190 565 110 490 Z' fill='url(#swMount)' stroke='#4A5D5E' stroke-opacity='0.25' stroke-width='1.2' stroke-dasharray='5 4'/><path d='M 120 195 Q 340 165 510 205 T 795 190' fill='none' stroke='#8B7355' stroke-width='3.5' stroke-linecap='round' opacity='0.28'/><path d='M 110 325 Q 310 355 520 315 T 840 300' fill='none' stroke='#5A8AA8' stroke-width='4.5' stroke-linecap='round' opacity='0.34'/><path d='M 650 140 Q 705 225 765 280 Q 800 300 815 310' fill='none' stroke='var(--text-muted)' stroke-width='1.6' stroke-dasharray='4 4' opacity='0.55'/><path d='M 815 310 Q 715 335 640 360 Q 570 390 515 415 Q 370 430 225 425' fill='none' stroke='var(--text-muted)' stroke-width='1.5' stroke-dasharray='5 4' opacity='0.5'/><path d='M 515 415 Q 550 460 585 495 Q 465 515 345 510' fill='none' stroke='var(--text-muted)' stroke-width='1.5' stroke-dasharray='3 4' opacity='0.5'/><text x='300' y='170' font-family='serif' font-size='12' fill='var(--text-muted)' opacity='0.75' letter-spacing='2'>黄河</text><text x='410' y='312' font-family='serif' font-size='13' fill='#5A8AA8' opacity='0.8' letter-spacing='3'>长江</text><text x='875' y='265' font-family='serif' font-size='13' fill='#5A8AA8' opacity='0.72' letter-spacing='3'>东海</text><text x='155' y='370' font-family='serif' font-size='12' fill='#4A5D5E' opacity='0.75' letter-spacing='2'>西南苗疆群山</text><text x='595' y='255' font-family='serif' font-size='11' fill='var(--text-muted)' opacity='0.65' letter-spacing='2'>大运河沿线</text><g transform='translate(912, 88)' opacity='0.65'><circle r='26' fill='none' stroke='var(--text-muted)' stroke-width='1.2'/><path d='M 0 -22 L 5 0 L 0 22 L -5 0 Z' fill='var(--text-muted)'/><text x='0' y='-30' text-anchor='middle' font-family='serif' font-size='11' fill='var(--text-muted)'>北 N</text></g>",
+    "locations": [
+      {
+        "id": "beijing",
+        "name": "京师（北京）",
+        "originalName": "",
+        "type": "city",
+        "x": 650,
+        "y": 140,
+        "memoryHook": "大明权力漩涡中心，王阳明入仕、受杖与结交挚友之地。",
+        "description": "明朝都城，紫禁城与内阁六部所在地。王阳明在此考中进士、结识湛若水，也因直言上疏触怒刘瑾而身陷诏狱。",
+        "spoiler": "宁王平叛后，京师朝堂却因权宦与文官的猜忌而对王阳明论功不公，令他看透庙堂风云。",
+        "characters": [
+          "wang-yangming",
+          "wang-hua",
+          "zhu-houzhao",
+          "zhu-houcong",
+          "wang-qiong",
+          "yang-tinghe",
+          "liu-jin",
+          "zhang-zhong",
+          "jiang-bin",
+          "zhan-ruoshui",
+          "xu-ai"
+        ]
+      },
+      {
+        "id": "yuyao",
+        "name": "浙江余姚（瑞云楼）",
+        "originalName": "",
+        "type": "estate",
+        "x": 815,
+        "y": 310,
+        "memoryHook": "王阳明的出生地与精神家园，晚年讲学传道的核心重镇。",
+        "description": "浙东文风鼎盛之地，王阳明在此出生并度过少年时光。每逢仕途间隙或丁忧归乡，他总在这里与门生切磋学问。",
+        "spoiler": "晚年在余姚与绍兴稽山书院大开讲席，并留下著名的“天泉证道”，奠定浙中王学根基。",
+        "characters": [
+          "wang-yangming",
+          "wang-hua",
+          "zhu-shi",
+          "xu-ai",
+          "qian-dehong",
+          "wang-ji"
+        ]
+      },
+      {
+        "id": "nanchang",
+        "name": "江西南昌",
+        "originalName": "",
+        "type": "city",
+        "x": 640,
+        "y": 360,
+        "memoryHook": "王阳明成婚之城，亦是宁王盘踞的赣江重镇。",
+        "description": "江西省城，地处鄱阳湖畔，水陆交通发达。王阳明早年在此迎娶诸氏，后来又以南赣巡抚身份多次经略江西军政。",
+        "spoiler": "宁王朱宸濠在此起兵造反，王阳明趁其倾巢而出之际果断攻克南昌，迫使叛军回师并在鄱阳湖一举歼灭。",
+        "characters": [
+          "wang-yangming",
+          "zhu-shi",
+          "zhu-chenhao",
+          "wu-wending",
+          "zhang-zhong",
+          "jiang-bin",
+          "xie-zhishan"
+        ]
+      },
+      {
+        "id": "jian",
+        "name": "江西吉安（庐陵）",
+        "originalName": "",
+        "type": "city",
+        "x": 515,
+        "y": 415,
+        "memoryHook": "赣江中游军事支点，王阳明紧急誓师勤王之地。",
+        "description": "文化底蕴深厚的赣中重镇，知府伍文定坐镇于此。王阳明曾在此任庐陵知县，深得民心，对当地风土人情极为熟悉。",
+        "spoiler": "宁王叛变消息传来，王阳明逆流赶赴吉安，与伍文定迅速集结地方义军并施展疑兵之计，扭转战局。",
+        "characters": [
+          "wang-yangming",
+          "wu-wending"
+        ]
+      },
+      {
+        "id": "longchang",
+        "name": "贵州龙场",
+        "originalName": "",
+        "type": "landmark",
+        "x": 225,
+        "y": 425,
+        "memoryHook": "万山丛棘中的贬谪绝境，心学破茧重生的圣地。",
+        "description": "位于贵州西北深山，瘴疠遍布、荒凉闭塞。王阳明被贬为龙场驿丞后，在此自结草庵、开荒种菜，于生死边缘日夜静坐沉思。",
+        "spoiler": "在一夜之间豁然贯通“圣人之道，吾性自足”，史称“龙场悟道”，彻底确立了阳明心学的哲学根基。",
+        "characters": [
+          "wang-yangming"
+        ]
+      },
+      {
+        "id": "sitian",
+        "name": "广西思田",
+        "originalName": "",
+        "type": "region",
+        "x": 345,
+        "y": 510,
+        "memoryHook": "岭南边陲土司动乱之地，王阳明晚年带病出征的最后战场。",
+        "description": "明代广西思恩、田州一带，山高林密，土司部落错综复杂，因官府处置不当而引发旷日持久的兵乱。",
+        "spoiler": "王阳明以病弱之躯奉命总督两广，采取“以抚为主、恩威并施”之策，不费一兵一卒便令数万土兵归降。",
+        "characters": [
+          "wang-yangming"
+        ]
+      },
+      {
+        "id": "nanan",
+        "name": "江西南安（青龙铺）",
+        "originalName": "",
+        "type": "landmark",
+        "x": 585,
+        "y": 495,
+        "memoryHook": "赣粤交界的梅岭水陆要道，见证一代宗师的最终归途。",
+        "description": "位于江西最南端，北接赣州、南连广东，是古代往返两广与江南的必经咽喉，亦曾是南赣剿匪的前沿地带。",
+        "spoiler": "嘉靖七年冬，王阳明在辞官返乡途中行至南安青龙铺舟中，自知大限将至，留下“此心光明，亦复何言”后安然辞世。",
+        "characters": [
+          "wang-yangming",
+          "xie-zhishan"
+        ]
+      }
+    ]
+  }
+}

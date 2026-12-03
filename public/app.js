@@ -852,6 +852,65 @@ function renderFactionFilters() {
   });
 }
 
+/* ---------- 通用 2D 碰撞检测与自动错位 ---------- */
+function resolveBoxCollisions(items, { padX = 12, padY = 10, bounds = null, iterations = 48 } = {}) {
+  for (let iter = 0; iter < iterations; iter++) {
+    let moved = false;
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i];
+        const b = items[j];
+        if (a.fixed && b.fixed) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const minDx = (a.w + b.w) / 2 + padX;
+        const minDy = (a.h + b.h) / 2 + padY;
+        const overlapX = minDx - Math.abs(dx);
+        const overlapY = minDy - Math.abs(dy);
+        if (overlapX > 0 && overlapY > 0) {
+          moved = true;
+          if (overlapX < overlapY * 1.15) {
+            const sign = dx === 0 ? ((i + j) % 2 === 0 ? 1 : -1) : Math.sign(dx);
+            const shift = overlapX * 0.55;
+            if (a.fixed) b.x += sign * overlapX;
+            else if (b.fixed) a.x -= sign * overlapX;
+            else {
+              a.x -= sign * shift;
+              b.x += sign * shift;
+            }
+          } else {
+            const sign = dy === 0 ? ((i + j) % 2 === 0 ? 1 : -1) : Math.sign(dy);
+            const shift = overlapY * 0.55;
+            if (a.fixed) b.y += sign * overlapY;
+            else if (b.fixed) a.y -= sign * overlapY;
+            else {
+              a.y -= sign * shift;
+              b.y += sign * shift;
+            }
+          }
+          if (bounds) {
+            for (const item of [a, b]) {
+              if (item.fixed) continue;
+              item.x = Math.min(bounds.maxX - item.w / 2, Math.max(bounds.minX + item.w / 2, item.x));
+              item.y = Math.min(bounds.maxY - item.h / 2, Math.max(bounds.minY + item.h / 2, item.y));
+            }
+          }
+        }
+      }
+    }
+    if (!moved) break;
+  }
+}
+
+function getCharCardSize(char) {
+  const isMajor = (char.importance || 2) >= 3;
+  const labelLen = (char.shortName || char.name || '').length;
+  const baseW = isMajor ? 132 : 114;
+  const cardW = Math.max(baseW, labelLen * (isMajor ? 15.5 : 14) + 26);
+  const cardH = isMajor ? 52 : 46;
+  return { isMajor, cardW, cardH };
+}
+
 function computeGraphLayout(book) {
   const WORLD_W = 1280;
   const WORLD_H = 780;
@@ -903,6 +962,22 @@ function computeGraphLayout(book) {
     });
   }
 
+  // 自动检测并错开重叠的人物节点卡片
+  const nodeBoxes = chars.map((c) => {
+    const p = positions.get(c.id) || { x: WORLD_W / 2, y: WORLD_H / 2 };
+    const { cardW, cardH } = getCharCardSize(c);
+    return { id: c.id, x: p.x, y: p.y, w: cardW, h: cardH, fixed: false };
+  });
+  resolveBoxCollisions(nodeBoxes, {
+    padX: 16,
+    padY: 14,
+    bounds: { minX: 36, maxX: WORLD_W - 36, minY: 42, maxY: WORLD_H - 36 },
+    iterations: 50,
+  });
+  for (const nb of nodeBoxes) {
+    positions.set(nb.id, { x: nb.x, y: nb.y });
+  }
+
   // 计算每个阵营的柔和背景区
   const zones = [];
   for (const f of factions) {
@@ -912,23 +987,49 @@ function computeGraphLayout(book) {
     for (const m of members) {
       const p = positions.get(m.id);
       if (!p) continue;
-      minX = Math.min(minX, p.x - 74);
-      maxX = Math.max(maxX, p.x + 74);
-      minY = Math.min(minY, p.y - 46);
-      maxY = Math.max(maxY, p.y + 42);
+      const { cardW, cardH } = getCharCardSize(m);
+      minX = Math.min(minX, p.x - cardW / 2 - 8);
+      maxX = Math.max(maxX, p.x + cardW / 2 + 8);
+      minY = Math.min(minY, p.y - cardH / 2 - 18);
+      maxY = Math.max(maxY, p.y + cardH / 2 + 12);
     }
     if (minX < Infinity) {
       zones.push({
         faction: f,
-        x: minX - 18,
-        y: minY - 26,
-        w: maxX - minX + 36,
-        h: maxY - minY + 42,
+        x: minX - 16,
+        y: minY - 22,
+        w: maxX - minX + 32,
+        h: maxY - minY + 34,
       });
     }
   }
 
   return { WORLD_W, WORLD_H, positions, zones };
+}
+
+function computeEdgeGeometry(p1, p2, rel, seenIndex) {
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist;
+  const ny = dx / dist;
+
+  const padStart = 46;
+  const padEnd = rel.bidirectional === false ? 52 : 46;
+  const sx = p1.x + (dx / dist) * Math.min(padStart, dist * 0.35);
+  const sy = p1.y + (dy / dist) * Math.min(padStart, dist * 0.35);
+  const ex = p2.x - (dx / dist) * Math.min(padEnd, dist * 0.35);
+  const ey = p2.y - (dy / dist) * Math.min(padEnd, dist * 0.35);
+
+  const curveSign = seenIndex % 2 === 0 ? 1 : -1;
+  const curveAmp = seenIndex === 0 ? Math.min(28, dist * 0.1) : 26 + seenIndex * 22;
+  const cx = (sx + ex) / 2 + nx * curveAmp * curveSign;
+  const cy = (sy + ey) / 2 + ny * curveAmp * curveSign;
+
+  const mx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
+  const my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+  const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  return { d, mx, my };
 }
 
 function renderGraph() {
@@ -990,9 +1091,11 @@ function renderGraph() {
   }
   rootG.appendChild(zoneLayer);
 
-  // 2) 关系连线（使用平滑二次贝塞尔曲线，自动错开成对边）
+  // 2) 关系连线与关系标签（先计算几何并自动错开互相遮挡的边标签）
   const edgeLayer = svgEl('g');
   const pairCount = new Map();
+  const edgeRecords = [];
+
   visibleRelations.forEach((rel, idx) => {
     const p1 = positions.get(rel.from);
     const p2 = positions.get(rel.to);
@@ -1002,29 +1105,33 @@ function renderGraph() {
     const seen = pairCount.get(pairKey) || 0;
     pairCount.set(pairKey, seen + 1);
 
-    const dx = p2.x - p1.x;
-    const dy = p2.y - p1.y;
-    const dist = Math.hypot(dx, dy) || 1;
-    const nx = -dy / dist;
-    const ny = dx / dist;
+    const geom = computeEdgeGeometry(p1, p2, rel, seen);
+    const textW = rel.label ? Math.max(38, rel.label.length * 11.5 + 12) : 0;
+    edgeRecords.push({
+      rel,
+      idx,
+      seen,
+      geom,
+      labelBox: rel.label ? { x: geom.mx, y: geom.my, w: textW, h: 20, fixed: false } : null,
+    });
+  });
 
-    // 缩短端点使其优雅停在节点卡片边缘
-    const padStart = 46;
-    const padEnd = rel.bidirectional === false ? 52 : 46;
-    const sx = p1.x + (dx / dist) * Math.min(padStart, dist * 0.35);
-    const sy = p1.y + (dy / dist) * Math.min(padStart, dist * 0.35);
-    const ex = p2.x - (dx / dist) * Math.min(padEnd, dist * 0.35);
-    const ey = p2.y - (dy / dist) * Math.min(padEnd, dist * 0.35);
+  // 固定节点卡片作为障碍物，自动错开重叠的关系标签
+  const fixedNodeObstacles = chars.map((c) => {
+    const p = positions.get(c.id);
+    const { cardW, cardH } = getCharCardSize(c);
+    return { x: p.x, y: p.y, w: cardW, h: cardH, fixed: true };
+  });
+  const labelBoxes = edgeRecords.map((er) => er.labelBox).filter(Boolean);
+  resolveBoxCollisions([...fixedNodeObstacles, ...labelBoxes], {
+    padX: 6,
+    padY: 5,
+    bounds: { minX: 24, maxX: WORLD_W - 24, minY: 24, maxY: WORLD_H - 24 },
+    iterations: 35,
+  });
 
-    const curveSign = seen % 2 === 0 ? 1 : -1;
-    const curveAmp = seen === 0 ? Math.min(28, dist * 0.1) : 26 + seen * 22;
-    const cx = (sx + ex) / 2 + nx * curveAmp * curveSign;
-    const cy = (sy + ey) / 2 + ny * curveAmp * curveSign;
-
-    // 贝塞尔中点 t = 0.5
-    const mx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
-    const my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
-
+  for (const rec of edgeRecords) {
+    const { rel, idx, geom, labelBox } = rec;
     const style = REL_STYLE[rel.type] || REL_STYLE.friend;
     const g = svgEl('g', {
       class: 'graph-edge-group',
@@ -1035,44 +1142,65 @@ function renderGraph() {
 
     const pathAttrs = {
       class: 'edge-path',
-      d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+      d: geom.d,
       stroke: style.color,
     };
     if (style.dash) pathAttrs['stroke-dasharray'] = style.dash;
     if (rel.bidirectional === false) pathAttrs['marker-end'] = `url(#arrow-${rel.type in REL_STYLE ? rel.type : 'friend'})`;
 
-    g.appendChild(svgEl('path', pathAttrs));
+    const pathEl = svgEl('path', pathAttrs);
+    g.appendChild(pathEl);
+    rec.pathEl = pathEl;
 
-    if (rel.label) {
-      const textW = Math.max(38, rel.label.length * 11.5 + 12);
-      g.appendChild(
-        svgEl('rect', {
-          class: 'edge-label-bg',
-          x: (mx - textW / 2).toFixed(1),
-          y: (my - 10).toFixed(1),
-          width: textW.toFixed(1),
-          height: '20',
-        })
-      );
-      const t = svgEl('text', { class: 'edge-label-text', x: mx.toFixed(1), y: my.toFixed(1) });
-      t.textContent = rel.label;
-      g.appendChild(t);
+    if (rel.label && labelBox) {
+      const rectEl = svgEl('rect', {
+        class: 'edge-label-bg',
+        x: (labelBox.x - labelBox.w / 2).toFixed(1),
+        y: (labelBox.y - 10).toFixed(1),
+        width: labelBox.w.toFixed(1),
+        height: '20',
+      });
+      const textEl = svgEl('text', {
+        class: 'edge-label-text',
+        x: labelBox.x.toFixed(1),
+        y: labelBox.y.toFixed(1),
+      });
+      textEl.textContent = rel.label;
+      g.appendChild(rectEl);
+      g.appendChild(textEl);
+      rec.rectEl = rectEl;
+      rec.textEl = textEl;
     }
 
     edgeLayer.appendChild(g);
-  });
+  }
   rootG.appendChild(edgeLayer);
 
-  // 3) 人物节点卡片
+  const updateConnectedEdges = (charId) => {
+    for (const rec of edgeRecords) {
+      if (rec.rel.from !== charId && rec.rel.to !== charId) continue;
+      const p1 = positions.get(rec.rel.from);
+      const p2 = positions.get(rec.rel.to);
+      if (!p1 || !p2) continue;
+      const geom = computeEdgeGeometry(p1, p2, rec.rel, rec.seen);
+      rec.pathEl.setAttribute('d', geom.d);
+      if (rec.rectEl && rec.textEl && rec.labelBox) {
+        rec.rectEl.setAttribute('x', (geom.mx - rec.labelBox.w / 2).toFixed(1));
+        rec.rectEl.setAttribute('y', (geom.my - 10).toFixed(1));
+        rec.textEl.setAttribute('x', geom.mx.toFixed(1));
+        rec.textEl.setAttribute('y', geom.my.toFixed(1));
+      }
+    }
+  };
+
+  // 3) 人物节点卡片（支持临时拖动避让，不保存）
   const nodeLayer = svgEl('g');
   for (const char of chars) {
     const p = positions.get(char.id);
     if (!p) continue;
     const faction = factionsMap.get(char.faction);
     const color = faction?.color || '#8B3A2B';
-    const isMajor = (char.importance || 2) >= 3;
-    const cardW = isMajor ? 132 : 114;
-    const cardH = isMajor ? 52 : 46;
+    const { isMajor, cardW, cardH } = getCharCardSize(char);
 
     const g = svgEl('g', {
       class: 'graph-node',
@@ -1124,17 +1252,62 @@ function renderGraph() {
     roleText.textContent = roleShort;
     g.appendChild(roleText);
 
+    let dragMoved = false;
+    g.addEventListener('mousedown', (evt) => {
+      if (evt.button !== 0) return;
+      evt.stopPropagation();
+      dragMoved = false;
+      const startX = evt.clientX;
+      const startY = evt.clientY;
+      const curPos = positions.get(char.id);
+      const originX = curPos.x;
+      const originY = curPos.y;
+
+      const onMove = (moveEvt) => {
+        const dxScreen = moveEvt.clientX - startX;
+        const dyScreen = moveEvt.clientY - startY;
+        if (!dragMoved && Math.hypot(dxScreen, dyScreen) < 5) return;
+        if (!dragMoved) {
+          dragMoved = true;
+          g.classList.add('is-dragging');
+          hideHoverCard();
+        }
+        const scale = state.graphTransform.scale || 1;
+        curPos.x = originX + dxScreen / scale;
+        curPos.y = originY + dyScreen / scale;
+        g.setAttribute('transform', `translate(${curPos.x.toFixed(1)}, ${curPos.y.toFixed(1)})`);
+        updateConnectedEdges(char.id);
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        g.classList.remove('is-dragging');
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
     g.addEventListener('mouseenter', (evt) => {
+      if (g.classList.contains('is-dragging')) return;
       highlightGraphFocus(char.id);
       showHoverCard(buildCharacterHoverHtml(char), evt);
     });
-    g.addEventListener('mousemove', positionHoverCard);
+    g.addEventListener('mousemove', (evt) => {
+      if (!g.classList.contains('is-dragging')) positionHoverCard(evt);
+    });
     g.addEventListener('mouseleave', () => {
+      if (g.classList.contains('is-dragging')) return;
       applyGraphFilterHighlight();
       hideHoverCard();
     });
     g.addEventListener('click', (evt) => {
       evt.stopPropagation();
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
       openCharacterDrawer(char.id);
     });
 
@@ -1204,7 +1377,7 @@ function highlightGraphSelection() {
   });
 }
 
-/* ---------- 场景与地图总览引擎 ---------- */
+/* ---------- 场景与地图总览引擎（自动防遮挡 + 临时拖动标签） ---------- */
 function renderMap() {
   const book = state.activeBook;
   if (!book?.map) return;
@@ -1222,7 +1395,7 @@ function renderMap() {
   const rootG = svgEl('g', { id: 'mapRootGroup' });
   svg.appendChild(rootG);
 
-  // 1) 手绘风底图（优先使用本书定制的 backgroundSvg，否则自动绘制复古羊皮纸底图框架）
+  // 1) 手绘风底图
   const bgLayer = svgEl('g', { class: 'map-bg-layer' });
   if (map.backgroundSvg) {
     bgLayer.innerHTML = map.backgroundSvg;
@@ -1231,37 +1404,133 @@ function renderMap() {
   }
   rootG.appendChild(bgLayer);
 
-  // 2) 地点标注 + 周边关联人物小标签
-  const pinLayer = svgEl('g');
-  const charsById = new Map((book.characters || []).map((c) => [c.id, c]));
+  const leaderLayer = svgEl('g', { class: 'map-leader-layer' });
+  const pinLayer = svgEl('g', { class: 'map-pin-layer' });
+  const labelLayer = svgEl('g', { class: 'map-label-layer' });
+  rootG.appendChild(leaderLayer);
+  rootG.appendChild(pinLayer);
+  rootG.appendChild(labelLayer);
 
-  for (const loc of map.locations || []) {
+  const charsById = new Map((book.characters || []).map((c) => [c.id, c]));
+  const locations = map.locations || [];
+
+  // 2) 收集固定地理锚点、地名铭牌盒、人物小标签盒，统一做碰撞检测自动错位
+  const fixedAnchors = [];
+  const locPlates = [];
+  const charTags = [];
+
+  for (const loc of locations) {
+    fixedAnchors.push({ x: loc.x, y: loc.y, w: 22, h: 22, fixed: true });
+
+    const labelW = Math.max(76, loc.name.length * 14 + 22);
+    locPlates.push({
+      loc,
+      anchorX: loc.x,
+      anchorY: loc.y,
+      x: loc.x,
+      y: loc.y - 28,
+      w: labelW,
+      h: 25,
+      fixed: false,
+    });
+
+    const repChars = (loc.characters || [])
+      .map((cid) => charsById.get(cid))
+      .filter(Boolean)
+      .slice(0, 3);
+
+    const tagMetrics = repChars.map((ch) => {
+      const short = ch.shortName || ch.name;
+      return { ch, short, w: Math.max(46, short.length * 12 + 16) };
+    });
+    const gap = 8;
+    const totalW = tagMetrics.reduce((acc, m) => acc + m.w, 0) + Math.max(0, tagMetrics.length - 1) * gap;
+    let cursorX = loc.x - totalW / 2;
+    for (const m of tagMetrics) {
+      charTags.push({
+        loc,
+        ch: m.ch,
+        short: m.short,
+        anchorX: loc.x,
+        anchorY: loc.y,
+        x: cursorX + m.w / 2,
+        y: loc.y + 27,
+        w: m.w,
+        h: 20,
+        fixed: false,
+      });
+      cursorX += m.w + gap;
+    }
+  }
+
+  resolveBoxCollisions([...fixedAnchors, ...locPlates, ...charTags], {
+    padX: 7,
+    padY: 6,
+    bounds: { minX: 26, maxX: mapW - 26, minY: 26, maxY: mapH - 26 },
+    iterations: 55,
+  });
+
+  const bindTempMapDrag = (el, item, leaderLine, onClick) => {
+    let moved = false;
+    el.addEventListener('mousedown', (evt) => {
+      if (evt.button !== 0) return;
+      evt.stopPropagation();
+      moved = false;
+      const startX = evt.clientX;
+      const startY = evt.clientY;
+      const originX = item.x;
+      const originY = item.y;
+
+      const onMove = (moveEvt) => {
+        const dx = moveEvt.clientX - startX;
+        const dy = moveEvt.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (!moved) {
+          moved = true;
+          el.classList.add('is-dragging');
+          hideHoverCard();
+        }
+        const scale = state.mapTransform.scale || 1;
+        item.x = originX + dx / scale;
+        item.y = originY + dy / scale;
+        el.setAttribute('transform', `translate(${item.x.toFixed(1)}, ${item.y.toFixed(1)})`);
+        if (leaderLine) {
+          leaderLine.setAttribute('x2', item.x.toFixed(1));
+          leaderLine.setAttribute('y2', item.y.toFixed(1));
+          leaderLine.style.display = '';
+        }
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        el.classList.remove('is-dragging');
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
+    el.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      if (moved) {
+        moved = false;
+        return;
+      }
+      onClick();
+    });
+  };
+
+  // 3) 绘制固定地点圆点
+  for (const loc of locations) {
     const typeMeta = LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
     const g = svgEl('g', {
       class: 'map-pin-group',
       transform: `translate(${loc.x}, ${loc.y})`,
       'data-loc-id': loc.id,
     });
-
-    // 外圈光晕 + 主圆点
     g.appendChild(svgEl('circle', { r: 16, fill: typeMeta.color, opacity: '0.16' }));
     g.appendChild(svgEl('circle', { r: 8, fill: typeMeta.color, stroke: '#fffaf3', 'stroke-width': '2.5' }));
-
-    // 地名铭牌
-    const labelW = Math.max(76, loc.name.length * 14 + 22);
-    g.appendChild(
-      svgEl('rect', {
-        class: 'map-pin-label-bg',
-        x: (-labelW / 2).toFixed(1),
-        y: -40,
-        width: labelW,
-        height: 25,
-      })
-    );
-    const labelText = svgEl('text', { class: 'map-pin-label', x: 0, y: -23 });
-    labelText.textContent = loc.name;
-    g.appendChild(labelText);
-
     g.addEventListener('mouseenter', (evt) => showHoverCard(buildLocationHoverHtml(loc), evt));
     g.addEventListener('mousemove', positionHoverCard);
     g.addEventListener('mouseleave', hideHoverCard);
@@ -1269,46 +1538,85 @@ function renderMap() {
       evt.stopPropagation();
       openLocationDrawer(loc.id);
     });
-
     pinLayer.appendChild(g);
-
-    // 在地点下方排布 1-3 个代表人物标签，鼠标悬浮直接看人名卡片
-    const repChars = (loc.characters || [])
-      .map((cid) => charsById.get(cid))
-      .filter(Boolean)
-      .slice(0, 3);
-
-    repChars.forEach((ch, idx) => {
-      const short = ch.shortName || ch.name;
-      const tagW = Math.max(46, short.length * 12 + 14);
-      const totalSpan = repChars.length * 56;
-      const offsetX = -totalSpan / 2 + idx * 56 + 28;
-      const offsetY = 26;
-
-      const cg = svgEl('g', {
-        class: 'map-char-tag',
-        transform: `translate(${(loc.x + offsetX).toFixed(1)}, ${(loc.y + offsetY).toFixed(1)})`,
-      });
-      cg.appendChild(svgEl('rect', { x: -tagW / 2, y: -10, width: tagW, height: 20 }));
-      const ct = svgEl('text', { x: 0, y: 0 });
-      ct.textContent = short;
-      cg.appendChild(ct);
-
-      cg.addEventListener('mouseenter', (evt) => {
-        evt.stopPropagation();
-        showHoverCard(buildCharacterHoverHtml(ch), evt);
-      });
-      cg.addEventListener('mousemove', positionHoverCard);
-      cg.addEventListener('mouseleave', hideHoverCard);
-      cg.addEventListener('click', (evt) => {
-        evt.stopPropagation();
-        openCharacterDrawer(ch.id);
-      });
-      pinLayer.appendChild(cg);
-    });
   }
 
-  rootG.appendChild(pinLayer);
+  // 4) 绘制地名铭牌（可临时拖动 + 偏移自动指引线）
+  for (const plate of locPlates) {
+    const distFromDefault = Math.hypot(plate.x - plate.anchorX, plate.y - (plate.anchorY - 28));
+    const leader = svgEl('line', {
+      class: 'map-leader-line',
+      x1: plate.anchorX.toFixed(1),
+      y1: plate.anchorY.toFixed(1),
+      x2: plate.x.toFixed(1),
+      y2: plate.y.toFixed(1),
+    });
+    if (distFromDefault < 6) leader.style.display = 'none';
+    leaderLayer.appendChild(leader);
+
+    const lg = svgEl('g', {
+      class: 'map-pin-label-group',
+      transform: `translate(${plate.x.toFixed(1)}, ${plate.y.toFixed(1)})`,
+      'data-loc-id': plate.loc.id,
+    });
+    lg.appendChild(
+      svgEl('rect', {
+        class: 'map-pin-label-bg',
+        x: (-plate.w / 2).toFixed(1),
+        y: (-plate.h / 2).toFixed(1),
+        width: plate.w.toFixed(1),
+        height: plate.h,
+      })
+    );
+    const labelText = svgEl('text', { class: 'map-pin-label', x: 0, y: 4.5 });
+    labelText.textContent = plate.loc.name;
+    lg.appendChild(labelText);
+
+    lg.addEventListener('mouseenter', (evt) => {
+      if (!lg.classList.contains('is-dragging')) showHoverCard(buildLocationHoverHtml(plate.loc), evt);
+    });
+    lg.addEventListener('mousemove', (evt) => {
+      if (!lg.classList.contains('is-dragging')) positionHoverCard(evt);
+    });
+    lg.addEventListener('mouseleave', hideHoverCard);
+    bindTempMapDrag(lg, plate, leader, () => openLocationDrawer(plate.loc.id));
+    labelLayer.appendChild(lg);
+  }
+
+  // 5) 绘制人物小标签（已按真实宽度排布并自动错位，同样支持临时拖动）
+  for (const tag of charTags) {
+    const distFromAnchor = Math.hypot(tag.x - tag.anchorX, tag.y - tag.anchorY);
+    const leader = svgEl('line', {
+      class: 'map-leader-line',
+      x1: tag.anchorX.toFixed(1),
+      y1: tag.anchorY.toFixed(1),
+      x2: tag.x.toFixed(1),
+      y2: tag.y.toFixed(1),
+    });
+    if (distFromAnchor < 42) leader.style.display = 'none';
+    leaderLayer.appendChild(leader);
+
+    const cg = svgEl('g', {
+      class: 'map-char-tag',
+      transform: `translate(${tag.x.toFixed(1)}, ${tag.y.toFixed(1)})`,
+    });
+    cg.appendChild(svgEl('rect', { x: (-tag.w / 2).toFixed(1), y: -10, width: tag.w.toFixed(1), height: 20 }));
+    const ct = svgEl('text', { x: 0, y: 0 });
+    ct.textContent = tag.short;
+    cg.appendChild(ct);
+
+    cg.addEventListener('mouseenter', (evt) => {
+      evt.stopPropagation();
+      if (!cg.classList.contains('is-dragging')) showHoverCard(buildCharacterHoverHtml(tag.ch), evt);
+    });
+    cg.addEventListener('mousemove', (evt) => {
+      if (!cg.classList.contains('is-dragging')) positionHoverCard(evt);
+    });
+    cg.addEventListener('mouseleave', hideHoverCard);
+    bindTempMapDrag(cg, tag, leader, () => openCharacterDrawer(tag.ch.id));
+    labelLayer.appendChild(cg);
+  }
+
   fitSvgTransform('map', mapW, mapH);
 }
 
@@ -1364,7 +1672,7 @@ function bindPanZoom(kind) {
   let originY = 0;
 
   vp.addEventListener('mousedown', (e) => {
-    if (e.target.closest('.graph-node, .map-pin-group, .map-char-tag')) return;
+    if (e.target.closest('.graph-node, .map-pin-group, .map-pin-label-group, .map-char-tag')) return;
     dragging = true;
     vp.classList.add('dragging');
     const t = kind === 'graph' ? state.graphTransform : state.mapTransform;
@@ -1423,10 +1731,10 @@ function bindPanZoom(kind) {
   $(kind === 'graph' ? 'graphZoomIn' : 'mapZoomIn').addEventListener('click', () => zoomStep(1.18));
   $(kind === 'graph' ? 'graphZoomOut' : 'mapZoomOut').addEventListener('click', () => zoomStep(0.84));
   $(kind === 'graph' ? 'graphZoomReset' : 'mapZoomReset').addEventListener('click', () => {
-    if (kind === 'graph') fitSvgTransform('graph', 1280, 780);
-    else {
-      const vb = (state.activeBook?.map?.viewBox || '0 0 1000 620').split(/\s+/).map(Number);
-      fitSvgTransform('map', vb[2] || 1000, vb[3] || 620);
+    if (kind === 'graph') {
+      renderGraph();
+    } else {
+      renderMap();
     }
   });
 }
@@ -1858,7 +2166,7 @@ function bindEvents() {
     if (!e.target.closest('.graph-node')) closeDrawer();
   });
   $('mapViewport').addEventListener('click', (e) => {
-    if (!e.target.closest('.map-pin-group, .map-char-tag')) closeDrawer();
+    if (!e.target.closest('.map-pin-group, .map-pin-label-group, .map-char-tag')) closeDrawer();
   });
 
   // Admin tabs
