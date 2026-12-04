@@ -113,7 +113,7 @@ function switchRoute(route) {
     renderSidebarBooks();
     renderShelf();
   } else if (route === 'admin') {
-    $('topbarTitle').textContent = '加书与书库管理';
+    $('topbarTitle').textContent = '管理书籍';
     $('topbarMeta').textContent = '生成外部 AI 提示词 · 一键导入 JSON';
     renderSidebarBooks();
     renderAdminBooks();
@@ -1091,8 +1091,9 @@ function renderGraph() {
   }
   rootG.appendChild(zoneLayer);
 
-  // 2) 关系连线与关系标签（先计算几何并自动错开互相遮挡的边标签）
-  const edgeLayer = svgEl('g');
+  // 2) 关系连线层（强制低于所有关系标签与人物节点层）
+  const edgeLineLayer = svgEl('g', { class: 'graph-edge-line-layer' });
+  const edgeLabelLayer = svgEl('g', { class: 'graph-edge-label-layer' });
   const pairCount = new Map();
   const edgeRecords = [];
 
@@ -1133,7 +1134,7 @@ function renderGraph() {
   for (const rec of edgeRecords) {
     const { rel, idx, geom, labelBox } = rec;
     const style = REL_STYLE[rel.type] || REL_STYLE.friend;
-    const g = svgEl('g', {
+    const lineGroup = svgEl('g', {
       class: 'graph-edge-group',
       'data-from': rel.from,
       'data-to': rel.to,
@@ -1149,10 +1150,18 @@ function renderGraph() {
     if (rel.bidirectional === false) pathAttrs['marker-end'] = `url(#arrow-${rel.type in REL_STYLE ? rel.type : 'friend'})`;
 
     const pathEl = svgEl('path', pathAttrs);
-    g.appendChild(pathEl);
+    lineGroup.appendChild(pathEl);
     rec.pathEl = pathEl;
+    edgeLineLayer.appendChild(lineGroup);
 
     if (rel.label && labelBox) {
+      rec.manualOffset = { dx: labelBox.x - geom.mx, dy: labelBox.y - geom.my };
+      const labelGroup = svgEl('g', {
+        class: 'graph-edge-label-group',
+        'data-from': rel.from,
+        'data-to': rel.to,
+        'data-edge-idx': idx,
+      });
       const rectEl = svgEl('rect', {
         class: 'edge-label-bg',
         x: (labelBox.x - labelBox.w / 2).toFixed(1),
@@ -1166,15 +1175,83 @@ function renderGraph() {
         y: labelBox.y.toFixed(1),
       });
       textEl.textContent = rel.label;
-      g.appendChild(rectEl);
-      g.appendChild(textEl);
+      labelGroup.appendChild(rectEl);
+      labelGroup.appendChild(textEl);
+
+      let labelDragMoved = false;
+      labelGroup.addEventListener('mousedown', (evt) => {
+        if (evt.button !== 0) return;
+        evt.stopPropagation();
+        labelDragMoved = false;
+        const startX = evt.clientX;
+        const startY = evt.clientY;
+        const originX = labelBox.x;
+        const originY = labelBox.y;
+
+        const onMove = (moveEvt) => {
+          const dxScreen = moveEvt.clientX - startX;
+          const dyScreen = moveEvt.clientY - startY;
+          if (!labelDragMoved && Math.hypot(dxScreen, dyScreen) < 4) return;
+          if (!labelDragMoved) {
+            labelDragMoved = true;
+            labelGroup.classList.add('is-dragging');
+            hideHoverCard();
+          }
+          const scale = state.graphTransform.scale || 1;
+          labelBox.x = originX + dxScreen / scale;
+          labelBox.y = originY + dyScreen / scale;
+          rec.manualOffset.dx = labelBox.x - rec.geom.mx;
+          rec.manualOffset.dy = labelBox.y - rec.geom.my;
+          rectEl.setAttribute('x', (labelBox.x - labelBox.w / 2).toFixed(1));
+          rectEl.setAttribute('y', (labelBox.y - 10).toFixed(1));
+          textEl.setAttribute('x', labelBox.x.toFixed(1));
+          textEl.setAttribute('y', labelBox.y.toFixed(1));
+        };
+
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          labelGroup.classList.remove('is-dragging');
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+
+      labelGroup.addEventListener('mouseenter', (evt) => {
+        if (labelGroup.classList.contains('is-dragging')) return;
+        highlightEdgeFocus(rel.from, rel.to, idx);
+        const cFrom = chars.find((c) => c.id === rel.from);
+        const cTo = chars.find((c) => c.id === rel.to);
+        if (cFrom && cTo) {
+          showHoverCard(
+            `<div class="hover-card-head"><div class="hover-card-name">${escapeHtml(rel.label)}</div></div>
+             <div class="hover-card-hook">${escapeHtml(cFrom.shortName || cFrom.name)} ${rel.bidirectional === false ? '→' : '↔'} ${escapeHtml(cTo.shortName || cTo.name)}</div>
+             <div class="hover-card-foot">按住标签可临时拖动避让（不保存）</div>`,
+            evt
+          );
+        }
+      });
+      labelGroup.addEventListener('mousemove', (evt) => {
+        if (!labelGroup.classList.contains('is-dragging')) positionHoverCard(evt);
+      });
+      labelGroup.addEventListener('mouseleave', () => {
+        if (labelGroup.classList.contains('is-dragging')) return;
+        applyGraphFilterHighlight();
+        hideHoverCard();
+      });
+      labelGroup.addEventListener('click', (evt) => {
+        evt.stopPropagation();
+        if (labelDragMoved) labelDragMoved = false;
+      });
+
+      edgeLabelLayer.appendChild(labelGroup);
       rec.rectEl = rectEl;
       rec.textEl = textEl;
     }
-
-    edgeLayer.appendChild(g);
   }
-  rootG.appendChild(edgeLayer);
+  rootG.appendChild(edgeLineLayer);
+  rootG.appendChild(edgeLabelLayer);
 
   const updateConnectedEdges = (charId) => {
     for (const rec of edgeRecords) {
@@ -1183,12 +1260,17 @@ function renderGraph() {
       const p2 = positions.get(rec.rel.to);
       if (!p1 || !p2) continue;
       const geom = computeEdgeGeometry(p1, p2, rec.rel, rec.seen);
+      rec.geom = geom;
       rec.pathEl.setAttribute('d', geom.d);
       if (rec.rectEl && rec.textEl && rec.labelBox) {
-        rec.rectEl.setAttribute('x', (geom.mx - rec.labelBox.w / 2).toFixed(1));
-        rec.rectEl.setAttribute('y', (geom.my - 10).toFixed(1));
-        rec.textEl.setAttribute('x', geom.mx.toFixed(1));
-        rec.textEl.setAttribute('y', geom.my.toFixed(1));
+        const lx = geom.mx + (rec.manualOffset ? rec.manualOffset.dx : 0);
+        const ly = geom.my + (rec.manualOffset ? rec.manualOffset.dy : 0);
+        rec.labelBox.x = lx;
+        rec.labelBox.y = ly;
+        rec.rectEl.setAttribute('x', (lx - rec.labelBox.w / 2).toFixed(1));
+        rec.rectEl.setAttribute('y', (ly - 10).toFixed(1));
+        rec.textEl.setAttribute('x', lx.toFixed(1));
+        rec.textEl.setAttribute('y', ly.toFixed(1));
       }
     }
   };
@@ -1324,7 +1406,7 @@ function renderGraph() {
 function highlightGraphFocus(charId) {
   const svg = $('graphSvg');
   const connected = new Set([charId]);
-  svg.querySelectorAll('.graph-edge-group').forEach((edge) => {
+  svg.querySelectorAll('.graph-edge-group, .graph-edge-label-group').forEach((edge) => {
     const isLinked = edge.dataset.from === charId || edge.dataset.to === charId;
     edge.classList.toggle('dimmed', !isLinked);
     edge.classList.toggle('highlighted', isLinked);
@@ -1332,6 +1414,20 @@ function highlightGraphFocus(charId) {
       connected.add(edge.dataset.from);
       connected.add(edge.dataset.to);
     }
+  });
+  svg.querySelectorAll('.graph-node').forEach((node) => {
+    node.classList.toggle('dimmed', !connected.has(node.dataset.charId));
+  });
+}
+
+function highlightEdgeFocus(fromId, toId, edgeIdx) {
+  const svg = $('graphSvg');
+  const connected = new Set([fromId, toId]);
+  const targetIdx = String(edgeIdx);
+  svg.querySelectorAll('.graph-edge-group, .graph-edge-label-group').forEach((edge) => {
+    const isTarget = edge.dataset.edgeIdx === targetIdx;
+    edge.classList.toggle('dimmed', !isTarget);
+    edge.classList.toggle('highlighted', isTarget);
   });
   svg.querySelectorAll('.graph-node').forEach((node) => {
     node.classList.toggle('dimmed', !connected.has(node.dataset.charId));
@@ -1362,7 +1458,7 @@ function applyGraphFilterHighlight() {
   svg.querySelectorAll('.graph-node').forEach((node) => {
     node.classList.toggle('dimmed', isFiltered && !matchedIds.has(node.dataset.charId));
   });
-  svg.querySelectorAll('.graph-edge-group').forEach((edge) => {
+  svg.querySelectorAll('.graph-edge-group, .graph-edge-label-group').forEach((edge) => {
     edge.classList.remove('highlighted');
     const keep = !isFiltered || (matchedIds.has(edge.dataset.from) && matchedIds.has(edge.dataset.to));
     edge.classList.toggle('dimmed', !keep);
@@ -1672,7 +1768,7 @@ function bindPanZoom(kind) {
   let originY = 0;
 
   vp.addEventListener('mousedown', (e) => {
-    if (e.target.closest('.graph-node, .map-pin-group, .map-pin-label-group, .map-char-tag')) return;
+    if (e.target.closest('.graph-node, .graph-edge-label-group, .map-pin-group, .map-pin-label-group, .map-char-tag')) return;
     dragging = true;
     vp.classList.add('dragging');
     const t = kind === 'graph' ? state.graphTransform : state.mapTransform;

@@ -942,11 +942,26 @@ html, body {
   letter-spacing: 0.6px;
 }
 
-.graph-edge-group {
+.graph-edge-group,
+.graph-edge-label-group {
   transition: opacity 0.2s ease;
 }
 
-.graph-edge-group.dimmed {
+.graph-edge-label-group {
+  cursor: grab;
+}
+
+.graph-edge-label-group.is-dragging {
+  cursor: grabbing;
+}
+
+.graph-edge-label-group.highlighted .edge-label-bg {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.graph-edge-group.dimmed,
+.graph-edge-label-group.dimmed {
   opacity: 0.12;
 }
 

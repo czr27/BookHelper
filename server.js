@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3456;
+const HOST = process.env.HOST || '0.0.0.0'; // 默认监听局域网，便于微信小程序同步；仅本机访问请设置 HOST=127.0.0.1
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
@@ -325,6 +326,18 @@ function serveStatic(req, res, urlObj) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+function printLanHints() {
+  if (HOST === '127.0.0.1' || HOST === 'localhost') return;
+  const nets = require('os').networkInterfaces();
+  Object.keys(nets).forEach((name) => {
+    (nets[name] || []).forEach((n) => {
+      if (n.family === 'IPv4' && !n.internal) {
+        console.log(`  局域网访问（小程序同步填这个）：http://${n.address}:${PORT}`);
+      }
+    });
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const urlObj = new URL(req.url, `http://localhost:${PORT}`);
@@ -339,7 +352,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, HOST, () => {
+  printLanHints();
   console.log(`\n  BookHelper 已启动：http://localhost:${PORT}`);
   console.log(`  书籍数据目录：${BOOKS_DIR}\n`);
 });
