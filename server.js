@@ -121,6 +121,7 @@ function listBooks() {
         publisher: book.publisher || '',
         era: book.era || '',
         themeColor: book.themeColor || '#8B3A2B',
+        cover: book.cover || null,
         summary: book.summary || '',
         characterCount: Array.isArray(book.characters) ? book.characters.length : 0,
         relationCount: Array.isArray(book.relations) ? book.relations.length : 0,

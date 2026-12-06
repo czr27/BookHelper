@@ -38,7 +38,7 @@
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
-          <span>管理书籍</span>
+          <span>书库管理</span>
         </button>
       </nav>
 
@@ -256,17 +256,17 @@
       <main class="view-container admin-view" id="viewAdmin" hidden>
         <div class="admin-header">
           <div>
-            <h2 class="serif-heading">管理书籍</h2>
-            <p class="muted-text">无需配置 API：生成专属提示词发给任意 AI，拿到 JSON 后一键导入即可入库（重名自动编号）。</p>
+            <h2 class="serif-heading">书库管理</h2>
+            <p class="muted-text">管理本地藏书 JSON，或生成专属提示词发给任意 AI 一键导入新书（重名自动编号）。</p>
           </div>
           <div class="admin-tabs">
-            <button class="tab-pill active" data-admin-tab="ai-create">生成 AI 提示词 & 一键导入</button>
-            <button class="tab-pill" data-admin-tab="books">书库管理（增删改）</button>
+            <button class="tab-pill active" data-admin-tab="books">书库管理</button>
+            <button class="tab-pill" data-admin-tab="ai-create">生成 AI 提示词 & 一键导入</button>
           </div>
         </div>
 
         <!-- Admin Tab 1: 生成外部 AI 提示词 + 一键导入 JSON -->
-        <section class="admin-panel" id="adminPanelAiCreate">
+        <section class="admin-panel" id="adminPanelAiCreate" hidden>
           <div class="admin-split two-col">
             <div class="panel-card">
               <div class="panel-card-header">
@@ -286,18 +286,29 @@
                 </div>
                 <div class="form-grid-2">
                   <label class="field">
-                    <span>作者（选填）</span>
-                    <input type="text" id="aiAuthor" placeholder="可留空，让 AI 自动补全" />
+                    <span>封面风格（AI 生成）</span>
+                    <select class="field-select" id="aiCoverStyle">
+                      <option value="pixel" selected>像素风</option>
+                      <option value="vector">矢量风（SVG）</option>
+                      <option value="image">Base64 图片</option>
+                      <option value="text">仅文字封面兜底</option>
+                    </select>
                   </label>
-                  <label class="checkbox-field" style="align-self:end;padding-bottom:8px;">
+                  <label class="checkbox-field" style="align-self:end;padding-bottom:10px;">
                     <input type="checkbox" id="aiIncludeMap" checked />
                     <span>同时生成「场景与地图总览」</span>
                   </label>
                 </div>
-                <label class="field">
-                  <span>额外要求（选填）</span>
-                  <input type="text" id="aiExtraNotes" placeholder="例如：重点区分同名人；人物控制在 16 个左右；配手绘风地图" />
-                </label>
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>作者（选填）</span>
+                    <input type="text" id="aiAuthor" placeholder="可留空，让 AI 自动补全" />
+                  </label>
+                  <label class="field">
+                    <span>额外要求（选填）</span>
+                    <input type="text" id="aiExtraNotes" placeholder="例如：重点区分同名人；配手绘风地图" />
+                  </label>
+                </div>
                 <label class="field">
                   <span>生成的提示词（复制发给 DeepSeek / ChatGPT / Claude / Kimi 等任意 AI）</span>
                   <textarea class="code-editor prompt-box" id="generatedPromptBox" readonly></textarea>
@@ -325,7 +336,7 @@
         </section>
 
         <!-- Admin Tab 2: 书籍管理 -->
-        <section class="admin-panel" id="adminPanelBooks" hidden>
+        <section class="admin-panel" id="adminPanelBooks">
           <div class="admin-split">
             <div class="admin-list-col">
               <div class="panel-card">

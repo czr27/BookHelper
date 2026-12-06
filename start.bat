@@ -13,6 +13,6 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 echo   Staring...
-start "" "http://localhost:3456"
+REM start "" "http://localhost:3456"
 node "%~dp0server.js"
 pause

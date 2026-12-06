@@ -27,7 +27,12 @@ description: 为 BookHelper 读书人物图谱系统新增或完善一本书的�
   - `type` 仅从 `family | marriage | love | friend | rival | servant | ally` 中选择。
   - 涉及后期反转或剧透的关系（如后期才结婚、隐藏血缘），务必设置 `"spoiler": true`，防剧透模式下会自动隐藏。
 
-### 3. 判断是否需要「场景与地图总览」(`map`)
+### 3. 为书籍配备封面 (`cover`)
+- 默认推荐**像素风**（`type: "pixel"`）：提供 `bg` 底色、单字符 `palette` 调色板与 `16列×20行` 的 `grid` 像素画矩阵（`"."` 为透明底色），紧扣本书最具代表性的意象。
+- 也支持**矢量风**（`type: "vector"`，`viewBox` + `bg` + `svg`）或 **Base64 图片**（`type: "image"`，`data: "data:image/png;base64,..."`）。
+- 若省略 `cover`，系统会自动使用 `themeColor` 生成典雅文字封面作为兜底。
+
+### 4. 判断是否需要「场景与地图总览」(`map`)
 - 若该书具有鲜明的空间/庄园/地理脉络（如《飘》《红楼梦》《指环王》《呼啸山庄》《百年孤独》等），务必提供 `map` 字段：
   - 梳理 `5–10` 个最具代表性的地点（`type`: `estate | city | landmark | region`），坐标分布在 `viewBox: "0 0 1000 620"` 内（`x: 120–880`, `y: 120–520`），彼此留出足够间距供地名牌和关联人物小标签展示。
   - 优先编写简洁优雅的复古手绘风 `backgroundSvg`（含双线地图边框、河流/道路/区域轮廓、指南针等，颜色尽量复用 `var(--border-strong)` / `var(--text-muted)` 以自动适配浅色与暗黑模式）。

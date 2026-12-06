@@ -34,7 +34,7 @@ const state = {
   graphSearch: '',
   selectedEntity: null, // { type: 'character' | 'location', id }
   drawerEditMode: false,
-  adminTab: 'ai-create',
+  adminTab: 'books',
   adminEditingId: null,
   graphTransform: { x: 0, y: 0, scale: 1 },
   mapTransform: { x: 0, y: 0, scale: 1 },
@@ -113,8 +113,8 @@ function switchRoute(route) {
     renderSidebarBooks();
     renderShelf();
   } else if (route === 'admin') {
-    $('topbarTitle').textContent = '管理书籍';
-    $('topbarMeta').textContent = '生成外部 AI 提示词 · 一键导入 JSON';
+    $('topbarTitle').textContent = '书库管理';
+    $('topbarMeta').textContent = '管理本地藏书 · 生成外部 AI 提示词与一键导入';
     renderSidebarBooks();
     renderAdminBooks();
     updateGeneratedPrompt();
@@ -333,7 +333,7 @@ function renderSidebarBooks() {
       const active = state.route === 'book' && state.activeBook?.id === b.id;
       return `
         <button class="sidebar-book-item${active ? ' active' : ''}" data-book-id="${escapeHtml(b.id)}">
-          <span class="book-spine-dot" style="background:${escapeHtml(b.themeColor || '#8B3A2B')}"></span>
+          ${renderBookCoverHtml(b, true)}
           <div class="sidebar-book-info">
             <div class="sidebar-book-title">${escapeHtml(b.title)}</div>
             <div class="sidebar-book-sub">${escapeHtml(b.translator ? `${b.translator}译` : b.author || '未标注作者')}</div>
@@ -347,6 +347,70 @@ function renderSidebarBooks() {
     btn.addEventListener('click', () => openBook(btn.dataset.bookId));
   });
   bindBookDragDrop(container, '.sidebar-book-item');
+}
+
+function renderTextCoverHtml(book, isMini = false) {
+  const bg = escapeHtml(book.themeColor || '#8B3A2B');
+  const titleText = isMini ? (book.title || '书').slice(0, 1) : book.title || '未命名';
+  return `<div class="book-cover-text" style="background:${bg}">
+    <div class="book-cover-text-title">${escapeHtml(titleText)}</div>
+    ${isMini ? '' : `<div class="book-cover-text-author">${escapeHtml(book.author || '')}</div>`}
+  </div>`;
+}
+
+function renderBookCoverHtml(book, isMini = false) {
+  const cls = isMini ? 'book-cover-wrap mini' : 'book-cover-wrap';
+  const cover = book.cover;
+  const fallback = renderTextCoverHtml(book, isMini);
+  if (!cover) return `<div class="${cls}">${fallback}</div>`;
+
+  // 直接传 base64 字符串或 { type: 'image', data: 'data:image/...' }
+  const imgSrc = typeof cover === 'string' && cover.startsWith('data:image/') ? cover : cover.type === 'image' ? cover.data || cover.src : '';
+  if (imgSrc) {
+    return `<div class="${cls}">
+      <img class="book-cover-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(book.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div style="display:none;width:100%;height:100%;">${fallback}</div>
+    </div>`;
+  }
+
+  // 像素风封面：{ type: 'pixel', bg, palette, grid }
+  if (cover.type === 'pixel' && Array.isArray(cover.grid) && cover.grid.length > 0 && cover.palette) {
+    const rows = cover.grid.length;
+    const cols = Math.max(...cover.grid.map((r) => String(r).length), 1);
+    const bg = cover.bg || book.themeColor || '#2A221C';
+    let rects = `<rect width="${cols}" height="${rows}" fill="${escapeHtml(bg)}"/>`;
+    for (let y = 0; y < rows; y++) {
+      const row = String(cover.grid[y]);
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        const color = cover.palette[ch];
+        if (!color || color === 'transparent' || color === 'none') continue;
+        rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${escapeHtml(color)}"/>`;
+      }
+    }
+    return `<div class="${cls}">
+      <svg class="book-cover-svg" viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">${rects}</svg>
+    </div>`;
+  }
+
+  // 矢量风封面：{ type: 'vector', viewBox, bg, svg }
+  if (cover.type === 'vector' && cover.svg) {
+    const vb = escapeHtml(cover.viewBox || '0 0 120 160');
+    const bg = cover.bg ? `<rect width="100%" height="100%" fill="${escapeHtml(cover.bg)}"/>` : '';
+    return `<div class="${cls}">
+      <svg class="book-cover-svg" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${bg}${cover.svg}</svg>
+    </div>`;
+  }
+
+  return `<div class="${cls}">${fallback}</div>`;
+}
+
+function getShelfTitleFontSize(title, hasTranslator) {
+  const len = Array.from(String(title || '')).length + (hasTranslator ? 2 : 0);
+  if (len <= 7) return 18;
+  if (len <= 9) return 16;
+  if (len <= 11) return 15;
+  return 14;
 }
 
 function renderShelf() {
@@ -370,11 +434,11 @@ function renderShelf() {
     .map(
       (b) => `
       <article class="book-card" data-book-id="${escapeHtml(b.id)}">
-        <div class="book-card-spine" style="background:${escapeHtml(b.themeColor || '#8B3A2B')}"></div>
+        ${renderBookCoverHtml(b)}
         <div class="book-card-content">
           <div class="book-card-top">
-            <h3 class="book-card-title">《${escapeHtml(b.title)}》</h3>
-            <div style="display:flex;align-items:center;gap:6px;">
+            <h3 class="book-card-title" style="font-size:${getShelfTitleFontSize(b.title, Boolean(b.translator))}px;">《${escapeHtml(b.title)}》</h3>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
               ${b.translator ? `<span class="book-card-translator">${escapeHtml(b.translator)}译本</span>` : ''}
               <span class="drag-grip" title="按住拖拽调整书籍顺序">⋮⋮</span>
             </div>
@@ -1916,13 +1980,74 @@ function switchAdminTab(tab) {
   if (tab === 'ai-create') updateGeneratedPrompt();
 }
 
-function buildExternalBookPrompt({ title, translator, author, includeMap, extraNotes }) {
+function buildExternalBookPrompt({ title, translator, author, includeMap, coverStyle = 'pixel', extraNotes }) {
   const bookTitle = title || '《请填入书名》';
   const transText = translator || '通行经典中译本（若为中文原著请留空）';
   const authorText = author || '请自动补全作者';
   const mapRequirement = includeMap
     ? `是：请梳理书中最关键、最有空间脉络的场景地点，并务必编写精美的复古手绘风 \`backgroundSvg\`（使用 \`viewBox="0 0 1000 620"\`，包含双线边框、地形/河流/海域/道路或建筑区块、区域中文标注、指南针；线条和文字色优先用 \`var(--border-strong)\` / \`var(--text-muted)\` / \`var(--text-main)\` 以兼容浅色与夜间模式；地点坐标 x 在 140–860、y 在 120–520 之间分散不重叠）。`
     : '否（省略 map 字段）';
+
+  const coverReqMap = {
+    pixel: '像素风（type: "pixel"）：绘制一张 15列×20行（经典 3:4 书封比例）的像素画封面（palette 放单字符调色板，grid 放 20 行长度为 15 的字符串，用 "." 表示透明底色），紧扣本书最具代表性的意象（如建筑剪影、夕阳、帆船、月亮等），色彩复古协调。',
+    vector: '矢量风（type: "vector"）：提供 viewBox="0 0 120 160"（经典 3:4 书封比例）、bg 底色与精简典雅的 svg 矢量图形标签（path/rect/circle/polygon 等），突出本书核心视觉意象。',
+    image: 'Base64 图片（type: "image"）：在 cover.data 中提供完整的 3:4 比例 "data:image/png;base64,..." 或 "data:image/jpeg;base64,..." 图片数据（若当前无法生成位图，可改用 pixel 或省略 cover 由系统文字封面兜底）。',
+    text: '仅文字封面兜底（省略 cover 字段即可，系统会自动用 themeColor 生成典雅文字封面）。',
+  };
+  const coverRequirement = coverReqMap[coverStyle] || coverReqMap.pixel;
+
+  const coverExampleMap = {
+    pixel: `
+  "cover": {
+    "type": "pixel",
+    "bg": "#3A201A",
+    "palette": {
+      ".": "transparent",
+      "s": "#D96B43",
+      "o": "#F2A65A",
+      "y": "#FAD689",
+      "w": "#FBF4E4",
+      "r": "#7C2D1E",
+      "g": "#3A5A40"
+    },
+    "grid": [
+      "sssssssssssssss",
+      "ssoooooooooooss",
+      "sooooyyyyyoooos",
+      "soooyyyyyyyooos",
+      "sooooyyyyyoooos",
+      "ssoooooooooooss",
+      ".....wwwww.....",
+      "...wwwwwwwww...",
+      "..wwwwwwwwwww..",
+      "..w..w.w.w..w..",
+      "..w..w.w.w..w..",
+      "..w..w.w.w..w..",
+      "..wwwwwwwwwww..",
+      "ggwwwwwwwwwwwgg",
+      "ggggwwwwwwwgggg",
+      "rrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrr"
+    ]
+  },`,
+    vector: `
+  "cover": {
+    "type": "vector",
+    "viewBox": "0 0 120 160",
+    "bg": "#4A251B",
+    "svg": "<circle cx='60' cy='52' r='26' fill='#F2A65A' opacity='0.9'/><path d='M 0 112 Q 60 96 120 112 L 120 160 L 0 160 Z' fill='#8B3A2B'/><polygon points='60,64 26,86 94,86' fill='#FBF4E4'/><rect x='32' y='86' width='56' height='28' fill='#FBF4E4'/><rect x='40' y='92' width='6' height='22' fill='#C9B59C'/><rect x='57' y='92' width='6' height='22' fill='#C9B59C'/><rect x='74' y='92' width='6' height='22' fill='#C9B59C'/>"
+  },`,
+    image: `
+  "cover": {
+    "type": "image",
+    "data": "data:image/png;base64,<请替换为完整Base64图片编码>"
+  },`,
+    text: '',
+  };
+  const coverExample = coverExampleMap[coverStyle] ?? coverExampleMap.pixel;
 
   const mapExample = includeMap
     ? `,
@@ -1954,6 +2079,7 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, extraN
 - 书名：${bookTitle}
 - 指定译本/译者：${transText}
 - 作者：${authorText}
+- 书本封面风格：${coverRequirement}
 - 是否生成场景/地图总览：${mapRequirement}
 - 额外要求：${extraNotes || '人物与阵营不硬性限制数量，核心标准是「足够重要、对理清剧情与克服人名混乱有帮助」，宁精勿滥。'}
 
@@ -1974,7 +2100,7 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, extraN
   "author": "玛格丽特·米切尔",
   "translator": "李美华",
   "publisher": "译林出版社",
-  "themeColor": "#8B3A2B",
+  "themeColor": "#8B3A2B",${coverExample}
   "era": "1861–1873 · 美国南北战争及战后重建",
   "summary": "以佐治亚州红土地上的塔拉庄园与亚特兰大为舞台，讲述奥哈拉家族长女斯佳丽在战争狂风中蜕变为坚韧生存者的命运史诗。",
   "readingTips": "先记四大核心圈：塔拉奥哈拉家、十二橡树威尔克斯家、亚特兰大社交圈、塔拉忠仆与邻里。",
@@ -2017,7 +2143,7 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, extraN
 }
 \`\`\`
 
-（说明：relations 的 type 可选值为 family / marriage / love / friend / rival / servant / ally；locations 的 type 可选值为 estate / city / landmark / region；importance 为 1/2/3。）
+（说明：relations 的 type 可选值为 family / marriage / love / friend / rival / servant / ally；locations 的 type 可选值为 estate / city / landmark / region；importance 为 1/2/3；cover.type 可选 pixel / vector / image，省略则自动使用文字封面兜底。）
 现在请严格按以上标准，为《${title || '目标书籍'}》输出完整的 \`\`\`json 代码块：`;
 }
 
@@ -2029,6 +2155,7 @@ function updateGeneratedPrompt() {
     translator: $('aiTranslator')?.value.trim() || '',
     author: $('aiAuthor')?.value.trim() || '',
     includeMap: $('aiIncludeMap')?.checked ?? true,
+    coverStyle: $('aiCoverStyle')?.value || 'pixel',
     extraNotes: $('aiExtraNotes')?.value.trim() || '',
   });
 }
@@ -2111,9 +2238,12 @@ function renderAdminBooks() {
     .map(
       (b) => `
       <div class="admin-book-row${state.adminEditingId === b.id ? ' active' : ''}" data-edit-id="${escapeHtml(b.id)}">
-        <div>
-          <div class="admin-book-row-title">《${escapeHtml(b.title)}》</div>
-          <div class="admin-book-row-sub">${escapeHtml(b.translator ? `${b.translator}译本` : b.author || '')} · ${b.characterCount}人</div>
+        <div class="admin-book-row-main">
+          ${renderBookCoverHtml(b, true)}
+          <div class="admin-book-row-info">
+            <div class="admin-book-row-title">《${escapeHtml(b.title)}》</div>
+            <div class="admin-book-row-sub">${escapeHtml(b.translator ? `${b.translator}译本` : b.author || '')} · ${b.characterCount}人</div>
+          </div>
         </div>
         <button class="btn btn-danger-ghost btn-xs" data-del-id="${escapeHtml(b.id)}" data-del-title="${escapeHtml(b.title)}">删除</button>
       </div>`
@@ -2207,7 +2337,7 @@ function bindEvents() {
   $('navShelf').addEventListener('click', () => switchRoute('shelf'));
   $('navAdmin').addEventListener('click', () => {
     switchRoute('admin');
-    switchAdminTab(state.adminTab || 'ai-create');
+    switchAdminTab('books');
   });
   $('shelfAddBookBtn').addEventListener('click', () => {
     switchRoute('admin');
@@ -2275,6 +2405,7 @@ function bindEvents() {
     $(id).addEventListener('input', updateGeneratedPrompt);
   });
   $('aiIncludeMap').addEventListener('change', updateGeneratedPrompt);
+  $('aiCoverStyle')?.addEventListener('change', updateGeneratedPrompt);
   $('btnCopyPrompt').addEventListener('click', () => {
     updateGeneratedPrompt();
     copyTextToClipboard($('generatedPromptBox').value, '已复制外部 AI 建书提示词！直接粘贴给任意 AI 即可');
