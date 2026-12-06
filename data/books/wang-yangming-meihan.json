@@ -704,5 +704,42 @@
         ]
       }
     ]
+  },
+  "cover": {
+    "type": "pixel",
+    "bg": "#1F302B",
+    "palette": {
+      ".": "transparent",
+      "s": "#2C423B",
+      "m": "#466359",
+      "l": "#7A998E",
+      "w": "#EFE8D8",
+      "c": "#D6CCB8",
+      "g": "#C99A49",
+      "r": "#A63A2E",
+      "k": "#16211E"
+    },
+    "grid": [
+      "sssssssssssssss",
+      "ss.....w.....ss",
+      "s.....www.....s",
+      "s....wwwww....s",
+      "s.....www.....s",
+      "ss...........ss",
+      "ssss..lll..ssss",
+      "sss..lllll..sss",
+      "ss..llmmlll..ss",
+      "s..lmmmmmmll..s",
+      "s.mmmmmmmmmmm.s",
+      "mmmmmmcccmmmmmm",
+      "mmmccccccccmmmm",
+      "ccccwwwwwwwcccc",
+      "cccwwwrrrwwwccc",
+      "cccwwwrgrwwwccc",
+      "cccwwwrrrwwwccc",
+      "kkkcccwwwccckkk",
+      "kkkkkkccckkkkkk",
+      "kkkkkkkkkkkkkkk"
+    ]
   }
 }

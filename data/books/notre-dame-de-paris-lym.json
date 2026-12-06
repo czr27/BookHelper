@@ -45,165 +45,333 @@
       "name": "爱丝美拉达",
       "shortName": "爱丝美拉达",
       "originalName": "La Esmeralda",
-      "aliases": ["爱斯梅拉达（通行译名）", "阿涅丝"],
+      "aliases": [
+        "爱斯梅拉达（通行译名）",
+        "阿涅丝"
+      ],
       "faction": "miracles",
       "role": "女主角 · 吉卜赛舞女",
       "importance": 3,
       "memoryHook": "牵着会算数的白山羊佳丽在广场起舞，美貌纯真、心地善良，却轻信英俊浮夸的卫队长。",
       "bio": "十六岁的流浪吉卜赛少女，在巴黎圣母院前的广场上以曼妙舞姿迷倒全城百姓。她心地慈悲，曾在刑台给受尽折磨的卡希魔多喂水，也因同情摔破瓦罐“嫁”给了险被绞死的穷诗人格兰古瓦。",
       "spoiler": "她其实是十五年前被吉卜赛人偷走的隐修女居迪尔的亲生女儿阿涅丝。因拒绝弗罗洛的占有欲而遭陷害刺杀菲比斯被判绞刑；虽被卡希魔多救入圣母院避难，最终仍在动乱中被弗罗洛出卖，在母女刚刚相认后被押上绞刑架。",
-      "locations": ["notre-dame", "greve-square", "court-of-miracles"],
-      "pos": { "x": 45, "y": 42 }
+      "locations": [
+        "notre-dame",
+        "greve-square",
+        "court-of-miracles"
+      ],
+      "pos": {
+        "x": 45,
+        "y": 42
+      }
     },
     {
       "id": "quasimodo",
       "name": "卡希魔多",
       "shortName": "卡希魔多",
       "originalName": "Quasimodo",
-      "aliases": ["卡西莫多（通行译名）", "敲钟人"],
+      "aliases": [
+        "卡西莫多（通行译名）",
+        "敲钟人"
+      ],
       "faction": "cathedral",
       "role": "男主角 · 圣母院敲钟人",
       "importance": 3,
       "memoryHook": "独眼、驼背、跛足、被大钟震聋双耳的“丑人王”，外表如怪兽，内心却纯粹忠贞。",
       "bio": "从小被遗弃在圣母院石床上的弃婴，由副主教克洛德收养并抚育长大。他视圣母院为自己的整个世界，对养父绝对服从，被全巴黎市民嘲笑与憎恶。",
       "spoiler": "受鞭刑示众时唯有爱丝美拉达递给他一口水，从此他对她生出至死不渝的崇敬与守护。他单枪匹马劫法场将她藏进圣母院，拼死击退误攻教堂的乞丐群；眼见恩师弗罗洛亲手把她送上绞刑架并狞笑时，他将弗罗洛推下钟楼，自己则前往藏尸窖抱着她的遗骸静静死去。",
-      "locations": ["notre-dame", "greve-square"],
-      "pos": { "x": 20, "y": 42 }
+      "locations": [
+        "notre-dame",
+        "greve-square"
+      ],
+      "pos": {
+        "x": 20,
+        "y": 42
+      }
     },
     {
       "id": "frollo",
       "name": "克洛德·弗罗洛",
       "shortName": "弗罗洛副主教",
       "originalName": "Claude Frollo",
-      "aliases": ["克洛德", "副主教"],
+      "aliases": [
+        "克洛德",
+        "副主教"
+      ],
       "faction": "cathedral",
       "role": "圣母院副主教 · 炼金术士",
       "importance": 3,
       "memoryHook": "博学阴郁、禁欲苦修的秃顶教士，痴迷炼金术与宿命论（“命运”一词刻在钟楼墙上）。",
       "bio": "出身小贵族的博学神父，早年曾善良慈悲——收养畸形弃婴卡希魔多并含辛茹苦抚养幼弟让。但长期压抑人性使他在见到爱丝美拉达后陷入毁灭性的偏执情欲。",
       "spoiler": "他暗中刺伤菲比斯并嫁祸爱丝美拉达，在绞刑架与自己之间逼她二选一；遭拒后亲手将她交出，最后在圣母院钟楼顶上狂笑观刑时，被彻底觉醒的卡希魔多推下高塔摔死。",
-      "locations": ["notre-dame", "latin-quarter"],
-      "pos": { "x": 18, "y": 20 }
+      "locations": [
+        "notre-dame",
+        "latin-quarter"
+      ],
+      "pos": {
+        "x": 18,
+        "y": 20
+      }
     },
     {
       "id": "jehan",
       "name": "让·弗罗洛",
       "shortName": "让·弗罗洛",
       "originalName": "Jehan Frollo",
-      "aliases": ["小弗罗洛"],
+      "aliases": [
+        "小弗罗洛"
+      ],
       "faction": "cathedral",
       "role": "副主教的顽劣弟弟 · 大学生",
       "importance": 1,
       "memoryHook": "成天在拉丁区逃课喝酒、泡酒馆、向哥哥要钱的十六岁顽皮大学生。",
       "bio": "副主教克洛德一手带大的幼弟，性格放荡不羁、机灵爱闹事，与哥哥的阴沉严厉截然相反，也是拉丁区学生群体的缩影。",
       "spoiler": "他在乞丐大军夜攻圣母院时跟着起哄爬上塔楼，企图偷袭卡希魔多，结果被暴怒的卡希魔多当场摔死在石墙上。",
-      "locations": ["latin-quarter", "notre-dame"],
-      "pos": { "x": 32, "y": 19 }
+      "locations": [
+        "latin-quarter",
+        "notre-dame"
+      ],
+      "pos": {
+        "x": 32,
+        "y": 19
+      }
     },
     {
       "id": "gringoire",
       "name": "皮埃尔·格兰古瓦",
       "shortName": "格兰古瓦",
       "originalName": "Pierre Gringoire",
-      "aliases": ["甘果瓦（通行译名）"],
+      "aliases": [
+        "甘果瓦（通行译名）"
+      ],
       "faction": "miracles",
       "role": "穷酸剧作家 · 爱丝美拉达名义丈夫",
       "importance": 2,
       "memoryHook": "开篇神秘剧演砸的倒霉诗人，机灵圆滑、贪生怕死，却格外疼爱小山羊佳丽。",
       "bio": "满腹诗文却身无分文的街头文人，误闯巴黎地下黑帮“奇迹宫”险遭绞死，幸被爱丝美拉达按行规摔瓦罐认作“名义丈夫”才捡回一命。",
       "spoiler": "虽是全书最清醒的旁观者，但危机时刻骨子里的利己本能占了上风——在营救爱丝美拉达逃离圣母院时，他宁可先救小山羊佳丽，把少女独自留给了弗罗洛。",
-      "locations": ["palais-de-justice", "court-of-miracles", "notre-dame"],
-      "pos": { "x": 45, "y": 72 }
+      "locations": [
+        "palais-de-justice",
+        "court-of-miracles",
+        "notre-dame"
+      ],
+      "pos": {
+        "x": 45,
+        "y": 72
+      }
     },
     {
       "id": "clopin",
       "name": "克洛潘·特鲁耶福",
       "shortName": "克洛潘",
       "originalName": "Clopin Trouillefou",
-      "aliases": ["乞丐王"],
+      "aliases": [
+        "乞丐王"
+      ],
       "faction": "miracles",
       "role": "奇迹宫丐帮国王",
       "importance": 2,
       "memoryHook": "威风凛凛的巴黎地下黑帮首领，装残行乞却极讲江湖义气。",
       "bio": "统治奇迹宫三教九流的“国王”，也是爱丝美拉达的保护人。他藐视国王与教会律法，在底层民众中拥有极高号召力。",
       "spoiler": "听闻爱丝美拉达即将被逐出圣母院处死，他率领数千乞丐与流浪汉夜攻圣母院打算“救人”，却因误会与卡希魔多爆发惨烈血战，最终战死在王家骑兵刀下。",
-      "locations": ["court-of-miracles", "notre-dame"],
-      "pos": { "x": 24, "y": 76 }
+      "locations": [
+        "court-of-miracles",
+        "notre-dame"
+      ],
+      "pos": {
+        "x": 24,
+        "y": 76
+      }
     },
     {
       "id": "phoebus",
       "name": "菲比斯·德·沙托佩尔",
       "shortName": "菲比斯",
       "originalName": "Phoebus de Châteaupers",
-      "aliases": ["弗比斯（通行译名）", "卫队长"],
+      "aliases": [
+        "弗比斯（通行译名）",
+        "卫队长"
+      ],
       "faction": "nobles",
       "role": "王家弓箭卫队长 · 英俊花花公子",
       "importance": 3,
       "memoryHook": "人如其名（意为太阳神）般英俊耀眼、军装华丽，实则虚荣浅薄、嗜酒好色。",
       "bio": "出身贵族的年轻军官，已有门当户对的未婚妻百合花，却靠着英雄救美的偶然机缘迷住了天真的爱丝美拉达，一心只想占有她。",
       "spoiler": "幽会时遭暗中尾随的弗罗洛刺伤，伤愈后却对被冤枉判死刑的爱丝美拉达冷酷旁观、见死不救，转头安然娶了未婚妻百合花，过上了庸俗平淡的婚姻生活。",
-      "locations": ["notre-dame", "greve-square"],
-      "pos": { "x": 74, "y": 32 }
+      "locations": [
+        "notre-dame",
+        "greve-square"
+      ],
+      "pos": {
+        "x": 74,
+        "y": 32
+      }
     },
     {
       "id": "fleur",
       "name": "百合花·德·贡德洛里耶",
       "shortName": "百合花",
       "originalName": "Fleur-de-Lys de Gondelaurier",
-      "aliases": ["弗勒尔-德-莉丝"],
+      "aliases": [
+        "弗勒尔-德-莉丝"
+      ],
       "faction": "nobles",
       "role": "菲比斯的贵族未婚妻",
       "importance": 1,
       "memoryHook": "娇生惯养、嫉妒心强的巴黎贵族千金，一眼就看出小山羊拼出的“菲比斯”名字。",
       "bio": "与菲比斯门当户对的表妹兼未婚妻，代表中世纪上流贵妇的傲慢与偏见，对吉卜赛舞女充满敌意。",
       "spoiler": "在阳台上亲眼看着爱丝美拉达被押赴刑场后，她立刻原谅了风流的未婚夫菲比斯并与之成婚。",
-      "locations": ["notre-dame"],
-      "pos": { "x": 86, "y": 19 }
+      "locations": [
+        "notre-dame"
+      ],
+      "pos": {
+        "x": 86,
+        "y": 19
+      }
     },
     {
       "id": "louisxi",
       "name": "路易十一",
       "shortName": "路易十一",
       "originalName": "Louis XI",
-      "aliases": ["法国国王"],
+      "aliases": [
+        "法国国王"
+      ],
       "faction": "nobles",
       "role": "法兰西国王",
       "importance": 2,
       "memoryHook": "衣着寒酸、疑神疑鬼、冷酷精明的老国王，既迷信占星又铁腕镇压叛乱。",
       "bio": "历史上真实存在的法国君主，在小说后半段登场。他躲在巴士底狱里审问囚犯、算计财政，把底层百姓的性命视如草芥。",
       "spoiler": "听闻乞丐夜攻圣母院，他误以为是针对自己的叛乱，毫不犹豫下令血洗广场并取消圣母院的避难权，直接导致爱丝美拉达丧命。",
-      "locations": ["palais-de-justice"],
-      "pos": { "x": 82, "y": 50 }
+      "locations": [
+        "palais-de-justice"
+      ],
+      "pos": {
+        "x": 82,
+        "y": 50
+      }
     },
     {
       "id": "gudule",
       "name": "居迪尔修女",
       "shortName": "居迪尔隐修女",
       "originalName": "Sœur Gudule / Paquette la Chantefleurie",
-      "aliases": ["帕凯特", "老鼠洞隐修女"],
+      "aliases": [
+        "帕凯特",
+        "老鼠洞隐修女"
+      ],
       "faction": "rat-hole",
       "role": "河滩广场“老鼠洞”苦修妇人",
       "importance": 2,
       "memoryHook": "守着一只精致的粉红小绣花鞋哭了十五年的疯癫妇人，疯狂诅咒所有吉卜赛人。",
       "bio": "原本是兰斯城美丽的歌女帕凯特，十五年前襁褓中的爱女阿涅丝被吉卜赛人偷走并换来一个畸形弃婴（正是卡希魔多）。她悲痛欲绝，自囚于河滩广场的石窟“老鼠洞”苦修。",
       "spoiler": "直到爱丝美拉达被押到老鼠洞外、掏出脖子上那只一模一样的粉红小鞋，她才惊觉自己诅咒了无数次的吉卜赛少女正是苦寻十五年的亲生女儿！她拼死护女对抗官兵，最终在女儿被拖走时悲痛气绝。",
-      "locations": ["greve-square"],
-      "pos": { "x": 74, "y": 78 }
+      "locations": [
+        "greve-square"
+      ],
+      "pos": {
+        "x": 74,
+        "y": 78
+      }
     }
   ],
   "relations": [
-    { "from": "frollo", "to": "quasimodo", "label": "养父与忠仆", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "frollo", "to": "jehan", "label": "亲兄弟", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "frollo", "to": "esmeralda", "label": "病态痴迷/迫害", "type": "rival", "bidirectional": false, "spoiler": false },
-    { "from": "quasimodo", "to": "esmeralda", "label": "感恩与舍命守护", "type": "love", "bidirectional": false, "spoiler": false },
-    { "from": "esmeralda", "to": "phoebus", "label": "痴心错付", "type": "love", "bidirectional": false, "spoiler": false },
-    { "from": "phoebus", "to": "fleur", "label": "贵族婚约", "type": "marriage", "bidirectional": true, "spoiler": false },
-    { "from": "esmeralda", "to": "gringoire", "label": "摔瓦罐名义夫妻", "type": "marriage", "bidirectional": true, "spoiler": false },
-    { "from": "clopin", "to": "esmeralda", "label": "丐帮保护人", "type": "ally", "bidirectional": true, "spoiler": false },
-    { "from": "clopin", "to": "gringoire", "label": "差点绞死/收编", "type": "ally", "bidirectional": true, "spoiler": false },
-    { "from": "gudule", "to": "esmeralda", "label": "十五年失散亲母女", "type": "family", "bidirectional": true, "spoiler": true },
-    { "from": "gudule", "to": "quasimodo", "label": "当年被调包的弃婴", "type": "rival", "bidirectional": false, "spoiler": true },
-    { "from": "louisxi", "to": "clopin", "label": "王权血腥镇压", "type": "rival", "bidirectional": false, "spoiler": true }
+    {
+      "from": "frollo",
+      "to": "quasimodo",
+      "label": "养父与忠仆",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "frollo",
+      "to": "jehan",
+      "label": "亲兄弟",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "frollo",
+      "to": "esmeralda",
+      "label": "病态痴迷/迫害",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": false
+    },
+    {
+      "from": "quasimodo",
+      "to": "esmeralda",
+      "label": "感恩与舍命守护",
+      "type": "love",
+      "bidirectional": false,
+      "spoiler": false
+    },
+    {
+      "from": "esmeralda",
+      "to": "phoebus",
+      "label": "痴心错付",
+      "type": "love",
+      "bidirectional": false,
+      "spoiler": false
+    },
+    {
+      "from": "phoebus",
+      "to": "fleur",
+      "label": "贵族婚约",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "esmeralda",
+      "to": "gringoire",
+      "label": "摔瓦罐名义夫妻",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "clopin",
+      "to": "esmeralda",
+      "label": "丐帮保护人",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "clopin",
+      "to": "gringoire",
+      "label": "差点绞死/收编",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "gudule",
+      "to": "esmeralda",
+      "label": "十五年失散亲母女",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "gudule",
+      "to": "quasimodo",
+      "label": "当年被调包的弃婴",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    },
+    {
+      "from": "louisxi",
+      "to": "clopin",
+      "label": "王权血腥镇压",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    }
   ],
   "map": {
     "title": "1482年巴黎西岱岛与塞纳河场景总览",
@@ -221,7 +389,13 @@
         "memoryHook": "全书真正的石砌主角！卡希魔多敲响大钟、弗罗洛炼金与钟楼绝战的宏伟圣殿。",
         "description": "矗立于西岱岛东端的哥特式大教堂，享有中世纪神圣的“避难权”。广场前是爱丝美拉达起舞之地，高耸双塔俯瞰整座巴黎。",
         "spoiler": "卡希魔多高喊“避难！避难！”将爱丝美拉达救入钟楼，后又在此倾倒熔铅抵挡乞丐大军，最终在塔顶将弗罗洛推落深渊。",
-        "characters": ["quasimodo", "frollo", "esmeralda", "phoebus", "fleur"]
+        "characters": [
+          "quasimodo",
+          "frollo",
+          "esmeralda",
+          "phoebus",
+          "fleur"
+        ]
       },
       {
         "id": "palais-de-justice",
@@ -233,7 +407,11 @@
         "memoryHook": "全书开篇狂欢之地：格兰古瓦的神秘剧惨遭冷场，卡希魔多被选为“愚人教皇”。",
         "description": "位于西岱岛西端的古老王宫与司法大厅，1482年1月6日三王节与愚人节的喧嚣庆典正是在此拉开整部小说的序幕。",
         "spoiler": "爱丝美拉达也曾在阴森的法庭接受严刑拷打与荒谬的巫术审判，最终被判处绞刑。",
-        "characters": ["gringoire", "louisxi", "quasimodo"]
+        "characters": [
+          "gringoire",
+          "louisxi",
+          "quasimodo"
+        ]
       },
       {
         "id": "greve-square",
@@ -245,7 +423,12 @@
         "memoryHook": "巴黎公开处刑的绞刑架广场，一角嵌着隐修女居迪尔苦修十五年的石窟“老鼠洞”。",
         "description": "塞纳河北岸著名的行刑广场，既有卡希魔多受鞭刑、爱丝美拉达递水的动人瞬间，也充斥着中世纪司法的血腥残酷。",
         "spoiler": "居迪尔隐修女在这里与失散十五年的亲生女儿爱丝美拉达相认，却未能阻挡女儿被押上绞刑架的悲剧。",
-        "characters": ["gudule", "esmeralda", "quasimodo", "phoebus"]
+        "characters": [
+          "gudule",
+          "esmeralda",
+          "quasimodo",
+          "phoebus"
+        ]
       },
       {
         "id": "court-of-miracles",
@@ -257,7 +440,11 @@
         "memoryHook": "白天装瘸装瞎的乞丐一进这里就“奇迹般”痊愈！克洛潘统治的巴黎地下法外王国。",
         "description": "隐匿在右岸迷宫般陋巷中的贫民窟与流浪汉大本营，官兵都不敢轻易踏入。格兰古瓦误闯此地，靠爱丝美拉达摔破瓦罐才逃过绞刑。",
         "spoiler": "克洛潘在此集结数千手持铁棒与火把的乞丐，浩浩荡荡奔向巴黎圣母院展开夜战。",
-        "characters": ["clopin", "gringoire", "esmeralda"]
+        "characters": [
+          "clopin",
+          "gringoire",
+          "esmeralda"
+        ]
       },
       {
         "id": "latin-quarter",
@@ -269,8 +456,49 @@
         "memoryHook": "塞纳河南岸的大学、书摊与喧闹酒馆聚集地，让·弗罗洛成天逃课鬼混的地盘。",
         "description": "中世纪巴黎青年学子云集的街区，充满反叛活力与市井烟火气，与北岸庄严的教堂和王权形成鲜明对照。",
         "spoiler": "让·弗罗洛在此结识各路酒肉朋友，最终卷入了攻打圣母院的混乱之夜。",
-        "characters": ["jehan", "frollo"]
+        "characters": [
+          "jehan",
+          "frollo"
+        ]
       }
+    ]
+  },
+  "cover": {
+    "type": "pixel",
+    "bg": "#1B1626",
+    "palette": {
+      ".": "transparent",
+      "p": "#2D2240",
+      "v": "#4A3566",
+      "g": "#E6B84C",
+      "r": "#C84B4B",
+      "b": "#4A7FA8",
+      "s": "#8E8494",
+      "d": "#5E5566",
+      "l": "#B8AEBE",
+      "y": "#F7DE8A"
+    },
+    "grid": [
+      "ppppppppppppppp",
+      "ppvvvppppvvvppp",
+      "ppvvvppppvvvppp",
+      "p.sss....sss..p",
+      "p.sls....sls..p",
+      "p.sds....sds..p",
+      "p.sls....sls..p",
+      "p.ssssssssss..p",
+      "p.sddssssdds..p",
+      "p.sddsgysdds..p",
+      "p.sddrbbrdds..p",
+      "p.sddsgysdds..p",
+      "p.ssssssssss..p",
+      "p.sllsssslls..p",
+      "p.sddssssdds..p",
+      "p.sd.s..s.ds..p",
+      "p.sd.s..s.ds..p",
+      "p.sd.s..s.ds..p",
+      "ddddddddddddddd",
+      "ddddddddddddddd"
     ]
   }
 }

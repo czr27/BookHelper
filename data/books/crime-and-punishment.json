@@ -45,198 +45,399 @@
       "name": "罗季翁·拉斯科尔尼科夫",
       "shortName": "拉斯科尔尼科夫",
       "originalName": "Rodion Romanovich Raskolnikov",
-      "aliases": ["罗佳（家人爱称）", "罗季卡"],
+      "aliases": [
+        "罗佳（家人爱称）",
+        "罗季卡"
+      ],
       "faction": "raskolnikov-fam",
       "role": "男主角 · 穷困退学大学生",
       "importance": 3,
       "memoryHook": "瘦削俊美、衣衫褴褛、整天憋在棺材般小阁楼里发烧呓语的孤傲青年。",
       "bio": "前法律系高材生，因交不起学费被迫辍学。他一边心地善良、会掏出最后几个戈比救助穷人，一边却冷酷地写论文宣称人类分为“平凡人”与有权跨越道德的“非凡人（拿破仑式超人）”。",
       "spoiler": "他用斧头杀死了放高利贷老太婆及其无辜妹妹丽扎韦塔，随后陷入漫长的高烧、偏执与恐惧。在预审官波尔菲里的心理瓦解与索尼娅的信仰感召下，他在干草广场吻地认罪并自首，被判八年西伯利亚苦役，最终在索尼娅陪伴下重获新生。",
-      "locations": ["garret", "haymarket", "pawnshop", "police-office", "siberia"],
-      "pos": { "x": 38, "y": 40 }
+      "locations": [
+        "garret",
+        "haymarket",
+        "pawnshop",
+        "police-office",
+        "siberia"
+      ],
+      "pos": {
+        "x": 38,
+        "y": 40
+      }
     },
     {
       "id": "dunya",
       "name": "阿夫多季娅·拉斯科尔尼科娃",
       "shortName": "杜尼娅",
       "originalName": "Avdotya Romanovna (Dunya)",
-      "aliases": ["杜尼娅（最常用）", "杜涅奇卡"],
+      "aliases": [
+        "杜尼娅（最常用）",
+        "杜涅奇卡"
+      ],
       "faction": "raskolnikov-fam",
       "role": "罗佳的妹妹 · 刚毅美人",
       "importance": 3,
       "memoryHook": "容貌端庄、性格和哥哥一样骄傲刚烈，宁愿牺牲自己嫁给讨厌鬼也要供哥哥读书。",
       "bio": "拉斯科尔尼科夫的亲妹妹，曾在斯维德里盖洛夫家当家庭教师却遭男主人纠缠并被诬陷。为了解救贫困的哥哥，她一度打算委身嫁给傲慢自私的律师卢仁。",
       "spoiler": "在哥哥与拉祖米欣支持下毅然退婚卢仁；面对斯维德里盖洛夫持枪逼婚时镇定开枪自卫并全身而退，最终嫁给了真诚热心的拉祖米欣。",
-      "locations": ["haymarket"],
-      "pos": { "x": 16, "y": 24 }
+      "locations": [
+        "haymarket"
+      ],
+      "pos": {
+        "x": 16,
+        "y": 24
+      }
     },
     {
       "id": "pulkheria",
       "name": "普莉赫丽娅·亚历山德罗夫娜",
       "shortName": "罗佳母亲",
       "originalName": "Pulkheria Alexandrovna",
-      "aliases": ["普莉赫丽娅"],
+      "aliases": [
+        "普莉赫丽娅"
+      ],
       "faction": "raskolnikov-fam",
       "role": "罗佳与杜尼娅的母亲",
       "importance": 1,
       "memoryHook": "慈爱柔弱、把全部希望寄托在儿子身上的乡下寡妇，每封来信都让罗佳愧疚崩溃。",
       "bio": "靠微薄抚恤金过活的温柔母亲，省吃俭用寄钱给圣彼得堡的儿子，始终把罗佳当成最优秀善良的骄傲。",
       "spoiler": "虽被子女瞒着杀人真相，但罗佳远赴西伯利亚后她终究察觉异样，在思念与忧郁中神志恍惚而病逝。",
-      "locations": ["haymarket"],
-      "pos": { "x": 14, "y": 45 }
+      "locations": [
+        "haymarket"
+      ],
+      "pos": {
+        "x": 14,
+        "y": 45
+      }
     },
     {
       "id": "razumikhin",
       "name": "德米特里·拉祖米欣",
       "shortName": "拉祖米欣",
       "originalName": "Dmitri Prokofych Razumikhin",
-      "aliases": ["拉祖米欣"],
+      "aliases": [
+        "拉祖米欣"
+      ],
       "faction": "raskolnikov-fam",
       "role": "罗佳的大学死党 · 全书小太阳",
       "importance": 3,
       "memoryHook": "嗓门大、爱喝酒、脚踏实地又极其仗义的乐观青年，是全书沉闷压抑气氛里的阳光。",
       "bio": "拉斯科尔尼科夫唯一的朋友，同样贫穷却靠翻译德文书努力谋生。他不离不弃地照料高烧昏迷的罗佳，热情接待远道而来的罗佳母女。",
       "spoiler": "他对杜尼娅一见倾心并结为连理；即使后来得知好友杀人的骇人真相，依然在罗佳流放后忠心照料他的家人。",
-      "locations": ["garret", "haymarket"],
-      "pos": { "x": 28, "y": 60 }
+      "locations": [
+        "garret",
+        "haymarket"
+      ],
+      "pos": {
+        "x": 28,
+        "y": 60
+      }
     },
     {
       "id": "sonya",
       "name": "索菲亚·马尔梅拉多娃",
       "shortName": "索尼娅",
       "originalName": "Sofya Semyonovna Marmeladova",
-      "aliases": ["索尼娅（最常用）", "索涅奇卡"],
+      "aliases": [
+        "索尼娅（最常用）",
+        "索涅奇卡"
+      ],
       "faction": "marmeladov-fam",
       "role": "女主角 · 自我牺牲的圣洁少女",
       "importance": 3,
       "memoryHook": "瘦小怯懦、眼神清澈的十八岁少女，为养活饿肚子的继母与幼弟被迫领了“黄证”卖身。",
       "bio": "酒鬼小公务员马尔梅拉多夫的女儿，身处最污浊的底层却怀着最纯粹的宗教慈悲。她成了孤独绝望的拉斯科尔尼科夫唯一能倾诉心声的人。",
       "spoiler": "罗佳向她坦白杀人真相后，她没有嫌弃而是拥抱了这个“世上最不幸的人”，劝他跪地向大地忏悔、承担苦役；随后她毅然追随罗佳前往西伯利亚，成为他灵魂重生的灯塔。",
-      "locations": ["marmeladov-home", "haymarket", "siberia"],
-      "pos": { "x": 60, "y": 42 }
+      "locations": [
+        "marmeladov-home",
+        "haymarket",
+        "siberia"
+      ],
+      "pos": {
+        "x": 60,
+        "y": 42
+      }
     },
     {
       "id": "marmeladov",
       "name": "谢苗·马尔梅拉多夫",
       "shortName": "马尔梅拉多夫",
       "originalName": "Semyon Zakharovich Marmeladov",
-      "aliases": ["酒鬼老马"],
+      "aliases": [
+        "酒鬼老马"
+      ],
       "faction": "marmeladov-fam",
       "role": "索尼娅之父 · 落魄酗酒小官吏",
       "importance": 2,
       "memoryHook": "开篇小酒馆里滔滔不绝忏悔的醉汉，名句“贫穷不是罪恶，可赤贫就是罪恶”。",
       "bio": "因酗酒丢了公职、连女儿卖身挣来的钱都拿去买酒喝，同时又深深自责、渴望被惩罚的可悲小人物。他在小酒馆与罗佳的相遇引出了索尼娅一家。",
       "spoiler": "不久后他在街头醉酒跌倒，被疾驰的马车碾成重伤，罗佳将他抬回家中并掏出身上所有的钱帮他办丧事。",
-      "locations": ["haymarket", "marmeladov-home"],
-      "pos": { "x": 78, "y": 32 }
+      "locations": [
+        "haymarket",
+        "marmeladov-home"
+      ],
+      "pos": {
+        "x": 78,
+        "y": 32
+      }
     },
     {
       "id": "katerina",
       "name": "卡捷琳娜·伊万诺夫娜",
       "shortName": "卡捷琳娜",
       "originalName": "Katerina Ivanovna",
-      "aliases": ["索尼娅继母"],
+      "aliases": [
+        "索尼娅继母"
+      ],
       "faction": "marmeladov-fam",
       "role": "马尔梅拉多夫之妻 · 索尼娅继母",
       "importance": 2,
       "memoryHook": "患肺痨、瘦骨嶙峋却死守贵族千金尊严的绝望妇人，爱动不动拿出身说事。",
       "bio": "出身官宦家庭的寡妇，带着三个幼子改嫁马尔梅拉多夫后陷入赤贫。她性情暴躁又极其要强，一面逼迫继女索尼娅养家，一面又跪在索尼娅脚下痛哭忏悔。",
       "spoiler": "丈夫惨死后她耗尽最后一点钱办体面追悼宴却遭房东驱赶，最终彻底发疯，拉着孩子在街头卖艺唱歌时吐血身亡。",
-      "locations": ["marmeladov-home"],
-      "pos": { "x": 82, "y": 51 }
+      "locations": [
+        "marmeladov-home"
+      ],
+      "pos": {
+        "x": 82,
+        "y": 51
+      }
     },
     {
       "id": "porfiry",
       "name": "波尔菲里·彼得罗维奇",
       "shortName": "波尔菲里",
       "originalName": "Porfiry Petrovich",
-      "aliases": ["预审官"],
+      "aliases": [
+        "预审官"
+      ],
       "faction": "antagonists",
       "role": "刑案预审官 · 心理博弈大师",
       "importance": 3,
       "memoryHook": "矮胖圆润、总爱眯眼赔笑唠家常的“老狐狸”侦探，与罗佳展开堪称教科书的三次心理攻防。",
       "bio": "拉祖米欣的远亲，负责调查当铺老太婆凶杀案。他极其敏锐，单凭罗佳发表过的一篇“超人论”文章和案后的反常言行，便锁定了真凶。",
       "spoiler": "尽管缺乏直接物证，他却用温水煮青蛙式的心理施压彻底瓦解了罗佳的防线，甚至私下直接点破凶手就是罗佳，并劝他主动自首以换取减刑与灵魂救赎。",
-      "locations": ["police-office"],
-      "pos": { "x": 58, "y": 72 }
+      "locations": [
+        "police-office"
+      ],
+      "pos": {
+        "x": 58,
+        "y": 72
+      }
     },
     {
       "id": "svidrigailov",
       "name": "阿尔卡季·斯维德里盖洛夫",
       "shortName": "斯维德里盖洛夫",
       "originalName": "Arkady Ivanovich Svidrigailov",
-      "aliases": ["斯维德里盖洛夫"],
+      "aliases": [
+        "斯维德里盖洛夫"
+      ],
       "faction": "antagonists",
       "role": "阴暗地主 · 罗佳的黑暗镜像",
       "importance": 3,
       "memoryHook": "保养得当、眼神空洞的五十岁花花公子，毫无道德底线却又偶露诡异的慷慨。",
       "bio": "杜尼娅的前雇主，身负多桩丑闻与疑案。他偷听到了罗佳向索尼娅坦白杀人的全部过程，并把自己看作与罗佳一脉相承的“同类”。",
       "spoiler": "他用罗佳的秘密胁迫杜尼娅就范，但在杜尼娅举枪反抗时看清她绝不会爱自己，放走了她；临终前他慷慨留钱安顿了索尼娅一家与幼童，随后在一个阴冷雨夜于街头举枪自尽。",
-      "locations": ["haymarket", "marmeladov-home"],
-      "pos": { "x": 75, "y": 72 }
+      "locations": [
+        "haymarket",
+        "marmeladov-home"
+      ],
+      "pos": {
+        "x": 75,
+        "y": 72
+      }
     },
     {
       "id": "luzhin",
       "name": "彼得·卢仁",
       "shortName": "卢仁",
       "originalName": "Pyotr Petrovich Luzhin",
-      "aliases": ["卢仁律师"],
+      "aliases": [
+        "卢仁律师"
+      ],
       "faction": "antagonists",
       "role": "杜尼娅的功利未婚夫",
       "importance": 2,
       "memoryHook": "自私虚荣、精打细算的体面律师，专门挑穷家美人娶来做“感激涕零的附属品”。",
       "bio": "四十五岁的野心官僚，满嘴“合理利己主义”，企图用金钱买下杜尼娅的顺从，一见面就与骄傲的罗佳剑拔弩张。",
       "spoiler": "被杜尼娅退婚后怀恨在心，竟在马尔梅拉多夫葬礼上偷偷往索尼娅衣袋塞一百卢布再诬陷她偷窃，结果被室友当场揭穿，身败名裂。",
-      "locations": ["marmeladov-home"],
-      "pos": { "x": 88, "y": 82 }
+      "locations": [
+        "marmeladov-home"
+      ],
+      "pos": {
+        "x": 88,
+        "y": 82
+      }
     },
     {
       "id": "alyona",
       "name": "阿廖娜·伊万诺夫娜",
       "shortName": "当铺老太婆",
       "originalName": "Alyona Ivanovna",
-      "aliases": ["放高利贷老太婆"],
+      "aliases": [
+        "放高利贷老太婆"
+      ],
       "faction": "victims",
       "role": "苛刻的放高利贷老太婆",
       "importance": 2,
       "memoryHook": "尖酸贪婪、像干瘪虱子般盘剥穷学生和自家妹妹的放债老妇。",
       "bio": "罗佳常去典当微薄遗物的债主，靠敲骨吸髓的高利息积攒了大笔财产，成了罗佳检验“杀一只害人虱子换取千百人幸福”理论的靶子。",
       "spoiler": "在全书第一部结尾被罗佳用斧背残忍杀害，开启了整部小说漫长的良心审判。",
-      "locations": ["pawnshop"],
-      "pos": { "x": 16, "y": 82 }
+      "locations": [
+        "pawnshop"
+      ],
+      "pos": {
+        "x": 16,
+        "y": 82
+      }
     },
     {
       "id": "lizaveta",
       "name": "丽扎韦塔·伊万诺夫娜",
       "shortName": "丽扎韦塔",
       "originalName": "Lizaveta Ivanovna",
-      "aliases": ["老太婆妹妹"],
+      "aliases": [
+        "老太婆妹妹"
+      ],
       "faction": "victims",
       "role": "老太婆温和愚钝的同父异母妹妹",
       "importance": 1,
       "memoryHook": "高大温顺、任由姐姐打骂驱使的老实女人，也是索尼娅的挚友，曾与索尼娅互换十字架。",
       "bio": "心地无比善良的底层裁缝女，与刻薄姐姐完全不同，却在最不该回来的时候推开了当铺房门。",
       "spoiler": "因意外撞见凶案现场而被惊慌失措的罗佳顺手杀害——她的无辜惨死彻底粉碎了罗佳“为民除害”的自我合理化借口。",
-      "locations": ["pawnshop"],
-      "pos": { "x": 34, "y": 82 }
+      "locations": [
+        "pawnshop"
+      ],
+      "pos": {
+        "x": 34,
+        "y": 82
+      }
     }
   ],
   "relations": [
-    { "from": "raskolnikov", "to": "dunya", "label": "深厚兄妹", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "raskolnikov", "to": "pulkheria", "label": "母子", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "raskolnikov", "to": "razumikhin", "label": "生死铁哥们", "type": "friend", "bidirectional": true, "spoiler": false },
-    { "from": "razumikhin", "to": "dunya", "label": "倾慕/伴侣", "type": "marriage", "bidirectional": true, "spoiler": true },
-    { "from": "raskolnikov", "to": "sonya", "label": "灵魂救赎", "type": "love", "bidirectional": true, "spoiler": false },
-    { "from": "marmeladov", "to": "sonya", "label": "父女", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "marmeladov", "to": "katerina", "label": "贫贱夫妻", "type": "marriage", "bidirectional": true, "spoiler": false },
-    { "from": "porfiry", "to": "raskolnikov", "label": "猫鼠心理博弈", "type": "rival", "bidirectional": true, "spoiler": false },
-    { "from": "porfiry", "to": "razumikhin", "label": "远亲熟人", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "svidrigailov", "to": "dunya", "label": "纠缠胁迫", "type": "rival", "bidirectional": false, "spoiler": false },
-    { "from": "svidrigailov", "to": "raskolnikov", "label": "阴暗同类/偷听秘密", "type": "rival", "bidirectional": true, "spoiler": true },
-    { "from": "luzhin", "to": "dunya", "label": "功利婚约（后退婚）", "type": "rival", "bidirectional": true, "spoiler": false },
-    { "from": "alyona", "to": "lizaveta", "label": "姐妹（压榨）", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "sonya", "to": "lizaveta", "label": "互换十字架挚友", "type": "friend", "bidirectional": true, "spoiler": false },
-    { "from": "raskolnikov", "to": "alyona", "label": "典当与斧杀", "type": "rival", "bidirectional": false, "spoiler": true }
+    {
+      "from": "raskolnikov",
+      "to": "dunya",
+      "label": "深厚兄妹",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "raskolnikov",
+      "to": "pulkheria",
+      "label": "母子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "raskolnikov",
+      "to": "razumikhin",
+      "label": "生死铁哥们",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "razumikhin",
+      "to": "dunya",
+      "label": "倾慕/伴侣",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "raskolnikov",
+      "to": "sonya",
+      "label": "灵魂救赎",
+      "type": "love",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "marmeladov",
+      "to": "sonya",
+      "label": "父女",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "marmeladov",
+      "to": "katerina",
+      "label": "贫贱夫妻",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "porfiry",
+      "to": "raskolnikov",
+      "label": "猫鼠心理博弈",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "porfiry",
+      "to": "razumikhin",
+      "label": "远亲熟人",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "svidrigailov",
+      "to": "dunya",
+      "label": "纠缠胁迫",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": false
+    },
+    {
+      "from": "svidrigailov",
+      "to": "raskolnikov",
+      "label": "阴暗同类/偷听秘密",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "luzhin",
+      "to": "dunya",
+      "label": "功利婚约（后退婚）",
+      "type": "rival",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "alyona",
+      "to": "lizaveta",
+      "label": "姐妹（压榨）",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "sonya",
+      "to": "lizaveta",
+      "label": "互换十字架挚友",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "raskolnikov",
+      "to": "alyona",
+      "label": "典当与斧杀",
+      "type": "rival",
+      "bidirectional": false,
+      "spoiler": true
+    }
   ],
   "map": {
     "title": "1865年圣彼得堡干草广场与运河街区总览",
@@ -254,7 +455,10 @@
         "memoryHook": "紧挨屋顶、像一口黄色棺材般狭长低矮的顶楼斗室，主角在此孵化了疯狂的“超人理论”。",
         "description": "位于木匠胡同五楼，门闩松动、墙纸发黄脱落，拉祖米欣常来这里照料高烧不退的罗佳。",
         "spoiler": "罗佳作案前后在这里陷入剧烈的发热、谵妄与恐惧，拉祖米欣、杜尼娅与斯维德里盖洛夫都曾造访这间压抑的“棺材屋”。",
-        "characters": ["raskolnikov", "razumikhin"]
+        "characters": [
+          "raskolnikov",
+          "razumikhin"
+        ]
       },
       {
         "id": "pawnshop",
@@ -266,7 +470,11 @@
         "memoryHook": "距离罗佳阁楼精确“730步”的运河边四楼公寓，全书罪案爆发的起点。",
         "description": "放高利贷老太婆阿廖娜与妹妹丽扎韦塔的住处，屋内整洁死寂、挂满廉价圣像画。",
         "spoiler": "罗佳将斧头藏在大衣内侧潜入此地杀害了姐妹二人，却在逃跑时差点被楼下油漆工和来客堵个正着。",
-        "characters": ["alyona", "lizaveta", "raskolnikov"]
+        "characters": [
+          "alyona",
+          "lizaveta",
+          "raskolnikov"
+        ]
       },
       {
         "id": "haymarket",
@@ -278,7 +486,13 @@
         "memoryHook": "喧嚣肮脏、酒馆林立的圣彼得堡贫民中心，也是主角听见丽扎韦塔行踪与最终跪地吻土之处。",
         "description": "全书最常出现的城市地标，汇集了醉汉、小贩、妓女与破败旅馆，构成了压抑的底层众生相。",
         "spoiler": "自首前夕，罗佳听从索尼娅的嘱托，在干草广场众人惊诧的目光中双膝跪地，亲吻肮脏的泥土，完成了精神上的公开忏悔。",
-        "characters": ["raskolnikov", "sonya", "marmeladov", "dunya", "svidrigailov"]
+        "characters": [
+          "raskolnikov",
+          "sonya",
+          "marmeladov",
+          "dunya",
+          "svidrigailov"
+        ]
       },
       {
         "id": "marmeladov-home",
@@ -290,7 +504,13 @@
         "memoryHook": "贫困到连屏风都破烂的过道屋，以及索尼娅点着残烛读《拉撒路复活》的歪斜房间。",
         "description": "见证了马尔梅拉多夫的悲剧、卢仁的卑劣诬陷，也是罗佳与索尼娅彻夜交心的精神圣地。",
         "spoiler": "罗佳在索尼娅的绿墙纸小屋里听她念完《约翰福音》中拉撒路复活的篇章，随后向她吐露了压在心底的杀人秘密，却被隔壁的斯维德里盖洛夫隔墙听得一清二楚。",
-        "characters": ["sonya", "marmeladov", "katerina", "luzhin", "svidrigailov"]
+        "characters": [
+          "sonya",
+          "marmeladov",
+          "katerina",
+          "luzhin",
+          "svidrigailov"
+        ]
       },
       {
         "id": "police-office",
@@ -302,7 +522,10 @@
         "memoryHook": "充斥着油漆味与官僚喧嚣的办案楼，罗佳在此因欠房租晕倒，并与波尔菲里展开巅峰心理对决。",
         "description": "全书紧张感最高的空间，波尔菲里在这里用看似漫不经心的闲聊一点点剥开罗佳的心理防线。",
         "spoiler": "罗佳最终亲身走进这座楼的办公室，顶着窒息的沉默说出了那句改变命运的自白：“是我用斧头杀了老太婆和丽扎韦塔。”",
-        "characters": ["porfiry", "raskolnikov"]
+        "characters": [
+          "porfiry",
+          "raskolnikov"
+        ]
       },
       {
         "id": "siberia",
@@ -314,8 +537,49 @@
         "memoryHook": "尾声之地：辽阔苍茫的额尔齐斯河草原，冷硬的铁窗与彻底融化的灵魂。",
         "description": "远离闷热圣彼得堡的万里冰原，索尼娅自愿随行居住在苦役营外的小城，日复一日帮囚犯写信、默默探望罗佳。",
         "spoiler": "在狱中做了一场“人类互相残杀的瘟疫”噩梦大病一场后，罗佳终于彻底抛弃傲慢的超人幻念，扑倒在索尼娅膝前痛哭，在爱与谦卑中迎来了新生活的曙光。",
-        "characters": ["raskolnikov", "sonya"]
+        "characters": [
+          "raskolnikov",
+          "sonya"
+        ]
       }
+    ]
+  },
+  "cover": {
+    "type": "pixel",
+    "bg": "#1C1B1E",
+    "palette": {
+      ".": "transparent",
+      "f": "#38363B",
+      "g": "#5C585F",
+      "y": "#D9B45A",
+      "w": "#F2DF9B",
+      "r": "#9E2A2B",
+      "d": "#5E1617",
+      "s": "#A8ADB5",
+      "b": "#6E4E37",
+      "k": "#262429"
+    },
+    "grid": [
+      "fffffffffffffff",
+      "ffgggggggggggff",
+      "fg...........gf",
+      "fg....yyy....gf",
+      "fg...ywwwy...gf",
+      "fg....yyy....gf",
+      "fg.....g.....gf",
+      "fg....sss....gf",
+      "fg...sssss...gf",
+      "fg...ssbss...gf",
+      "fg....sbs....gf",
+      "fg.....b.....gf",
+      "fg.....b.....gf",
+      "fg.....b.....gf",
+      "fg....rbr....gf",
+      "fg...rrbrr...gf",
+      "kkkkrrrrrrrkkkk",
+      "kkddrrrrrrrddkk",
+      "ddddddddddddddd",
+      "ddddddddddddddd"
     ]
   }
 }

@@ -1083,5 +1083,41 @@
         ]
       }
     ]
+  },
+  "cover": {
+    "type": "pixel",
+    "bg": "#3A1412",
+    "palette": {
+      ".": "transparent",
+      "r": "#9E2A22",
+      "d": "#631814",
+      "g": "#E6B44C",
+      "y": "#F7DC88",
+      "b": "#2E2522",
+      "w": "#F5ECD8",
+      "s": "#C4B49A"
+    },
+    "grid": [
+      "ddddddddddddddd",
+      "dgggggggggggggd",
+      "dgrrrrrrrrrrrgd",
+      "dg..ggggggg..gd",
+      "dg.gyyyyyyyg.gd",
+      "dgggggggggggggd",
+      "dg..bbbbbbb..gd",
+      "dg.brrrrrrrb.gd",
+      "dg.brggrggrb.gd",
+      "dg.brrrrrrrb.gd",
+      "dg.brggrggrb.gd",
+      "dg.brrrrrrrb.gd",
+      "dg.brrrbrrrb.gd",
+      "dg.brrbbbrrb.gd",
+      "dg.brrbbbrrb.gd",
+      "dg.sssssssss.gd",
+      "dgwwwwwwwwwwwgd",
+      "dgsssssssssssgd",
+      "dgggggggggggggd",
+      "ddddddddddddddd"
+    ]
   }
 }

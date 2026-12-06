@@ -45,343 +45,677 @@
       "name": "贾宝玉",
       "shortName": "贾宝玉",
       "originalName": "怡红公子",
-      "aliases": ["宝二爷", "绛洞花王"],
+      "aliases": [
+        "宝二爷",
+        "绛洞花王"
+      ],
       "faction": "rongguo",
       "role": "男主角 · 荣国府二公子",
       "importance": 3,
       "memoryHook": "衔玉而生，厌恶科举仕途，名言“女儿是水作的骨肉”，住大观园怡红院。",
       "bio": "贾政与王夫人的次子，深得祖母贾母溺爱。他生性多情纯真，最爱在姐妹与丫鬟中间厮混，痛恨世俗功名与“禄蠹”，与表妹林黛玉互为灵魂知己。",
       "spoiler": "在贾府抄家败落、林黛玉焚稿断痴情病逝后，他被迫与薛宝钗成婚，虽考中举人却看破红尘，最终拜别父亲随一僧一道出家，归于大荒山青埂峰。",
-      "locations": ["yihongyuan", "rongguofu"],
-      "pos": { "x": 38, "y": 42 }
+      "locations": [
+        "yihongyuan",
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 38,
+        "y": 42
+      }
     },
     {
       "id": "jiamu",
       "name": "贾母",
       "shortName": "贾母",
       "originalName": "史太君",
-      "aliases": ["老祖宗", "老太太"],
+      "aliases": [
+        "老祖宗",
+        "老太太"
+      ],
       "faction": "rongguo",
       "role": "贾府最高长辈 · 荣国府定海神针",
       "importance": 3,
       "memoryHook": "出身保龄侯史家，慈祥风趣、品味极高，最疼宝玉、黛玉和王熙凤。",
       "bio": "荣国公之妻，贾赦与贾政的母亲，林黛玉的外祖母。她是整个荣国府的最高权威，也是宝玉和黛玉最坚实的庇护者，极爱热闹、赏鉴美食与戏曲。",
       "spoiler": "贾府被抄家后，贾母心力交瘁，在八十三岁高龄安详离世，她的去世标志着荣国府最后的体面与凝聚力彻底消散。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 16, "y": 19 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 16,
+        "y": 19
+      }
     },
     {
       "id": "jiazheng",
       "name": "贾政",
       "shortName": "贾政",
       "originalName": "贾存周",
-      "aliases": ["政老爷"],
+      "aliases": [
+        "政老爷"
+      ],
       "faction": "rongguo",
       "role": "宝玉之父 · 严厉儒臣",
       "importance": 2,
       "memoryHook": "刻板端方的传统士大夫，最恨宝玉不读八股文，常把宝玉吓得像老鼠见猫。",
       "bio": "贾母次子，工部员外郎，为人方正古板但缺乏理家实务才能。他一心希望宝玉走科举正途光宗耀祖，父子观念冲突贯穿全书。",
       "spoiler": "因宝玉牵连忠顺王府与金钏投井之事，曾险些把宝玉活活打死；晚年亲历抄家与外放贬官，最终在渡口雪夜见宝玉披大红猩猩毡拜别出家。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 14, "y": 39 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 14,
+        "y": 39
+      }
     },
     {
       "id": "wangfuren",
       "name": "王夫人",
       "shortName": "王夫人",
       "originalName": "四大家族王氏",
-      "aliases": ["二太太"],
+      "aliases": [
+        "二太太"
+      ],
       "faction": "rongguo",
       "role": "宝玉之母 · 薛姨妈之姐",
       "importance": 2,
       "memoryHook": "表面吃斋念佛、温和木讷，实则极重礼教与家族利益，偏爱外甥女薛宝钗。",
       "bio": "贾政之妻、薛姨妈的亲姐姐、王熙凤的姑母。她平日把家务交给王熙凤打理，表面不问世事，却牢牢掌控着宝玉身边人事与婚事的决定权。",
       "spoiler": "她因担忧宝玉被“带坏”，狠心撵走金钏、抄检大观园并逼死病中的晴雯；后来支持“掉包计”让宝玉迎娶宝钗。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 27, "y": 27 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 27,
+        "y": 27
+      }
     },
     {
       "id": "wangxifeng",
       "name": "王熙凤",
       "shortName": "王熙凤",
       "originalName": "凤辣子",
-      "aliases": ["凤姐", "琏二奶奶"],
+      "aliases": [
+        "凤姐",
+        "琏二奶奶"
+      ],
       "faction": "rongguo",
       "role": "荣国府大管家 · 贾琏之妻",
       "importance": 3,
       "memoryHook": "未见其人先闻其笑，一双丹凤三角眼，精明泼辣、口才绝佳又心狠手辣。",
       "bio": "王夫人的内侄女，嫁与贾赦之子贾琏，独掌荣国府财政大权。她八面玲珑、极会哄贾母开心，在协理宁国府秦可卿丧事时展现出惊人的管理魄力。",
       "spoiler": "她暗中放高利贷、铁槛寺弄权害死人命、又以“借剑杀人”逼死尤二姐，最终机关算尽太聪明，在贾府抄家后病死狱中（通行本为贫病而亡）。",
-      "locations": ["rongguofu", "ningguofu"],
-      "pos": { "x": 24, "y": 57 }
+      "locations": [
+        "rongguofu",
+        "ningguofu"
+      ],
+      "pos": {
+        "x": 24,
+        "y": 57
+      }
     },
     {
       "id": "jialian",
       "name": "贾琏",
       "shortName": "贾琏",
       "originalName": "琏二爷",
-      "aliases": ["贾琏"],
+      "aliases": [
+        "贾琏"
+      ],
       "faction": "rongguo",
       "role": "王熙凤之夫 · 荣国府大房长子",
       "importance": 1,
       "memoryHook": "风流多情又惧内的富贵公子，负责荣府对外庶务，身边有贴心通房平儿。",
       "bio": "贾赦之子，精于世故人情，办事颇有条理，但生性好色，常背着悍妻王熙凤在外拈花惹草。",
       "spoiler": "他偷偷娶尤二姐为外室，却无力保护她免受王熙凤迫害；抄家后他成了荣府少数还能奔走善后的男丁。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 11, "y": 57 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 11,
+        "y": 57
+      }
     },
     {
       "id": "daiyu",
       "name": "林黛玉",
       "shortName": "林黛玉",
       "originalName": "潇湘妃子",
-      "aliases": ["林妹妹", "颦儿"],
+      "aliases": [
+        "林妹妹",
+        "颦儿"
+      ],
       "faction": "jinling",
       "role": "女主角 · 宝玉表妹与知己",
       "importance": 3,
       "memoryHook": "两弯似蹙非蹙罥烟眉，体弱多病、才情绝世、敏感爱哭，住翠竹掩映的潇湘馆。",
       "bio": "巡盐御史林如海与贾敏之女，自幼丧母寄居外祖母贾母家。她孤高自许、诗词冠绝大观园，从不劝宝玉读仕途经济，是宝玉唯一心灵相通的“木石前盟”。",
       "spoiler": "听闻宝玉与宝钗成婚的消息后彻底绝望，焚烧旧日诗稿与定情帕子，在宝玉大婚的鼓乐声中吐血离世，“还泪”而去。",
-      "locations": ["xiaoxiangguan", "rongguofu"],
-      "pos": { "x": 58, "y": 24 }
+      "locations": [
+        "xiaoxiangguan",
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 58,
+        "y": 24
+      }
     },
     {
       "id": "baochai",
       "name": "薛宝钗",
       "shortName": "薛宝钗",
       "originalName": "蘅芜君",
-      "aliases": ["宝姐姐"],
+      "aliases": [
+        "宝姐姐"
+      ],
       "faction": "jinling",
       "role": "女主角 · 薛家千金",
       "importance": 3,
       "memoryHook": "肌骨莹润、端庄稳重、随分从时，佩带刻字金锁，住素雅如雪洞的蘅芜苑。",
       "bio": "皇商薛家之女，王夫人的外甥女。她博学多才、处事周全，深得贾府上下长辈与丫鬟喜爱，与黛玉的锋芒毕露形成鲜明对比，民间盛传她与宝玉有“金玉良缘”。",
       "spoiler": "她在贾府安排下与神志不清的宝玉完婚，虽竭力维系家计，最终却在宝玉出家后独守空闺，落得“金簪雪里埋”的孤寂结局。",
-      "locations": ["hengwuyuan", "rongguofu"],
-      "pos": { "x": 58, "y": 44 }
+      "locations": [
+        "hengwuyuan",
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 58,
+        "y": 44
+      }
     },
     {
       "id": "xiangyun",
       "name": "史湘云",
       "shortName": "史湘云",
       "originalName": "枕霞旧友",
-      "aliases": ["云妹妹"],
+      "aliases": [
+        "云妹妹"
+      ],
       "faction": "jinling",
       "role": "贾母娘家侄孙女",
       "importance": 2,
       "memoryHook": "大笑豪爽、爱穿男装、烤鹿肉、醉卧芍药裀，说话带点可爱的咬舌音（把“二哥哥”喊作“爱哥哥”）。",
       "bio": "出身保龄侯史家，虽幼年父母双亡、在叔婶家过得辛苦，却天性开朗豁达、诗思敏捷，是大观园里最具魏晋名士风流的侠气少女。",
       "spoiler": "出嫁后不久丈夫便病逝，年纪轻轻守寡，印证了判词中“厮配得才貌仙郎，博得个地久天长，准折得幼年时坎坷形状”。",
-      "locations": ["yihongyuan", "rongguofu"],
-      "pos": { "x": 74, "y": 20 }
+      "locations": [
+        "yihongyuan",
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 74,
+        "y": 20
+      }
     },
     {
       "id": "tanchun",
       "name": "贾探春",
       "shortName": "贾探春",
       "originalName": "蕉下客",
-      "aliases": ["三姑娘"],
+      "aliases": [
+        "三姑娘"
+      ],
       "faction": "jinling",
       "role": "荣国府三小姐 · 兴利除弊能手",
       "importance": 2,
       "memoryHook": "精明刚烈、志气高远，虽为赵姨娘庶出却毫不自卑，住芭蕉掩映的秋爽斋。",
       "bio": "贾政与赵姨娘之女，发起海棠诗社。王熙凤病倒时，她代理理家推行大观园承包改革，连凤姐都敬她三分，自叹“我但凡是个男人，可以出得去，我必早走了”。",
       "spoiler": "在抄检大观园时怒扇王善保家的耳光，痛陈家族必“自杀自灭”；最终远嫁海疆藩王，与亲人天各一方。",
-      "locations": ["qiushuangzhai"],
-      "pos": { "x": 86, "y": 29 }
+      "locations": [
+        "qiushuangzhai"
+      ],
+      "pos": {
+        "x": 86,
+        "y": 29
+      }
     },
     {
       "id": "yuanchun",
       "name": "贾元春",
       "shortName": "贾元春",
       "originalName": "贤德妃",
-      "aliases": ["大姑娘", "元妃"],
+      "aliases": [
+        "大姑娘",
+        "元妃"
+      ],
       "faction": "jinling",
       "role": "宝玉亲姐 · 皇宫贵妃",
       "importance": 2,
       "memoryHook": "荣国府烈火烹油之盛的靠山，正是为了迎接她省亲，贾府才倾力修造了大观园。",
       "bio": "贾政与王夫人长女，从小教导宝玉读书，后入宫晋封凤藻宫尚书加封贤德妃，让贾府迎来全书最鼎盛的“元妃省亲”之夜。",
       "spoiler": "虽贵为皇妃，省亲时却泣诉皇宫是“不得见人的去处”。她早逝后，贾府失去最大政治靠山，迅速走向抄家败落。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 74, "y": 38 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 74,
+        "y": 38
+      }
     },
     {
       "id": "miaoyu",
       "name": "妙玉",
       "shortName": "妙玉",
       "originalName": "槛外人",
-      "aliases": ["妙玉"],
+      "aliases": [
+        "妙玉"
+      ],
       "faction": "jinling",
       "role": "大观园拢翠庵带发修行女尼",
       "importance": 1,
       "memoryHook": "极度洁癖又孤高自赏的苏州官家小姐，用梅花雪水烹茶，嫌刘姥姥用过的成窑杯脏。",
       "bio": "因自幼多病而入空门带发修行，受邀住进大观园拢翠庵。她虽身在佛门却难断红尘雅兴，唯独对宝玉、黛玉、宝钗另眼相看。",
       "spoiler": "判词预言“欲洁何曾洁，云空未必空”，最终在贾府衰败后遭强盗劫掠，下落不明。",
-      "locations": ["longcuian"],
-      "pos": { "x": 88, "y": 46 }
+      "locations": [
+        "longcuian"
+      ],
+      "pos": {
+        "x": 88,
+        "y": 46
+      }
     },
     {
       "id": "xueyima",
       "name": "薛姨妈",
       "shortName": "薛姨妈",
       "originalName": "皇商薛家主母",
-      "aliases": ["姨太太"],
+      "aliases": [
+        "姨太太"
+      ],
       "faction": "ningxue",
       "role": "宝钗与薛蟠之母 · 王夫人亲妹",
       "importance": 2,
       "memoryHook": "慈爱健谈的老太太，带儿女进京借住荣国府梨香院，极力促成“金玉良缘”。",
       "bio": "王夫人的亲妹妹，丈夫早逝后带着儿子薛蟠、女儿宝钗投奔京城荣国府，常在贾母与王夫人身边说笑解闷。",
       "spoiler": "虽疼爱黛玉，但事关女儿终身时仍站在王夫人一边；晚年因儿子薛蟠屡次闯祸惹上人命官司而家道中落。",
-      "locations": ["hengwuyuan", "rongguofu"],
-      "pos": { "x": 62, "y": 66 }
+      "locations": [
+        "hengwuyuan",
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 62,
+        "y": 66
+      }
     },
     {
       "id": "xuepan",
       "name": "薛蟠",
       "shortName": "薛蟠",
       "originalName": "呆霸王",
-      "aliases": ["薛大傻子"],
+      "aliases": [
+        "薛大傻子"
+      ],
       "faction": "ningxue",
       "role": "宝钗之兄 · 纨绔呆霸王",
       "importance": 1,
       "memoryHook": "目不识丁、挥金如土的直肠子纨绔，开篇就因抢香菱打死人命，却被贾雨村糊涂了案。",
       "bio": "薛家独子，仗着“护官符”横行霸道，虽蠢笨鲁莽却并无阴毒城府，常在行酒令时闹出笑话。",
       "spoiler": "后来娶了泼悍善妒的夏金桂，家宅不宁；又在外失手打死酒保入狱，耗尽薛家大半家财。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 76, "y": 66 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 76,
+        "y": 66
+      }
     },
     {
       "id": "jiazhen",
       "name": "贾珍",
       "shortName": "贾珍",
       "originalName": "宁国府族长",
-      "aliases": ["珍大爷"],
+      "aliases": [
+        "珍大爷"
+      ],
       "faction": "ningxue",
       "role": "宁国府当家 · 贾氏族长",
       "importance": 2,
       "memoryHook": "宁国府荒淫奢靡的代表，“把宁国府竟翻了过来”，焦大醉骂的对象之一。",
       "bio": "宁国府袭爵族长，贾蓉之父，行事毫无顾忌。在儿媳秦可卿丧礼上极尽铺张奢华，请来王熙凤协理，暴露了宁府内部的腐朽。",
       "spoiler": "因纵容聚赌、强占民女与私藏违禁物等罪名，最终成为贾府获罪抄家的导火索，被革职发配海疆。",
-      "locations": ["ningguofu"],
-      "pos": { "x": 68, "y": 84 }
+      "locations": [
+        "ningguofu"
+      ],
+      "pos": {
+        "x": 68,
+        "y": 84
+      }
     },
     {
       "id": "qinkeqing",
       "name": "秦可卿",
       "shortName": "秦可卿",
       "originalName": "兼美",
-      "aliases": ["蓉大奶奶"],
+      "aliases": [
+        "蓉大奶奶"
+      ],
       "faction": "ningxue",
       "role": "宁国府长孙媳 · 贾蓉之妻",
       "importance": 2,
       "memoryHook": "袅娜纤巧兼具钗黛之美，宝玉在她房中梦游太虚幻境，看到金陵十二钗判词。",
       "bio": "养生堂抱来的孤女，嫁入宁国府成为贾蓉之妻，深得贾母与王熙凤喜爱，是宁府极少数行事得体的女眷。",
       "spoiler": "早年红颜薄命自缢（通行本为病逝）天香楼；临终托梦王熙凤，预言贾府“月满则亏”，劝她早置祭田义庄以备败落。",
-      "locations": ["ningguofu"],
-      "pos": { "x": 85, "y": 82 }
+      "locations": [
+        "ningguofu"
+      ],
+      "pos": {
+        "x": 85,
+        "y": 82
+      }
     },
     {
       "id": "xiren",
       "name": "花袭人",
       "shortName": "袭人",
       "originalName": "花珍珠",
-      "aliases": ["袭人"],
+      "aliases": [
+        "袭人"
+      ],
       "faction": "maids",
       "role": "怡红院首席大丫鬟",
       "importance": 2,
       "memoryHook": "温柔贤淑、细心体贴，一心想把宝玉劝上仕途正道，深得王夫人信任。",
       "bio": "原是贾母丫鬟，拨给宝玉后尽心尽力照料起居，是怡红院的“准姨娘”。她处事稳重圆滑，最欣赏薛宝钗的端庄大度。",
       "spoiler": "宝玉出家后，她未能如愿相守，最终在贾府安排下嫁给了曾与宝玉交好的戏子蒋玉菡。",
-      "locations": ["yihongyuan"],
-      "pos": { "x": 38, "y": 73 }
+      "locations": [
+        "yihongyuan"
+      ],
+      "pos": {
+        "x": 38,
+        "y": 73
+      }
     },
     {
       "id": "qingwen",
       "name": "晴雯",
       "shortName": "晴雯",
       "originalName": "勇晴雯",
-      "aliases": ["晴雯"],
+      "aliases": [
+        "晴雯"
+      ],
       "faction": "maids",
       "role": "怡红院二等大丫鬟",
       "importance": 2,
       "memoryHook": "眉眼酷似林黛玉，心比天高、口齿锋利，留着葱管长指甲，名场面“撕扇子”与“病补雀金裘”。",
       "bio": "怡红院最美也最桀骜不驯的丫鬟，擅长针线女红，从不巴结主子，与宝玉情同知己，却因性格直爽得罪了不少婆子。",
       "spoiler": "被王善保家的在王夫人面前诬告为“狐狸精”，带病被逐出大观园，在贫寒的哥嫂家中含冤而死，宝玉为她写下泣血名篇《芙蓉女儿诔》。",
-      "locations": ["yihongyuan"],
-      "pos": { "x": 25, "y": 73 }
+      "locations": [
+        "yihongyuan"
+      ],
+      "pos": {
+        "x": 25,
+        "y": 73
+      }
     },
     {
       "id": "pinger",
       "name": "平儿",
       "shortName": "平儿",
       "originalName": "凤姐心腹",
-      "aliases": ["平姑娘"],
+      "aliases": [
+        "平姑娘"
+      ],
       "faction": "maids",
       "role": "王熙凤陪嫁丫鬟 · 贾琏通房",
       "importance": 2,
       "memoryHook": "宽厚善良、极有分寸，常替心狠的凤姐暗中做好人，人称“凤姐的一把总钥匙”。",
       "bio": "夹在泼辣的王熙凤与风流的贾琏之间，却能以柔克刚、博得上下一致敬重，在大观园里替人化解过无数风波。",
       "spoiler": "王熙凤去世、贾府败落后，平儿竭力保护凤姐幼女巧姐，并随刘姥姥等协助巧姐脱险。",
-      "locations": ["rongguofu"],
-      "pos": { "x": 12, "y": 74 }
+      "locations": [
+        "rongguofu"
+      ],
+      "pos": {
+        "x": 12,
+        "y": 74
+      }
     },
     {
       "id": "zijuan",
       "name": "紫鹃",
       "shortName": "紫鹃",
       "originalName": "原名鹦哥",
-      "aliases": ["紫鹃"],
+      "aliases": [
+        "紫鹃"
+      ],
       "faction": "maids",
       "role": "林黛玉贴身大丫鬟",
       "importance": 2,
       "memoryHook": "忠心耿耿胜似亲姐妹，曾故意撒谎“林姑娘要回苏州”试探出宝玉对黛玉的一片痴心。",
       "bio": "原是贾母房里丫鬟，赐给黛玉后与她相依为命，比黛玉更懂得人情世故，时刻替体弱敏感的黛玉操心终身大事。",
       "spoiler": "黛玉含恨去世后，紫鹃对宝玉与贾府彻底寒心，最终跟随惜春出家青灯古佛度日。",
-      "locations": ["xiaoxiangguan"],
-      "pos": { "x": 45, "y": 86 }
+      "locations": [
+        "xiaoxiangguan"
+      ],
+      "pos": {
+        "x": 45,
+        "y": 86
+      }
     },
     {
       "id": "liulaolao",
       "name": "刘姥姥",
       "shortName": "刘姥姥",
       "originalName": "乡下老妪",
-      "aliases": ["老刘"],
+      "aliases": [
+        "老刘"
+      ],
       "faction": "maids",
       "role": "大观园的局外见证者",
       "importance": 2,
       "memoryHook": "大智若愚的乡下老太太，二进荣国府故意装疯卖傻逗乐贾母，留下无数欢笑名场面。",
       "bio": "王家远亲，为度过饥荒厚着脸皮进荣国府打秋风，却懂得知恩图报，二进贾府时带来新鲜瓜果，成为带领读者游览大观园的绝佳眼睛。",
       "spoiler": "在贾府抄家败落、树倒猢狲散之时，唯有当年受过王熙凤二十两银子接济的刘姥姥三进荣国府，拼尽全力救出了险被狠舅卖掉的巧姐。",
-      "locations": ["rongguofu", "daoxiangcun"],
-      "pos": { "x": 20, "y": 87 }
+      "locations": [
+        "rongguofu",
+        "daoxiangcun"
+      ],
+      "pos": {
+        "x": 20,
+        "y": 87
+      }
     }
   ],
   "relations": [
-    { "from": "jiamu", "to": "jiazheng", "label": "母子", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "jiazheng", "to": "wangfuren", "label": "夫妻", "type": "marriage", "bidirectional": true, "spoiler": false },
-    { "from": "jiazheng", "to": "baoyu", "label": "严父逆子", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "wangfuren", "to": "baoyu", "label": "母子", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "jiamu", "to": "baoyu", "label": "祖孙溺爱", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "jiamu", "to": "daiyu", "label": "外祖母疼爱", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "wangxifeng", "to": "jialian", "label": "夫妻", "type": "marriage", "bidirectional": true, "spoiler": false },
-    { "from": "wangfuren", "to": "wangxifeng", "label": "姑侄", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "wangfuren", "to": "xueyima", "label": "亲姐妹", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "daiyu", "label": "木石前盟/知己", "type": "love", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "baochai", "label": "金玉良缘传闻", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "baochai", "label": "掉包完婚", "type": "marriage", "bidirectional": true, "spoiler": true },
-    { "from": "daiyu", "to": "baochai", "label": "由妒转契", "type": "friend", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "yuanchun", "label": "亲姐弟", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "tanchun", "label": "同父兄妹", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "baoyu", "to": "xiangyun", "label": "青梅表兄妹", "type": "friend", "bidirectional": true, "spoiler": false },
-    { "from": "xueyima", "to": "baochai", "label": "母女", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "xueyima", "to": "xuepan", "label": "母子", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "jiazhen", "to": "qinkeqing", "label": "公媳", "type": "family", "bidirectional": true, "spoiler": false },
-    { "from": "wangxifeng", "to": "qinkeqing", "label": "闺中密友", "type": "friend", "bidirectional": true, "spoiler": false },
-    { "from": "xiren", "to": "baoyu", "label": "贴身大丫鬟", "type": "servant", "bidirectional": true, "spoiler": false },
-    { "from": "qingwen", "to": "baoyu", "label": "知己丫鬟", "type": "servant", "bidirectional": true, "spoiler": false },
-    { "from": "pinger", "to": "wangxifeng", "label": "得力心腹", "type": "servant", "bidirectional": true, "spoiler": false },
-    { "from": "zijuan", "to": "daiyu", "label": "忠仆姐妹", "type": "servant", "bidirectional": true, "spoiler": false },
-    { "from": "liulaolao", "to": "wangxifeng", "label": "受惠与救孤", "type": "ally", "bidirectional": true, "spoiler": false }
+    {
+      "from": "jiamu",
+      "to": "jiazheng",
+      "label": "母子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "jiazheng",
+      "to": "wangfuren",
+      "label": "夫妻",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "jiazheng",
+      "to": "baoyu",
+      "label": "严父逆子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wangfuren",
+      "to": "baoyu",
+      "label": "母子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "jiamu",
+      "to": "baoyu",
+      "label": "祖孙溺爱",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "jiamu",
+      "to": "daiyu",
+      "label": "外祖母疼爱",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wangxifeng",
+      "to": "jialian",
+      "label": "夫妻",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wangfuren",
+      "to": "wangxifeng",
+      "label": "姑侄",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wangfuren",
+      "to": "xueyima",
+      "label": "亲姐妹",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "daiyu",
+      "label": "木石前盟/知己",
+      "type": "love",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "baochai",
+      "label": "金玉良缘传闻",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "baochai",
+      "label": "掉包完婚",
+      "type": "marriage",
+      "bidirectional": true,
+      "spoiler": true
+    },
+    {
+      "from": "daiyu",
+      "to": "baochai",
+      "label": "由妒转契",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "yuanchun",
+      "label": "亲姐弟",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "tanchun",
+      "label": "同父兄妹",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "baoyu",
+      "to": "xiangyun",
+      "label": "青梅表兄妹",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "xueyima",
+      "to": "baochai",
+      "label": "母女",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "xueyima",
+      "to": "xuepan",
+      "label": "母子",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "jiazhen",
+      "to": "qinkeqing",
+      "label": "公媳",
+      "type": "family",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "wangxifeng",
+      "to": "qinkeqing",
+      "label": "闺中密友",
+      "type": "friend",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "xiren",
+      "to": "baoyu",
+      "label": "贴身大丫鬟",
+      "type": "servant",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "qingwen",
+      "to": "baoyu",
+      "label": "知己丫鬟",
+      "type": "servant",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "pinger",
+      "to": "wangxifeng",
+      "label": "得力心腹",
+      "type": "servant",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "zijuan",
+      "to": "daiyu",
+      "label": "忠仆姐妹",
+      "type": "servant",
+      "bidirectional": true,
+      "spoiler": false
+    },
+    {
+      "from": "liulaolao",
+      "to": "wangxifeng",
+      "label": "受惠与救孤",
+      "type": "ally",
+      "bidirectional": true,
+      "spoiler": false
+    }
   ],
   "map": {
     "title": "大观园与荣宁二府格局总览",
@@ -399,7 +733,10 @@
         "memoryHook": "千百竿翠竹遮映、窗纱映绿，林黛玉抚琴葬花、吟诗垂泪的清幽居所。",
         "description": "位于大观园西侧近沁芳溪，院内凤尾森森、龙吟细细，后院还有大梨花与芭蕉，极合林黛玉孤标傲世的清冷气质。",
         "spoiler": "黛玉在此度过了与宝玉共读《西厢》、秋窗风雨夕等诗意岁月，最终也在此焚稿断痴情、含恨离世。",
-        "characters": ["daiyu", "zijuan"]
+        "characters": [
+          "daiyu",
+          "zijuan"
+        ]
       },
       {
         "id": "yihongyuan",
@@ -411,7 +748,12 @@
         "memoryHook": "一边海棠、一边芭蕉，大观园最富丽热闹的庭院，贾宝玉与众多丫鬟的居所。",
         "description": "红楼梦中人气最旺的青春乐园，寿怡红群芳开夜宴、晴雯撕扇与病补雀金裘等名场面皆发生于此。",
         "spoiler": "抄检大观园后晴雯被逐、众丫鬟星散，海棠花无故枯死又反常重开，预示着贾府即将衰败。",
-        "characters": ["baoyu", "xiren", "qingwen", "xiangyun"]
+        "characters": [
+          "baoyu",
+          "xiren",
+          "qingwen",
+          "xiangyun"
+        ]
       },
       {
         "id": "daoxiangcun",
@@ -423,7 +765,9 @@
         "memoryHook": "黄泥矮墙、茅屋桑榆、竹篱菜畦，守寡大嫂李纨居住的田园农舍。",
         "description": "大观园内极具朴素乡野气息的一处院落，刘姥姥二进大观园时在此流连忘返，赞叹宛如乡下真农庄。",
         "spoiler": "贾府败落后，李纨守节教子贾兰考中功名，稻香村反倒成为少有的清净安稳之地。",
-        "characters": ["liulaolao"]
+        "characters": [
+          "liulaolao"
+        ]
       },
       {
         "id": "hengwuyuan",
@@ -435,7 +779,10 @@
         "memoryHook": "满院异草藤萝牵绕、屋内素净如雪洞，薛宝钗居住的清雅院落。",
         "description": "一色青砖瓦房，案上仅置土定瓶插几枝菊花，毫无女儿脂粉奢靡气，恰如宝钗内敛克制的性格。",
         "spoiler": "抄检大观园后宝钗为避嫌主动搬出蘅芜苑，大观园诗社由此日渐冷清。",
-        "characters": ["baochai", "xueyima"]
+        "characters": [
+          "baochai",
+          "xueyima"
+        ]
       },
       {
         "id": "qiushuangzhai",
@@ -447,7 +794,9 @@
         "memoryHook": "阔朗敞亮、三间屋子不曾隔断，芭蕉梧桐环绕，贾探春居住并创立海棠诗社之地。",
         "description": "布置极有男儿豪气：大花梨案上磊着名人法帖、数十方宝砚与大鼎，体现探春的格局与志气。",
         "spoiler": "抄检大观园之夜，探春在此秉烛开门怒斥来人，一记耳光打响了反抗家族内耗的最强音。",
-        "characters": ["tanchun"]
+        "characters": [
+          "tanchun"
+        ]
       },
       {
         "id": "longcuian",
@@ -459,7 +808,9 @@
         "memoryHook": "红梅映雪的静谧尼庵，妙玉在此设奇珍茶席，宝玉曾踏雪向她乞红梅。",
         "description": "大观园东侧清幽禅院，妙玉在此带发修行，曾用五年前玄墓蟠香寺梅花雪水招待钗黛与宝玉品茶。",
         "spoiler": "贾府衰败后，拢翠庵遭盗贼闯入，妙玉被掳走，清净佛门终难逃尘世劫难。",
-        "characters": ["miaoyu"]
+        "characters": [
+          "miaoyu"
+        ]
       },
       {
         "id": "rongguofu",
@@ -471,7 +822,15 @@
         "memoryHook": "敕造荣国府正宅，贾母上房、王熙凤理事处、林黛玉初进贾府的核心舞台。",
         "description": "贾府权势与日常礼法的中枢，雕梁画栋、仆从如云。贾母、贾政、王夫人、王熙凤与贾琏皆居于此。",
         "spoiler": "锦衣军抄家查封荣国府，昔日钟鸣鼎食之家瞬间倾颓，白茫茫大地真干净。",
-        "characters": ["jiamu", "jiazheng", "wangfuren", "wangxifeng", "jialian", "pinger", "yuanchun"]
+        "characters": [
+          "jiamu",
+          "jiazheng",
+          "wangfuren",
+          "wangxifeng",
+          "jialian",
+          "pinger",
+          "yuanchun"
+        ]
       },
       {
         "id": "ningguofu",
@@ -483,8 +842,49 @@
         "memoryHook": "荣国府一墙之隔的东邻长房，秦可卿丧礼、元宵夜宴与家族危机爆发之地。",
         "description": "贾氏宗族长房所在，贾珍父子执掌，表面富丽堂皇，内部早已礼法松弛、危机暗伏。",
         "spoiler": "宁国府因骄奢违法最先遭到朝廷严惩抄没，直接牵连荣国府一同走向覆灭。",
-        "characters": ["jiazhen", "qinkeqing"]
+        "characters": [
+          "jiazhen",
+          "qinkeqing"
+        ]
       }
+    ]
+  },
+  "cover": {
+    "type": "pixel",
+    "bg": "#4A1818",
+    "palette": {
+      ".": "transparent",
+      "r": "#8F2622",
+      "d": "#5A1614",
+      "g": "#D9A84E",
+      "y": "#F5D98E",
+      "p": "#E8A0A8",
+      "k": "#F4C2C8",
+      "j": "#4E9A76",
+      "l": "#7EC4A0",
+      "w": "#FAF3E3"
+    },
+    "grid": [
+      "ddddddddddddddd",
+      "dgggggggggggggd",
+      "dg...........gd",
+      "dg..p.....p..gd",
+      "dg.pkp...pkp.gd",
+      "dg..p..g..p..gd",
+      "dg....ggg....gd",
+      "dg...grrrg...gd",
+      "dg..grrrrrg..gd",
+      "dg..gr.j.rg..gd",
+      "dg..grjljrg..gd",
+      "dg..grjljrg..gd",
+      "dg..gr.j.rg..gd",
+      "dg..grrrrrg..gd",
+      "dg...grrrg...gd",
+      "dg....ggg....gd",
+      "dg....y.y....gd",
+      "dg...y...y...gd",
+      "dgggggggggggggd",
+      "ddddddddddddddd"
     ]
   }
 }
