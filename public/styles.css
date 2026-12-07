@@ -962,6 +962,9 @@ html, body {
   background-size: 24px 24px;
   cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
 }
 
 .svg-viewport.map-paper {
@@ -1809,4 +1812,331 @@ html, body {
 .toast.error {
   background: #a62c2c;
   color: #fff;
+}
+
+/* ---------- 多阶段演进切换条 & 动态场景风格 ---------- */
+.stat-chip.stage-chip {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.stage-switcher-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.stage-switcher-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage-switcher-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stage-badge-icon {
+  font-size: 13px;
+}
+
+.stage-nav-btn {
+  flex-shrink: 0;
+  font-size: 11px !important;
+  min-width: 26px !important;
+  height: 28px !important;
+  padding: 0 7px !important;
+}
+
+.stage-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stage-pills-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.stage-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.stage-pill.active {
+  border-color: var(--stage-color, var(--accent));
+  background: var(--bg-elevated);
+  color: var(--stage-color, var(--accent));
+  font-weight: 600;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--stage-color, var(--accent)) 16%, transparent), var(--shadow-sm);
+}
+
+.stage-pill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stage-pill.active .stage-pill-num {
+  background: var(--stage-color, var(--accent));
+  color: #fffaf3;
+}
+
+.stage-pill-spoiler {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(184, 59, 59, 0.12);
+  color: #b83b3b;
+}
+
+.stage-meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-left: 2px;
+  flex-wrap: wrap;
+}
+
+.stage-era-pill {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.stage-summary-text {
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.roster-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 人物节点上的阶段变化角标 */
+.node-stage-badge-bg {
+  rx: 7;
+  ry: 7;
+  stroke: var(--bg-elevated);
+  stroke-width: 1.2;
+}
+
+.node-stage-badge-text {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #fffaf3;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* 抽屉中的跨阶段演进轨迹 */
+.drawer-stage-trail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stage-trail-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.stage-trail-item:hover {
+  border-color: var(--accent);
+}
+
+.stage-trail-item.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stage-trail-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.stage-trail-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-trail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-trail-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stage-trail-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- 随阶段变化的画布与地图视觉风格 ---------- */
+/* 1. 青铜竹简风（先秦/战国/古史） */
+.svg-viewport[data-stage-style="bronze"] {
+  background-color: #f3ecdc;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(138, 108, 62, 0.055) 0 1px, transparent 1px 36px),
+    radial-gradient(circle at 18% 22%, rgba(92, 128, 106, 0.11), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(162, 114, 54, 0.11), transparent 50%);
+  background-size: auto;
+}
+[data-theme="dark"] .svg-viewport[data-stage-style="bronze"] {
+  background-color: #1c1a15;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(182, 148, 92, 0.06) 0 1px, transparent 1px 36px),
+    radial-gradient(circle at 18% 22%, rgba(76, 124, 104, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(176, 124, 58, 0.12), transparent 50%);
+}
+
+/* 2. 汉唐金印舆图风（大一统盛世） */
+.svg-viewport[data-stage-style="imperial"] {
+  background-color: #f6efe2;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(196, 138, 52, 0.12), transparent 56%),
+    radial-gradient(circle at 14% 84%, rgba(155, 42, 38, 0.08), transparent 45%),
+    radial-gradient(rgba(150, 120, 82, 0.18) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px;
+}
+[data-theme="dark"] .svg-viewport[data-stage-style="imperial"] {
+  background-color: #1f1916;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(206, 150, 62, 0.12), transparent 56%),
+    radial-gradient(circle at 14% 84%, rgba(176, 56, 48, 0.12), transparent 45%),
+    radial-gradient(rgba(180, 144, 96, 0.14) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px;
+}
+
+/* 3. 青绿烟雨山水风（魏晋南北朝/江南文脉） */
+.svg-viewport[data-stage-style="mist"] {
+  background-color: #edf1ec;
+  background-image:
+    radial-gradient(circle at 22% 76%, rgba(62, 114, 118, 0.13), transparent 48%),
+    radial-gradient(circle at 78% 24%, rgba(88, 122, 98, 0.12), transparent 46%),
+    radial-gradient(rgba(96, 118, 114, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+[data-theme="dark"] .svg-viewport[data-stage-style="mist"] {
+  background-color: #161d1d;
+  background-image:
+    radial-gradient(circle at 22% 76%, rgba(72, 132, 136, 0.14), transparent 48%),
+    radial-gradient(circle at 78% 24%, rgba(92, 136, 108, 0.12), transparent 46%),
+    radial-gradient(rgba(112, 148, 142, 0.12) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+/* 4. 焦褐烽烟残卷风（乱世割据/大战役） */
+.svg-viewport[data-stage-style="warfare"] {
+  background-color: #ede6dc;
+  background-image:
+    linear-gradient(rgba(104, 82, 68, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 82, 68, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 78% 26%, rgba(164, 62, 46, 0.12), transparent 48%),
+    radial-gradient(circle at 20% 78%, rgba(74, 72, 86, 0.11), transparent 48%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+[data-theme="dark"] .svg-viewport[data-stage-style="warfare"] {
+  background-color: #1a1617;
+  background-image:
+    linear-gradient(rgba(176, 132, 112, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 132, 112, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 78% 26%, rgba(196, 78, 56, 0.15), transparent 48%),
+    radial-gradient(circle at 20% 78%, rgba(96, 98, 122, 0.13), transparent 48%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+/* 5. 靛青蓝图风（现代/科幻/建筑推演） */
+.svg-viewport[data-stage-style="blueprint"] {
+  background-color: #eaf0f6;
+  background-image:
+    linear-gradient(rgba(48, 86, 132, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 86, 132, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+[data-theme="dark"] .svg-viewport[data-stage-style="blueprint"] {
+  background-color: #131a24;
+  background-image:
+    linear-gradient(rgba(104, 156, 212, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 156, 212, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

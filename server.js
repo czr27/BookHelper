@@ -96,6 +96,52 @@ function getBookPath(id) {
   return { safeId, fullPath };
 }
 
+function summarizeBookStats(book) {
+  const stages = Array.isArray(book.stages) ? book.stages : [];
+  const charIds = new Set();
+  for (const c of Array.isArray(book.characters) ? book.characters : []) {
+    if (c && c.id) charIds.add(c.id);
+  }
+  for (const st of stages) {
+    if (Array.isArray(st?.characterIds)) {
+      st.characterIds.forEach((id) => id && charIds.add(id));
+    }
+    if (Array.isArray(st?.characters)) {
+      st.characters.forEach((c) => {
+        if (typeof c === 'string') charIds.add(c);
+        else if (c && c.id) charIds.add(c.id);
+      });
+    }
+  }
+
+  let relationCount = Array.isArray(book.relations) ? book.relations.length : 0;
+  if (stages.length > 0) {
+    const stageRelTotal = stages.reduce((acc, st) => acc + (Array.isArray(st?.relations) ? st.relations.length : 0), 0);
+    if (stageRelTotal > 0) relationCount = stageRelTotal;
+  }
+
+  const locIds = new Set();
+  if (book.map && Array.isArray(book.map.locations)) {
+    book.map.locations.forEach((l) => l && l.id && locIds.add(l.id));
+  }
+  for (const st of stages) {
+    if (st?.map && Array.isArray(st.map.locations)) {
+      st.map.locations.forEach((l) => {
+        if (typeof l === 'string') locIds.add(l);
+        else if (l && l.id) locIds.add(l.id);
+      });
+    }
+  }
+
+  return {
+    stageCount: stages.length,
+    characterCount: charIds.size || (Array.isArray(book.characters) ? book.characters.length : 0),
+    relationCount,
+    hasMap: locIds.size > 0,
+    locationCount: locIds.size,
+  };
+}
+
 function listBooks() {
   const meta = readMeta();
   const files = fs.readdirSync(BOOKS_DIR).filter((f) => f.endsWith('.json'));
@@ -112,6 +158,7 @@ function listBooks() {
         (stat.birthtime && stat.birthtime.getTime() > 0 ? stat.birthtime.toISOString() : stat.mtime.toISOString());
       const lastVisitedAt = meta.lastVisited[id] || null;
       const orderIndex = meta.order.indexOf(id);
+      const stats = summarizeBookStats(book);
       books.push({
         id,
         title: book.title || '未命名书籍',
@@ -123,10 +170,11 @@ function listBooks() {
         themeColor: book.themeColor || '#8B3A2B',
         cover: book.cover || null,
         summary: book.summary || '',
-        characterCount: Array.isArray(book.characters) ? book.characters.length : 0,
-        relationCount: Array.isArray(book.relations) ? book.relations.length : 0,
-        hasMap: Boolean(book.map && Array.isArray(book.map.locations) && book.map.locations.length > 0),
-        locationCount: book.map && Array.isArray(book.map.locations) ? book.map.locations.length : 0,
+        stageCount: stats.stageCount,
+        characterCount: stats.characterCount,
+        relationCount: stats.relationCount,
+        hasMap: stats.hasMap,
+        locationCount: stats.locationCount,
         addedAt,
         lastVisitedAt,
         orderIndex: orderIndex === -1 ? 999999 : orderIndex,

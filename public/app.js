@@ -27,6 +27,8 @@ const state = {
   sortMode: 'custom', // 'custom' | 'lastVisited' | 'addedAt'
   bookOrder: [],
   activeBook: null,
+  activeStageIndex: 0,
+  rosterScope: 'stage', // 'stage' | 'all'
   bookTab: 'graph', // 'graph' | 'map' | 'roster'
   spoilerGuard: true,
   theme: localStorage.getItem('bh-theme') || 'light',
@@ -88,12 +90,340 @@ function applyTheme(theme) {
   localStorage.setItem('bh-theme', theme);
   $('themeIconSun').hidden = theme !== 'dark';
   $('themeIconMoon').hidden = theme === 'dark';
+  if (state.route === 'book' && state.bookTab === 'map') {
+    renderMap();
+  }
 }
 
 function updateSpoilerGuardUI() {
   const btn = $('spoilerGuardBtn');
   btn.classList.toggle('active', state.spoilerGuard);
   $('spoilerGuardLabel').textContent = state.spoilerGuard ? '防剧透：开' : '防剧透：关';
+}
+
+/* ---------- 多阶段解析引擎（兼容默认防剧透模式与复杂多阶段书籍） ---------- */
+function bookHasStages(book) {
+  return Boolean(book && Array.isArray(book.stages) && book.stages.length > 0);
+}
+
+function bookHasAnyMap(book) {
+  if (!book) return false;
+  if (book.map && Array.isArray(book.map.locations) && book.map.locations.length > 0) return true;
+  if (bookHasStages(book)) {
+    return book.stages.some((st) => st?.map && Array.isArray(st.map.locations) && st.map.locations.length > 0);
+  }
+  return false;
+}
+
+function applySpoilerCharView(char) {
+  if (!char || state.spoilerGuard) return char;
+  if (!char.spoilerFaction && !char.spoilerRole && !char.spoilerBadge) return char;
+  return {
+    ...char,
+    faction: char.spoilerFaction || char.faction,
+    role: char.spoilerRole || char.role,
+    stageBadge: char.spoilerBadge || char.stageBadge,
+  };
+}
+
+function getEffectiveBookView(book, stageIndex = state.activeStageIndex) {
+  if (!book) {
+    return {
+      hasStages: false,
+      stages: [],
+      stageIndex: 0,
+      stage: null,
+      factions: [],
+      characters: [],
+      relations: [],
+      map: null,
+      themeColor: '#8b3a2b',
+      canvasStyle: '',
+      mapStyle: 'parchment',
+    };
+  }
+
+  if (!bookHasStages(book)) {
+    return {
+      hasStages: false,
+      stages: [],
+      stageIndex: 0,
+      stage: null,
+      factions: book.factions || [],
+      characters: (book.characters || []).map(applySpoilerCharView),
+      relations: book.relations || [],
+      map: book.map || null,
+      themeColor: book.themeColor || '#8b3a2b',
+      canvasStyle: book.canvasStyle || '',
+      mapStyle: book.map?.style || 'parchment',
+    };
+  }
+
+  const stages = book.stages;
+  const idx = Math.max(0, Math.min(Number(stageIndex) || 0, stages.length - 1));
+  const stage = stages[idx] || {};
+
+  const factions =
+    Array.isArray(stage.factions) && stage.factions.length > 0 ? stage.factions : book.factions || [];
+
+  const baseChars = Array.isArray(book.characters) ? book.characters : [];
+  const baseCharMap = new Map(baseChars.map((c) => [c.id, c]));
+
+  const overrideMap = new Map();
+  if (stage.characterOverrides && typeof stage.characterOverrides === 'object') {
+    if (Array.isArray(stage.characterOverrides)) {
+      for (const ov of stage.characterOverrides) {
+        if (ov && ov.id) overrideMap.set(ov.id, ov);
+      }
+    } else {
+      for (const [cid, ov] of Object.entries(stage.characterOverrides)) {
+        if (ov && typeof ov === 'object') overrideMap.set(cid, { ...ov, id: cid });
+      }
+    }
+  }
+  if (Array.isArray(stage.characters)) {
+    for (const item of stage.characters) {
+      if (item && typeof item === 'object' && item.id) {
+        overrideMap.set(item.id, { ...(overrideMap.get(item.id) || {}), ...item });
+      }
+    }
+  }
+
+  let resolvedChars = [];
+  const explicitIds = [];
+  const seenIds = new Set();
+  const pushId = (id) => {
+    if (!id || seenIds.has(id)) return;
+    seenIds.add(id);
+    explicitIds.push(id);
+  };
+
+  if (Array.isArray(stage.characterIds)) {
+    stage.characterIds.forEach(pushId);
+  }
+  if (Array.isArray(stage.characters)) {
+    stage.characters.forEach((item) => {
+      if (typeof item === 'string') pushId(item);
+      else if (item && item.id) pushId(item.id);
+    });
+  }
+
+  const mergeChar = (id) => {
+    const base = baseCharMap.get(id) || {};
+    const ov = overrideMap.get(id) || {};
+    const merged = { ...base, ...ov, id };
+    if (base.notes && !ov.notes) merged.notes = base.notes;
+    return applySpoilerCharView(merged);
+  };
+
+  if (explicitIds.length > 0) {
+    resolvedChars = explicitIds.map(mergeChar).filter((c) => c.name || c.shortName);
+  } else {
+    const factionIdSet = new Set(factions.map((f) => f.id));
+    const allMerged = baseChars.map((c) => mergeChar(c.id));
+    if (Array.isArray(stage.factions) && stage.factions.length > 0) {
+      const byFaction = allMerged.filter((c) => factionIdSet.has(c.faction));
+      resolvedChars = byFaction.length > 0 ? byFaction : allMerged;
+    } else {
+      resolvedChars = allMerged;
+    }
+  }
+
+  const activeCharIds = new Set(resolvedChars.map((c) => c.id));
+  const rawRelations = Array.isArray(stage.relations) ? stage.relations : book.relations || [];
+  const resolvedRelations = rawRelations.filter((r) => activeCharIds.has(r.from) && activeCharIds.has(r.to));
+
+  let resolvedMap = null;
+  if (stage.map === false) {
+    resolvedMap = null;
+  } else if (stage.map && typeof stage.map === 'object') {
+    const baseMap = book.map && typeof book.map === 'object' ? book.map : {};
+    const baseLocMap = new Map((baseMap.locations || []).map((l) => [l.id, l]));
+    let locs = baseMap.locations || [];
+    if (Array.isArray(stage.map.locations)) {
+      locs = stage.map.locations
+        .map((item) => {
+          if (typeof item === 'string') return baseLocMap.get(item) || null;
+          if (!item || !item.id) return item;
+          const baseLoc = baseLocMap.get(item.id) || {};
+          const merged = { ...baseLoc, ...item };
+          if (baseLoc.notes && !item.notes) merged.notes = baseLoc.notes;
+          return merged;
+        })
+        .filter(Boolean);
+    }
+    resolvedMap = {
+      ...baseMap,
+      ...stage.map,
+      locations: locs,
+    };
+  } else {
+    resolvedMap = book.map || null;
+  }
+
+  const themeColor = stage.themeColor || book.themeColor || '#8b3a2b';
+  const canvasStyle = stage.canvasStyle || stage.style || '';
+  const mapStyle = resolvedMap?.style || stage.mapStyle || stage.canvasStyle || 'parchment';
+
+  return {
+    hasStages: true,
+    stages,
+    stageIndex: idx,
+    stage,
+    factions,
+    characters: resolvedChars,
+    relations: resolvedRelations,
+    map: resolvedMap,
+    themeColor,
+    canvasStyle,
+    mapStyle,
+  };
+}
+
+function getAllBookCharacters(book) {
+  if (!book) return [];
+  const map = new Map();
+  for (const c of book.characters || []) {
+    if (c && c.id) map.set(c.id, c);
+  }
+  if (bookHasStages(book)) {
+    for (const st of book.stages) {
+      for (const item of st.characters || []) {
+        if (item && typeof item === 'object' && item.id && !map.has(item.id)) {
+          map.set(item.id, item);
+        }
+      }
+    }
+  }
+  return Array.from(map.values());
+}
+
+function getAllBookFactions(book) {
+  if (!book) return [];
+  const map = new Map();
+  for (const f of book.factions || []) {
+    if (f && f.id) map.set(f.id, f);
+  }
+  if (bookHasStages(book)) {
+    for (const st of book.stages) {
+      for (const f of st.factions || []) {
+        if (f && f.id && !map.has(f.id)) map.set(f.id, f);
+      }
+    }
+  }
+  return Array.from(map.values());
+}
+
+function getCharacterStageTrail(book, charId) {
+  if (!bookHasStages(book)) return [];
+  const trail = [];
+  for (let i = 0; i < book.stages.length; i++) {
+    const view = getEffectiveBookView(book, i);
+    const ch = view.characters.find((c) => c.id === charId);
+    if (!ch) continue;
+    const fac = view.factions.find((f) => f.id === ch.faction);
+    trail.push({
+      stageIndex: i,
+      stageName: view.stage.name || `阶段 ${i + 1}`,
+      era: view.stage.era || '',
+      factionName: fac?.name || ch.faction || '',
+      factionColor: fac?.color || view.themeColor || '#8B3A2B',
+      role: ch.role || '',
+      stageBadge: ch.stageBadge || '',
+    });
+  }
+  return trail;
+}
+
+function renderStageSwitcher() {
+  const book = state.activeBook;
+  const bar = $('stageSwitcherBar');
+  if (!bar) return;
+  if (!bookHasStages(book) || book.stages.length < 2) {
+    bar.hidden = true;
+    return;
+  }
+
+  bar.hidden = false;
+  const view = getEffectiveBookView(book, state.activeStageIndex);
+  const track = $('stagePillsTrack');
+  track.innerHTML = view.stages
+    .map((st, idx) => {
+      const isActive = idx === view.stageIndex;
+      const color = st.themeColor || book.themeColor || '#8b3a2b';
+      const hideStageTitle = Boolean(st.spoiler && state.spoilerGuard && st.safeName && !isActive);
+      const displayName = hideStageTitle ? st.safeName : st.name || `阶段 ${idx + 1}`;
+      const spoilerTag = st.spoiler && state.spoilerGuard ? '<span class="stage-pill-spoiler">剧透</span>' : '';
+      return `<button class="stage-pill${isActive ? ' active' : ''}" data-stage-idx="${idx}" style="--stage-color:${escapeHtml(color)}">
+        <span class="stage-pill-num">${idx + 1}</span>
+        <span>${escapeHtml(displayName)}</span>
+        ${spoilerTag}
+      </button>`;
+    })
+    .join('');
+
+  track.querySelectorAll('.stage-pill').forEach((btn) => {
+    btn.addEventListener('click', () => switchStage(Number(btn.dataset.stageIdx)));
+  });
+
+  const activePill = track.querySelector('.stage-pill.active');
+  if (activePill) {
+    activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  $('stagePrevBtn').disabled = view.stageIndex <= 0;
+  $('stageNextBtn').disabled = view.stageIndex >= view.stages.length - 1;
+
+  const metaStrip = $('stageMetaStrip');
+  const eraText = view.stage?.era || '';
+  const summaryText = view.stage?.summary || '';
+  if (eraText || summaryText) {
+    metaStrip.hidden = false;
+    $('stageEraPill').textContent = eraText;
+    $('stageEraPill').hidden = !eraText;
+    $('stageSummaryText').textContent = summaryText;
+  } else {
+    metaStrip.hidden = true;
+  }
+}
+
+function switchStage(nextIndex) {
+  const book = state.activeBook;
+  if (!bookHasStages(book)) return;
+  const clamped = Math.max(0, Math.min(nextIndex, book.stages.length - 1));
+  if (clamped === state.activeStageIndex) return;
+
+  state.activeStageIndex = clamped;
+  state.selectedFaction = 'all';
+  hideHoverCard();
+
+  const view = getEffectiveBookView(book, clamped);
+  document.documentElement.style.setProperty('--book-accent', view.themeColor || '#8b3a2b');
+  renderStageSwitcher();
+  renderFactionFilters();
+
+  if (state.bookTab === 'graph') renderGraph();
+  if (state.bookTab === 'map') renderMap();
+  if (state.bookTab === 'roster') renderRoster();
+
+  // 如果右侧抽屉已打开，同步刷新或按需收起
+  if (state.selectedEntity) {
+    if (state.selectedEntity.type === 'character') {
+      const stillHere = view.characters.some((c) => c.id === state.selectedEntity.id);
+      if (stillHere) {
+        openCharacterDrawer(state.selectedEntity.id, false);
+      } else {
+        closeDrawer();
+      }
+    } else if (state.selectedEntity.type === 'location') {
+      const stillHere = (view.map?.locations || []).some((l) => l.id === state.selectedEntity.id);
+      if (stillHere) {
+        openLocationDrawer(state.selectedEntity.id, false);
+      } else {
+        closeDrawer();
+      }
+    }
+  }
 }
 
 /* ---------- 路由与视图切换 ---------- */
@@ -123,7 +453,7 @@ function switchRoute(route) {
 }
 
 function switchBookTab(tab) {
-  if (tab === 'map' && !(state.activeBook?.map?.locations?.length)) {
+  if (tab === 'map' && !bookHasAnyMap(state.activeBook)) {
     tab = 'graph';
   }
   state.bookTab = tab;
@@ -292,20 +622,23 @@ async function openBook(bookId, initialTab = 'graph') {
       .catch(() => {});
 
     state.activeBook = book;
+    state.activeStageIndex = 0;
+    state.rosterScope = 'stage';
     state.selectedFaction = 'all';
     state.graphSearch = '';
     $('graphSearchInput').value = '';
     $('rosterSearchInput').value = '';
     closeDrawer();
 
+    const initialView = getEffectiveBookView(book, 0);
     // 同步书本主题强调色（仅浅色模式或做柔和适配）
-    document.documentElement.style.setProperty('--book-accent', book.themeColor || '#8b3a2b');
+    document.documentElement.style.setProperty('--book-accent', initialView.themeColor || '#8b3a2b');
 
     $('topbarTitle').textContent = `《${book.title}》`;
     const metaParts = [book.author, book.translator ? `${book.translator}译本` : '', book.era].filter(Boolean);
     $('topbarMeta').textContent = metaParts.join(' · ');
 
-    const hasMap = Boolean(book.map && Array.isArray(book.map.locations) && book.map.locations.length > 0);
+    const hasMap = bookHasAnyMap(book);
     $('tabMapBtn').hidden = !hasMap;
 
     state.graphTransform = { x: 0, y: 0, scale: 1 };
@@ -313,6 +646,7 @@ async function openBook(bookId, initialTab = 'graph') {
 
     switchRoute('book');
     renderSidebarBooks();
+    renderStageSwitcher();
     renderFactionFilters();
     switchBookTab(initialTab === 'map' && !hasMap ? 'graph' : initialTab);
   } catch (err) {
@@ -446,6 +780,7 @@ function renderShelf() {
           <div class="book-card-author">${escapeHtml(b.author || '')}${b.originalTitle ? ` · ${escapeHtml(b.originalTitle)}` : ''}</div>
           <p class="book-card-summary">${escapeHtml(b.summary || '点击进入查看人物关系图与场景总览。')}</p>
           <div class="book-card-stats">
+            ${b.stageCount > 0 ? `<span class="stat-chip stage-chip">⏳ ${b.stageCount} 阶段</span>` : ''}
             <span class="stat-chip">👤 ${b.characterCount} 位人物</span>
             <span class="stat-chip">🔗 ${b.relationCount} 条关系</span>
             ${b.hasMap ? `<span class="stat-chip">🗺️ ${b.locationCount} 处场景</span>` : ''}
@@ -492,12 +827,13 @@ function hideHoverCard() {
 
 function buildCharacterHoverHtml(char) {
   const book = state.activeBook;
-  const rels = (book.relations || [])
+  const view = getEffectiveBookView(book);
+  const rels = (view.relations || [])
     .filter((r) => (!state.spoilerGuard || !r.spoiler) && (r.from === char.id || r.to === char.id))
     .slice(0, 4)
     .map((r) => {
       const otherId = r.from === char.id ? r.to : r.from;
-      const other = (book.characters || []).find((c) => c.id === otherId);
+      const other = (view.characters || []).find((c) => c.id === otherId);
       return other ? `<span class="mini-rel-chip">${escapeHtml(r.label)} · ${escapeHtml(other.shortName || other.name)}</span>` : '';
     })
     .filter(Boolean)
@@ -508,7 +844,7 @@ function buildCharacterHoverHtml(char) {
       <div class="hover-card-name">${escapeHtml(char.name)}</div>
       ${char.originalName ? `<div class="hover-card-orig">${escapeHtml(char.originalName)}</div>` : ''}
     </div>
-    <div class="hover-card-role">${escapeHtml(char.role || '主要人物')}</div>
+    <div class="hover-card-role">${escapeHtml(char.role || '主要人物')}${char.stageBadge ? ` · ${escapeHtml(char.stageBadge)}` : ''}</div>
     <div class="hover-card-hook">${escapeHtml(char.memoryHook || char.bio || '')}</div>
     ${char.notes ? `<div class="hover-card-note">📝 笔记：${escapeHtml(char.notes.slice(0, 60))}${char.notes.length > 60 ? '…' : ''}</div>` : ''}
     ${rels ? `<div class="hover-card-rels">${rels}</div>` : ''}
@@ -518,11 +854,15 @@ function buildCharacterHoverHtml(char) {
 
 function buildLocationHoverHtml(loc) {
   const book = state.activeBook;
-  const typeMeta = LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
+  const view = getEffectiveBookView(book);
+  const customTypeMeta = view.map?.legend?.find((item) => item.type === loc.type);
+  const typeMeta = customTypeMeta || LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
+  const allChars = getAllBookCharacters(book);
+  const viewCharMap = new Map(view.characters.map((c) => [c.id, c]));
   const chars = (loc.characters || [])
     .slice(0, 5)
     .map((cid) => {
-      const c = (book.characters || []).find((item) => item.id === cid);
+      const c = viewCharMap.get(cid) || allChars.find((item) => item.id === cid);
       return c ? `<span class="mini-rel-chip">${escapeHtml(c.shortName || c.name)}</span>` : '';
     })
     .filter(Boolean)
@@ -544,31 +884,51 @@ function buildLocationHoverHtml(loc) {
 /* ---------- 右侧详情抽屉（查看 + 原地编辑名称/注释/笔记） ---------- */
 function openCharacterDrawer(charId, editMode = false) {
   const book = state.activeBook;
-  const char = (book?.characters || []).find((c) => c.id === charId);
+  const view = getEffectiveBookView(book);
+  const allChars = getAllBookCharacters(book);
+  const char = view.characters.find((c) => c.id === charId) || allChars.find((c) => c.id === charId);
   if (!char) return;
   state.selectedEntity = { type: 'character', id: charId };
   state.drawerEditMode = editMode;
 
-  const faction = (book.factions || []).find((f) => f.id === char.faction);
+  const faction =
+    view.factions.find((f) => f.id === char.faction) ||
+    getAllBookFactions(book).find((f) => f.id === char.faction);
   $('drawerTypeBadge').textContent = faction ? faction.name : '人物档案';
   $('drawerEditBtn').textContent = editMode ? '← 返回查看' : '✎ 编辑 / 笔记';
 
   if (editMode) {
     renderCharacterEditForm(char);
   } else {
-    const rels = (book.relations || []).filter(
+    const rels = (view.relations || []).filter(
       (r) => (!state.spoilerGuard || !r.spoiler) && (r.from === char.id || r.to === char.id)
     );
-    const locs = (book.map?.locations || []).filter(
+    const locs = (view.map?.locations || []).filter(
       (l) => (char.locations || []).includes(l.id) || (l.characters || []).includes(char.id)
     );
+    const trail = getCharacterStageTrail(book, char.id);
+    const visibleTrail = state.spoilerGuard ? trail.filter((t) => t.stageIndex <= view.stageIndex) : trail;
+    const futureTrail = state.spoilerGuard ? trail.filter((t) => t.stageIndex > view.stageIndex) : [];
+    const renderTrailItem = (t) => `<button class="stage-trail-item${t.stageIndex === view.stageIndex ? ' current' : ''}" data-jump-stage="${t.stageIndex}">
+      <div class="stage-trail-main">
+        <div class="stage-trail-title">
+          <span class="stage-trail-dot" style="background:${escapeHtml(t.factionColor)}"></span>
+          <span>${t.stageIndex + 1}. ${escapeHtml(t.stageName)}</span>
+        </div>
+        <div class="stage-trail-sub">${escapeHtml(t.factionName)}${t.role ? ` · ${escapeHtml(t.role)}` : ''}</div>
+      </div>
+      ${t.stageBadge ? `<span class="stage-trail-tag">${escapeHtml(t.stageBadge)}</span>` : t.era ? `<span class="stage-trail-tag">${escapeHtml(t.era)}</span>` : ''}
+    </button>`;
 
     $('drawerBody').innerHTML = `
       <div>
         <div class="drawer-name">${escapeHtml(char.name)}</div>
         ${char.originalName ? `<div class="drawer-orig">${escapeHtml(char.originalName)}</div>` : ''}
         ${char.aliases?.length ? `<div class="drawer-aliases">别称 / 旧译：${escapeHtml(char.aliases.join('、'))}</div>` : ''}
-        <div style="margin-top:8px;"><span class="hover-card-role">${escapeHtml(char.role || '')}</span></div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="hover-card-role" style="margin-top:0;">${escapeHtml(char.role || '')}</span>
+          ${char.stageBadge ? `<span class="stage-trail-tag">${escapeHtml(char.stageBadge)}</span>` : ''}
+        </div>
       </div>
 
       ${char.memoryHook ? `<div class="drawer-hook-box"><strong>记忆点：</strong>${escapeHtml(char.memoryHook)}</div>` : ''}
@@ -577,6 +937,23 @@ function openCharacterDrawer(charId, editMode = false) {
         <div class="drawer-section-title">人物注释与速写（无剧透）</div>
         <div class="drawer-bio">${escapeHtml(char.bio || '暂无简介')}</div>
       </div>
+
+      ${
+        trail.length > 0
+          ? `<div>
+              <div class="drawer-section-title">阶段演进轨迹（点击切换阶段）</div>
+              <div class="drawer-stage-trail">
+                ${visibleTrail.map(renderTrailItem).join('')}
+                ${
+                  futureTrail.length > 0
+                    ? `<button class="spoiler-reveal-btn" id="revealFutureTrailBtn">后续还有 ${futureTrail.length} 个阶段出场（防剧透已折叠 · 点击展开）</button>
+                       <div class="drawer-stage-trail" id="futureTrailList" hidden>${futureTrail.map(renderTrailItem).join('')}</div>`
+                    : ''
+                }
+              </div>
+            </div>`
+          : ''
+      }
 
       <div class="drawer-notes-box">
         <div class="drawer-section-title" style="display:flex;justify-content:space-between;align-items:center;">
@@ -593,12 +970,12 @@ function openCharacterDrawer(charId, editMode = false) {
       ${
         rels.length
           ? `<div>
-              <div class="drawer-section-title">关联人物（点击跳转）</div>
+              <div class="drawer-section-title">${view.hasStages ? '本阶段关联人物（点击跳转）' : '关联人物（点击跳转）'}</div>
               <div class="link-chip-list">
                 ${rels
                   .map((r) => {
                     const otherId = r.from === char.id ? r.to : r.from;
-                    const other = (book.characters || []).find((c) => c.id === otherId);
+                    const other = view.characters.find((c) => c.id === otherId) || allChars.find((c) => c.id === otherId);
                     if (!other) return '';
                     return `<button class="link-chip" data-jump-char="${escapeHtml(other.id)}">
                       <span>${escapeHtml(other.shortName || other.name)}</span>
@@ -614,7 +991,7 @@ function openCharacterDrawer(charId, editMode = false) {
       ${
         locs.length
           ? `<div>
-              <div class="drawer-section-title">关联场景（点击在地图查看）</div>
+              <div class="drawer-section-title">${view.hasStages ? '本阶段关联场景（点击在地图查看）' : '关联场景（点击在地图查看）'}</div>
               <div class="link-chip-list">
                 ${locs
                   .map(
@@ -691,33 +1068,73 @@ function renderCharacterEditForm(char) {
     e.preventDefault();
     const nextName = $('editName').value.trim();
     if (!nextName) return showToast('名称不能为空', true);
-    char.name = nextName;
-    char.shortName = $('editShortName').value.trim() || nextName;
-    char.role = $('editRole').value.trim();
-    char.memoryHook = $('editHook').value.trim();
-    char.bio = $('editBio').value.trim();
-    char.notes = $('editNotes').value.trim();
+    const nextShort = $('editShortName').value.trim() || nextName;
+    const nextRole = $('editRole').value.trim();
+    const nextHook = $('editHook').value.trim();
+    const nextBio = $('editBio').value.trim();
+    const nextNotes = $('editNotes').value.trim();
 
-    await persistActiveBookEdits(`已保存「${char.shortName}」的修改与笔记`);
+    const book = state.activeBook;
+    const baseChar = (book.characters || []).find((c) => c.id === char.id);
+    if (baseChar) {
+      baseChar.name = nextName;
+      baseChar.shortName = nextShort;
+      if (!bookHasStages(book)) {
+        baseChar.role = nextRole;
+        baseChar.memoryHook = nextHook;
+      } else {
+        if (!baseChar.role) baseChar.role = nextRole;
+        if (!baseChar.memoryHook) baseChar.memoryHook = nextHook;
+      }
+      baseChar.bio = nextBio;
+      baseChar.notes = nextNotes;
+    }
+
+    if (bookHasStages(book)) {
+      const stage = book.stages[state.activeStageIndex];
+      if (stage) {
+        const stageChar = Array.isArray(stage.characters)
+          ? stage.characters.find((c) => c && typeof c === 'object' && c.id === char.id)
+          : null;
+        if (stageChar) {
+          if (stageChar.name !== undefined || !baseChar) stageChar.name = nextName;
+          if (stageChar.shortName !== undefined || !baseChar) stageChar.shortName = nextShort;
+          stageChar.role = nextRole;
+          stageChar.memoryHook = nextHook;
+          if (stageChar.bio !== undefined || !baseChar) stageChar.bio = nextBio;
+          if (!baseChar) stageChar.notes = nextNotes;
+        } else if (baseChar) {
+          baseChar.role = nextRole;
+          baseChar.memoryHook = nextHook;
+        }
+      }
+    }
+
+    await persistActiveBookEdits(`已保存「${nextShort}」的修改与笔记`);
     openCharacterDrawer(char.id, false);
   });
 }
 
 function openLocationDrawer(locId, editMode = false) {
   const book = state.activeBook;
-  const loc = (book?.map?.locations || []).find((l) => l.id === locId);
+  const view = getEffectiveBookView(book);
+  const loc =
+    (view.map?.locations || []).find((l) => l.id === locId) ||
+    (book?.map?.locations || []).find((l) => l.id === locId);
   if (!loc) return;
   state.selectedEntity = { type: 'location', id: locId };
   state.drawerEditMode = editMode;
 
-  const typeMeta = LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
+  const customTypeMeta = view.map?.legend?.find((item) => item.type === loc.type);
+  const typeMeta = customTypeMeta || LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
   $('drawerTypeBadge').textContent = `场景 · ${typeMeta.label}`;
   $('drawerEditBtn').textContent = editMode ? '← 返回查看' : '✎ 编辑 / 笔记';
 
   if (editMode) {
     renderLocationEditForm(loc);
   } else {
-    const chars = (book.characters || []).filter(
+    const viewChars = view.characters || [];
+    const chars = viewChars.filter(
       (c) => (loc.characters || []).includes(c.id) || (c.locations || []).includes(loc.id)
     );
 
@@ -749,7 +1166,7 @@ function openLocationDrawer(locId, editMode = false) {
       ${
         chars.length
           ? `<div>
-              <div class="drawer-section-title">相关人物（点击查看档案）</div>
+              <div class="drawer-section-title">${view.hasStages ? '本阶段相关人物（点击查看档案）' : '相关人物（点击查看档案）'}</div>
               <div class="link-chip-list">
                 ${chars
                   .map(
@@ -820,13 +1237,30 @@ function renderLocationEditForm(loc) {
     e.preventDefault();
     const nextName = $('editName').value.trim();
     if (!nextName) return showToast('地点名称不能为空', true);
-    loc.name = nextName;
-    loc.originalName = $('editOrigName').value.trim();
-    loc.memoryHook = $('editHook').value.trim();
-    loc.description = $('editDesc').value.trim();
-    loc.notes = $('editNotes').value.trim();
+    const nextOrig = $('editOrigName').value.trim();
+    const nextHook = $('editHook').value.trim();
+    const nextDesc = $('editDesc').value.trim();
+    const nextNotes = $('editNotes').value.trim();
 
-    await persistActiveBookEdits(`已保存「${loc.name}」的修改与笔记`);
+    const book = state.activeBook;
+    const baseLoc = (book?.map?.locations || []).find((l) => l.id === loc.id);
+    const stageLoc = bookHasStages(book)
+      ? (book.stages[state.activeStageIndex]?.map?.locations || []).find((l) => l && typeof l === 'object' && l.id === loc.id)
+      : null;
+
+    const targetLoc = stageLoc || baseLoc;
+    if (targetLoc) {
+      targetLoc.name = nextName;
+      targetLoc.originalName = nextOrig;
+      targetLoc.memoryHook = nextHook;
+      targetLoc.description = nextDesc;
+      targetLoc.notes = nextNotes;
+    }
+    if (baseLoc && baseLoc !== targetLoc) {
+      baseLoc.notes = nextNotes;
+    }
+
+    await persistActiveBookEdits(`已保存「${nextName}」的修改与笔记`);
     openLocationDrawer(loc.id, false);
   });
 }
@@ -856,6 +1290,13 @@ function bindDrawerEvents() {
       revealBtn.hidden = true;
     });
   }
+  const revealTrailBtn = $('revealFutureTrailBtn');
+  if (revealTrailBtn) {
+    revealTrailBtn.addEventListener('click', () => {
+      $('futureTrailList').hidden = false;
+      revealTrailBtn.hidden = true;
+    });
+  }
   const quickNoteBtn = $('quickEditNoteBtn');
   if (quickNoteBtn) {
     quickNoteBtn.addEventListener('click', () => {
@@ -881,6 +1322,12 @@ function bindDrawerEvents() {
       openLocationDrawer(lid);
     });
   });
+  $('drawerBody').querySelectorAll('[data-jump-stage]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sIdx = Number(btn.dataset.jumpStage);
+      if (!Number.isNaN(sIdx)) switchStage(sIdx);
+    });
+  });
 }
 
 function closeDrawer() {
@@ -894,8 +1341,9 @@ function closeDrawer() {
 /* ---------- 人物关系图引擎 ---------- */
 function renderFactionFilters() {
   const book = state.activeBook;
+  const view = getEffectiveBookView(book);
   const wrap = $('factionFilterPills');
-  const factions = book?.factions || [];
+  const factions = view.factions || [];
   wrap.innerHTML =
     `<button class="faction-pill${state.selectedFaction === 'all' ? ' active' : ''}" data-faction="all">全部阵营</button>` +
     factions
@@ -1099,13 +1547,20 @@ function computeEdgeGeometry(p1, p2, rel, seenIndex) {
 function renderGraph() {
   const book = state.activeBook;
   if (!book) return;
+  const view = getEffectiveBookView(book);
   const svg = $('graphSvg');
   svg.innerHTML = '';
 
-  const { WORLD_W, WORLD_H, positions, zones } = computeGraphLayout(book);
-  const chars = book.characters || [];
-  const factionsMap = new Map((book.factions || []).map((f) => [f.id, f]));
-  const visibleRelations = (book.relations || []).filter((r) => !state.spoilerGuard || !r.spoiler);
+  const graphVp = $('graphViewport');
+  if (graphVp) {
+    if (view.canvasStyle) graphVp.dataset.stageStyle = view.canvasStyle;
+    else delete graphVp.dataset.stageStyle;
+  }
+
+  const { WORLD_W, WORLD_H, positions, zones } = computeGraphLayout(view);
+  const chars = view.characters || [];
+  const factionsMap = new Map((view.factions || []).map((f) => [f.id, f]));
+  const visibleRelations = (view.relations || []).filter((r) => !state.spoilerGuard || !r.spoiler);
 
   // 定义箭头 marker
   const defs = svgEl('defs');
@@ -1398,6 +1853,30 @@ function renderGraph() {
     roleText.textContent = roleShort;
     g.appendChild(roleText);
 
+    if (char.stageBadge) {
+      const badgeStr = String(char.stageBadge).slice(0, 6);
+      const bw = Math.max(30, badgeStr.length * 10 + 10);
+      const bx = cardW / 2 - bw / 2 - 4;
+      const by = -cardH / 2 - 2;
+      g.appendChild(
+        svgEl('rect', {
+          class: 'node-stage-badge-bg',
+          x: (bx - bw / 2).toFixed(1),
+          y: (by - 8).toFixed(1),
+          width: bw.toFixed(1),
+          height: 16,
+          fill: color,
+        })
+      );
+      const bText = svgEl('text', {
+        class: 'node-stage-badge-text',
+        x: bx.toFixed(1),
+        y: by.toFixed(1),
+      });
+      bText.textContent = badgeStr;
+      g.appendChild(bText);
+    }
+
     let dragMoved = false;
     g.addEventListener('mousedown', (evt) => {
       if (evt.button !== 0) return;
@@ -1502,15 +1981,16 @@ function applyGraphFilterHighlight() {
   const svg = $('graphSvg');
   const book = state.activeBook;
   if (!book) return;
+  const view = getEffectiveBookView(book);
   const q = (state.graphSearch || '').trim().toLowerCase();
   const faction = state.selectedFaction;
 
   const matchedIds = new Set();
-  for (const c of book.characters || []) {
+  for (const c of view.characters || []) {
     const matchFaction = faction === 'all' || c.faction === faction;
     const matchSearch =
       !q ||
-      [c.name, c.shortName, c.originalName, c.role, ...(c.aliases || [])]
+      [c.name, c.shortName, c.originalName, c.role, c.stageBadge, ...(c.aliases || [])]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -1537,16 +2017,65 @@ function highlightGraphSelection() {
   });
 }
 
-/* ---------- 场景与地图总览引擎（自动防遮挡 + 临时拖动标签） ---------- */
+/* ---------- 场景与地图总览引擎（自动防遮挡 + 临时拖动标签 + 随阶段切换样式） ---------- */
+function renderMapLegend(map) {
+  const legendEl = $('mapLegend');
+  if (!legendEl) return;
+  const items =
+    Array.isArray(map?.legend) && map.legend.length > 0
+      ? map.legend
+      : [
+          { type: 'estate', label: LOCATION_TYPE_META.estate.label, color: map?.pinColors?.estate || LOCATION_TYPE_META.estate.color },
+          { type: 'city', label: LOCATION_TYPE_META.city.label, color: map?.pinColors?.city || LOCATION_TYPE_META.city.color },
+          { type: 'landmark', label: LOCATION_TYPE_META.landmark.label, color: map?.pinColors?.landmark || LOCATION_TYPE_META.landmark.color },
+          { type: 'region', label: LOCATION_TYPE_META.region.label, color: map?.pinColors?.region || LOCATION_TYPE_META.region.color },
+        ];
+
+  legendEl.innerHTML =
+    items
+      .map(
+        (it) =>
+          `<span class="legend-item"><i class="pin-dot" style="background:${escapeHtml(it.color || LOCATION_TYPE_META[it.type]?.color || '#b27b2b')}"></i>${escapeHtml(it.label)}</span>`
+      )
+      .join('') +
+    `<span class="legend-hint">标签已自动错位 · 可临时拖动避让（点重置复原）</span>`;
+}
+
 function renderMap() {
   const book = state.activeBook;
-  if (!book?.map) return;
-  const map = book.map;
-  $('mapTitleBadge').textContent = map.title || '场景与地理总览';
-  $('mapSubtitleText').textContent = map.subtitle || '';
+  if (!book) return;
+  const view = getEffectiveBookView(book);
+  const map = view.map;
+  const mapVp = $('mapViewport');
+
+  if (mapVp) {
+    const mapStyle = view.mapStyle || 'parchment';
+    if (mapStyle && mapStyle !== 'parchment') mapVp.dataset.stageStyle = mapStyle;
+    else delete mapVp.dataset.stageStyle;
+
+    const customBg = map?.paperBg;
+    if (typeof customBg === 'string' && customBg) {
+      mapVp.style.background = customBg;
+    } else if (customBg && typeof customBg === 'object') {
+      mapVp.style.background = state.theme === 'dark' ? customBg.dark || '' : customBg.light || '';
+    } else {
+      mapVp.style.background = '';
+    }
+  }
 
   const svg = $('mapSvg');
   svg.innerHTML = '';
+
+  if (!map || !Array.isArray(map.locations) || !map.locations.length) {
+    $('mapTitleBadge').textContent = view.stage?.name ? `${view.stage.name} · 场景总览` : '场景与地理总览';
+    $('mapSubtitleText').textContent = '本阶段未单独绘制场景地图，可切换其他阶段查看。';
+    renderMapLegend(null);
+    return;
+  }
+
+  $('mapTitleBadge').textContent = map.title || '场景与地理总览';
+  $('mapSubtitleText').textContent = map.subtitle || '';
+  renderMapLegend(map);
 
   const vb = (map.viewBox || '0 0 1000 620').split(/\s+/).map(Number);
   const mapW = vb[2] || 1000;
@@ -1571,7 +2100,10 @@ function renderMap() {
   rootG.appendChild(pinLayer);
   rootG.appendChild(labelLayer);
 
-  const charsById = new Map((book.characters || []).map((c) => [c.id, c]));
+  const charsById = new Map(getAllBookCharacters(book).map((c) => [c.id, c]));
+  for (const c of view.characters || []) {
+    charsById.set(c.id, c);
+  }
   const locations = map.locations || [];
 
   // 2) 收集固定地理锚点、地名铭牌盒、人物小标签盒，统一做碰撞检测自动错位
@@ -1683,14 +2215,16 @@ function renderMap() {
 
   // 3) 绘制固定地点圆点
   for (const loc of locations) {
+    const customLegend = map.legend?.find((it) => it.type === loc.type);
     const typeMeta = LOCATION_TYPE_META[loc.type] || LOCATION_TYPE_META.landmark;
+    const pinColor = loc.color || map.pinColors?.[loc.type] || customLegend?.color || typeMeta.color;
     const g = svgEl('g', {
       class: 'map-pin-group',
       transform: `translate(${loc.x}, ${loc.y})`,
       'data-loc-id': loc.id,
     });
-    g.appendChild(svgEl('circle', { r: 16, fill: typeMeta.color, opacity: '0.16' }));
-    g.appendChild(svgEl('circle', { r: 8, fill: typeMeta.color, stroke: '#fffaf3', 'stroke-width': '2.5' }));
+    g.appendChild(svgEl('circle', { r: 16, fill: pinColor, opacity: '0.16' }));
+    g.appendChild(svgEl('circle', { r: 8, fill: pinColor, stroke: '#fffaf3', 'stroke-width': '2.5' }));
     g.addEventListener('mouseenter', (evt) => showHoverCard(buildLocationHoverHtml(loc), evt));
     g.addEventListener('mousemove', positionHoverCard);
     g.addEventListener('mouseleave', hideHoverCard);
@@ -1810,9 +2344,11 @@ function applySvgTransform(kind) {
 function fitSvgTransform(kind, contentW, contentH) {
   const vp = $(kind === 'graph' ? 'graphViewport' : 'mapViewport');
   const rect = vp.getBoundingClientRect();
-  const vw = rect.width || 1000;
-  const vh = rect.height || 640;
-  const scale = Math.min((vw - 40) / contentW, (vh - 40) / contentH, 1.12);
+  const vw = Math.max(240, rect.width || 1000);
+  const vh = Math.max(240, rect.height || 640);
+  const pad = vw < 540 ? 16 : 40;
+  const rawScale = Math.min((vw - pad) / contentW, (vh - pad) / contentH, 1.12);
+  const scale = Math.max(0.18, rawScale);
   const x = (vw - contentW * scale) / 2;
   const y = (vh - contentH * scale) / 2;
   if (kind === 'graph') {
@@ -1825,6 +2361,8 @@ function fitSvgTransform(kind, contentW, contentH) {
 
 function bindPanZoom(kind) {
   const vp = $(kind === 'graph' ? 'graphViewport' : 'mapViewport');
+  const MIN_SCALE = 0.18;
+  const MAX_SCALE = 3.2;
   let dragging = false;
   let startX = 0;
   let startY = 0;
@@ -1856,6 +2394,108 @@ function bindPanZoom(kind) {
     vp.classList.remove('dragging');
   });
 
+  // 移动端 / iOS Safari / Pyto 反代单指平移 & 双指捏合缩放
+  let touchMode = null; // 'pan' | 'pinch'
+  let tStartX = 0;
+  let tStartY = 0;
+  let tOriginX = 0;
+  let tOriginY = 0;
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let pinchWorldX = 0;
+  let pinchWorldY = 0;
+
+  const getTouchMidAndDist = (touches) => {
+    const a = touches[0];
+    const b = touches[1];
+    return {
+      cx: (a.clientX + b.clientX) / 2,
+      cy: (a.clientY + b.clientY) / 2,
+      dist: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1,
+    };
+  };
+
+  vp.addEventListener(
+    'touchstart',
+    (e) => {
+      const t = kind === 'graph' ? state.graphTransform : state.mapTransform;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        touchMode = 'pinch';
+        const rect = vp.getBoundingClientRect();
+        const { cx, cy, dist } = getTouchMidAndDist(e.touches);
+        pinchStartDist = dist;
+        pinchStartScale = t.scale;
+        pinchWorldX = (cx - rect.left - t.x) / t.scale;
+        pinchWorldY = (cy - rect.top - t.y) / t.scale;
+      } else if (e.touches.length === 1) {
+        touchMode = 'pan';
+        tStartX = e.touches[0].clientX;
+        tStartY = e.touches[0].clientY;
+        tOriginX = t.x;
+        tOriginY = t.y;
+      }
+    },
+    { passive: false }
+  );
+
+  vp.addEventListener(
+    'touchmove',
+    (e) => {
+      const t = kind === 'graph' ? state.graphTransform : state.mapTransform;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const rect = vp.getBoundingClientRect();
+        const { cx, cy, dist } = getTouchMidAndDist(e.touches);
+        if (touchMode !== 'pinch') {
+          touchMode = 'pinch';
+          pinchStartDist = dist;
+          pinchStartScale = t.scale;
+          pinchWorldX = (cx - rect.left - t.x) / t.scale;
+          pinchWorldY = (cy - rect.top - t.y) / t.scale;
+          return;
+        }
+        const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, pinchStartScale * (dist / pinchStartDist)));
+        t.scale = nextScale;
+        t.x = cx - rect.left - pinchWorldX * nextScale;
+        t.y = cy - rect.top - pinchWorldY * nextScale;
+        applySvgTransform(kind);
+      } else if (touchMode === 'pan' && e.touches.length === 1) {
+        const dx = e.touches[0].clientX - tStartX;
+        const dy = e.touches[0].clientY - tStartY;
+        if (Math.hypot(dx, dy) > 4) {
+          e.preventDefault();
+          t.x = tOriginX + dx;
+          t.y = tOriginY + dy;
+          applySvgTransform(kind);
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  vp.addEventListener('touchend', (e) => {
+    if (e.touches.length === 0) {
+      touchMode = null;
+    } else if (e.touches.length === 1) {
+      const t = kind === 'graph' ? state.graphTransform : state.mapTransform;
+      touchMode = 'pan';
+      tStartX = e.touches[0].clientX;
+      tStartY = e.touches[0].clientY;
+      tOriginX = t.x;
+      tOriginY = t.y;
+    }
+  });
+
+  vp.addEventListener('touchcancel', () => {
+    touchMode = null;
+  });
+
+  // 防止 iOS Safari 原生手势缩放劫持 SVG 区域
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evName) => {
+    vp.addEventListener(evName, (e) => e.preventDefault(), { passive: false });
+  });
+
   vp.addEventListener(
     'wheel',
     (e) => {
@@ -1865,7 +2505,7 @@ function bindPanZoom(kind) {
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.1 : 0.91;
-      const nextScale = Math.min(2.4, Math.max(0.42, t.scale * factor));
+      const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, t.scale * factor));
       const ratio = nextScale / t.scale;
       t.x = mx - (mx - t.x) * ratio;
       t.y = my - (my - t.y) * ratio;
@@ -1880,7 +2520,7 @@ function bindPanZoom(kind) {
     const rect = vp.getBoundingClientRect();
     const cx = rect.width / 2;
     const cy = rect.height / 2;
-    const nextScale = Math.min(2.4, Math.max(0.42, t.scale * factor));
+    const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, t.scale * factor));
     const ratio = nextScale / t.scale;
     t.x = cx - (cx - t.x) * ratio;
     t.y = cy - (cy - t.y) * ratio;
@@ -1903,15 +2543,31 @@ function bindPanZoom(kind) {
 function renderRoster() {
   const book = state.activeBook;
   if (!book) return;
-  $('rosterBookTitle').textContent = `《${book.title}》人物速查表`;
-  $('rosterReadingTips').textContent = book.readingTips || book.summary || '';
+  const view = getEffectiveBookView(book);
+  const hasStages = view.hasStages;
+
+  const scopeWrap = $('rosterScopePills');
+  if (scopeWrap) {
+    scopeWrap.hidden = !hasStages;
+    scopeWrap.querySelectorAll('.sort-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.rosterScope === state.rosterScope);
+    });
+  }
+
+  const useStageScope = hasStages && state.rosterScope === 'stage';
+  $('rosterBookTitle').textContent = useStageScope
+    ? `《${book.title}》人物速查表 · ${view.stage?.name || `阶段 ${view.stageIndex + 1}`}`
+    : `《${book.title}》人物速查表`;
+  $('rosterReadingTips').textContent =
+    (useStageScope && view.stage?.summary) || book.readingTips || book.summary || '';
 
   const q = ($('rosterSearchInput').value || '').trim().toLowerCase();
   const container = $('rosterGroups');
-  const factions = book.factions || [];
-  const chars = (book.characters || []).filter((c) => {
+  const factions = useStageScope ? view.factions : getAllBookFactions(book);
+  const rawChars = useStageScope ? view.characters : getAllBookCharacters(book);
+  const chars = rawChars.filter((c) => {
     if (!q) return true;
-    return [c.name, c.shortName, c.originalName, c.role, c.memoryHook, ...(c.aliases || [])]
+    return [c.name, c.shortName, c.originalName, c.role, c.memoryHook, c.stageBadge, ...(c.aliases || [])]
       .filter(Boolean)
       .join(' ')
       .toLowerCase()
@@ -1980,16 +2636,30 @@ function switchAdminTab(tab) {
   if (tab === 'ai-create') updateGeneratedPrompt();
 }
 
-function buildExternalBookPrompt({ title, translator, author, includeMap, coverStyle = 'pixel', extraNotes }) {
+function buildExternalBookPrompt({
+  title,
+  translator,
+  author,
+  includeMap,
+  coverStyle = 'pixel',
+  graphMode = 'auto',
+  extraNotes,
+}) {
   const bookTitle = title || '《请填入书名》';
   const transText = translator || '通行经典中译本（若为中文原著请留空）';
   const authorText = author || '请自动补全作者';
+  const isForceStages = graphMode === 'stages';
+  const isForceSingle = graphMode === 'single';
+  const isAutoMode = !isForceStages && !isForceSingle;
+
   const mapRequirement = includeMap
-    ? `是：请梳理书中最关键、最有空间脉络的场景地点，并务必编写精美的复古手绘风 \`backgroundSvg\`（使用 \`viewBox="0 0 1000 620"\`，包含双线边框、地形/河流/海域/道路或建筑区块、区域中文标注、指南针；线条和文字色优先用 \`var(--border-strong)\` / \`var(--text-muted)\` / \`var(--text-main)\` 以兼容浅色与夜间模式；地点坐标 x 在 140–860、y 在 120–520 之间分散不重叠）。`
+    ? isForceStages
+      ? `是（随阶段演化）：每个阶段均可配置专属 \`map\`（包括不同的 \`style\` 视觉风格：\`parchment\` / \`bronze\` / \`imperial\` / \`mist\` / \`warfare\` / \`blueprint\`、可选自定义 \`legend\` 图例、专属手绘风 \`backgroundSvg\` 与 \`locations\`；使用 \`viewBox="0 0 1000 620"\`，线条与文字优先用 \`var(--border-strong)\` / \`var(--text-muted)\` / \`var(--text-main)\` 以兼容浅色与夜间模式；坐标 x 在 120–880、y 在 110–520 之间分散不重叠）。`
+      : `是：请梳理书中最关键、最有空间脉络的场景地点，并务必编写精美的复古手绘风 \`backgroundSvg\`（使用 \`viewBox="0 0 1000 620"\`，包含双线边框、地形/河流/海域/道路或建筑区块、区域中文标注、指南针；线条和文字色优先用 \`var(--border-strong)\` / \`var(--text-muted)\` / \`var(--text-main)\` 以兼容浅色与夜间模式；地点坐标 x 在 140–860、y 在 120–520 之间分散不重叠；若启用多阶段 \`stages\`，则可在各阶段内分别定制 \`map\` 与视觉 \`style\`）。`
     : '否（省略 map 字段）';
 
   const coverReqMap = {
-    pixel: '像素风（type: "pixel"）：绘制一张 15列×20行（经典 3:4 书封比例）的像素画封面（palette 放单字符调色板，grid 放 20 行长度为 15 的字符串，用 "." 表示透明底色），紧扣本书最具代表性的意象（如建筑剪影、夕阳、帆船、月亮等），色彩复古协调。',
+    pixel: '像素风（type: "pixel"）：绘制一张 15列×20行（经典 3:4 书封比例）的像素画封面（palette 放单字符调色板，grid 放 20 行长度为 15 的字符串，用 "." 表示透明底色），紧扣本书最具代表性的意象（如建筑剪影、竹简、玉玺、夕阳、帆船、月亮等），色彩复古协调。',
     vector: '矢量风（type: "vector"）：提供 viewBox="0 0 120 160"（经典 3:4 书封比例）、bg 底色与精简典雅的 svg 矢量图形标签（path/rect/circle/polygon 等），突出本书核心视觉意象。',
     image: 'Base64 图片（type: "image"）：在 cover.data 中提供完整的 3:4 比例 "data:image/png;base64,..." 或 "data:image/jpeg;base64,..." 图片数据（若当前无法生成位图，可改用 pixel 或省略 cover 由系统文字封面兜底）。',
     text: '仅文字封面兜底（省略 cover 字段即可，系统会自动用 themeColor 生成典雅文字封面）。',
@@ -2000,7 +2670,7 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, coverS
     pixel: `
   "cover": {
     "type": "pixel",
-    "bg": "#3A201A",
+    "bg": "${isForceStages ? '#2B1E16' : '#3A201A'}",
     "palette": {
       ".": "transparent",
       "s": "#D96B43",
@@ -2049,6 +2719,199 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, coverS
   };
   const coverExample = coverExampleMap[coverStyle] ?? coverExampleMap.pixel;
 
+  if (isForceStages) {
+    const stage1MapEx = includeMap
+      ? `,
+      "map": {
+        "title": "战国七雄与秦灭六国形势图",
+        "subtitle": "三家分晋 · 函谷关攻防 · 长平与巨鹿决战",
+        "style": "bronze",
+        "viewBox": "0 0 1000 620",
+        "legend": [
+          { "type": "city", "label": "诸侯都城", "color": "#8C3B2B" },
+          { "type": "landmark", "label": "关隘/决战场", "color": "#B07D2B" },
+          { "type": "region", "label": "势力核心区", "color": "#4E6E58" }
+        ],
+        "backgroundSvg": "<rect x='18' y='18' width='964' height='584' rx='18' fill='none' stroke='var(--border-strong)' stroke-width='1.5'/><path d='M 110 210 Q 320 175 560 225 T 890 215' fill='none' stroke='#5A8AA8' stroke-width='5' opacity='0.35'/><text x='230' y='290' font-family='serif' font-size='14' fill='#8C3B2B' opacity='0.75'>关中 · 秦国核心</text>",
+        "locations": [
+          {
+            "id": "xianyang",
+            "name": "咸阳",
+            "type": "city",
+            "x": 280,
+            "y": 320,
+            "memoryHook": "秦孝公迁都于此，商鞅变法与秦统六国的权力中枢。",
+            "description": "位于渭水北岸，背倚高原、东出函谷关，是秦国称霸天下的大本营。",
+            "spoiler": "秦亡后项羽入关焚毁阿房与咸阳宫。",
+            "characters": ["qin-shihuang", "liu-bang", "xiang-yu"]
+          }
+        ]
+      }`
+      : '';
+
+    const stage2MapEx = includeMap
+      ? `,
+      "map": {
+        "title": "两汉疆域与三国赤壁形势图",
+        "subtitle": "楚汉定鼎长安 · 河西丝路 · 官渡与赤壁三分",
+        "style": "imperial",
+        "viewBox": "0 0 1000 620",
+        "legend": [
+          { "type": "city", "label": "帝都/重镇", "color": "#9B2226" },
+          { "type": "landmark", "label": "转折战役地", "color": "#C47D22" },
+          { "type": "region", "label": "边疆/割据区", "color": "#2E6B5E" }
+        ],
+        "backgroundSvg": "<rect x='18' y='18' width='964' height='584' rx='18' fill='none' stroke='var(--border-strong)' stroke-width='1.5'/><path d='M 95 405 Q 340 375 590 420 T 885 385' fill='none' stroke='#4A7E9E' stroke-width='6' opacity='0.35'/><text x='560' y='465' font-family='serif' font-size='14' fill='#2E6B5E' opacity='0.75'>江东 · 孙吴水师</text>",
+        "locations": [
+          {
+            "id": "changan-han",
+            "name": "长安（西汉京师）",
+            "type": "city",
+            "x": 310,
+            "y": 295,
+            "memoryHook": "刘邦定鼎关中所建大汉首善之区，丝绸之路起点。",
+            "description": "与旧都咸阳隔渭水相望，未央宫与长乐宫见证大汉四百年开端。",
+            "spoiler": "东汉迁都洛阳后，董卓乱政曾挟献帝西迁长安。",
+            "characters": ["liu-bang"]
+          }
+        ]
+      }`
+      : '';
+
+    return `你是一位精通历史编年、宏大史诗与复杂多线叙事的阅读导览专家。请为 BookHelper（书海人物志）生成一本**防剧透 + 多阶段演进（stages）协同工作**的书籍图谱 JSON 数据，让我直接一键导入网页查看。
+
+【目标书籍】
+- 书名：${bookTitle}
+- 指定译本/译者：${transText}
+- 作者：${authorText}
+- 演进策略：叠加多阶段演进（stages，3 个及以上阶段），并与「防剧透开关」协同共存（绝不互斥）
+- 书本封面风格：${coverRequirement}
+- 是否生成场景/地图总览：${mapRequirement}
+- 额外要求：${extraNotes || '请按原著最清晰的时代/卷次/剧情阶段拆分为 3–6 个阶段；每个阶段聚焦核心人物（12–18 人），确保图谱清爽不拥挤，同时通过跨阶段人物体现阵营与身份的动态变化，并在阶段内部继续做好防剧透控制。'}
+
+【核心编写准则（防剧透与阶段演进协同）】
+1. **防剧透与阶段演进不互斥（双层协同）**：
+   - **宏观按阶段演进（\`stages\`）**：当不同阶段的人物出场、阵营归属、敌友关系、场景格局与视觉风格发生大跨度变化时，用多个阶段分别绘制。
+   - **微观靠防剧透微调（\`spoiler\`）**：每个阶段内部依然严格执行防剧透——基础 \`role / memoryHook / bio / description\` 不剧透后期大反转，转折结局写入 \`spoiler\` 文本；阶段内的后期反转/背叛连线标 \`"spoiler": true\`；人物也可附加可选 \`spoilerRole / spoilerBadge / spoilerFaction\`（仅关闭防剧透时显现）；若某整个后期阶段本身属于剧透，可给该阶段标 \`"spoiler": true\` 与 \`"safeName"\`。
+2. **顶层人物总库 + 阶段增量演进**：
+   - 顶层 \`characters\` 存放全书所有人物的基础档案，方便全书速查与阅读笔记跨阶段同步。
+   - \`stages\` 数组支持任意多个阶段（推荐 3–6 个），每个阶段均可独立定义：
+     - \`factions\`：本阶段专属阵营列表（朝代/势力/组织名、配色、简介可完全重画）。
+     - \`characters\`：本阶段出场人物列表——可写人物 \`"id"\` 字符串，或覆盖对象 \`{ "id": "...", "faction": "新阵营id", "role": "新身份", "stageBadge": "称帝/反目", "spoilerRole": "可选剧透身份", "spoilerBadge": "可选剧透角标", "pos": { "x": 40, "y": 50 }, "memoryHook": "本阶段专属记忆点", "locations": [...] }\`，未列入本阶段的人物自动隐藏。
+     - \`relations\`：本阶段专属关系连线（同一对人物跨阶段可从「盟友」变为「死敌」；阶段内反转关系标 \`"spoiler": true\`）。
+     - \`map\`：本阶段专属场景与地图（支持切换 \`style\`：\`parchment\` 古纸 / \`bronze\` 青铜竹简 / \`imperial\` 汉唐金印 / \`mist\` 烟雨山水 / \`warfare\` 烽烟残卷 / \`blueprint\` 靛青蓝图；支持自定义 \`legend\`、全新 \`backgroundSvg\` 与 \`locations\`）。
+3. **排版坐标清晰**：每个阶段内的人物 \`pos: { "x": 10-90, "y": 14-88 }\` 按本阶段阵营聚拢排布、节点留足间距不重叠。
+4. **纯净输出**：只输出一个合法的 \`\`\`json 代码块，不要输出代码块之外的多余解释。
+
+【高质量参考范例（节选自《资治通鉴》：多阶段 + 防剧透协同）】
+\`\`\`json
+{
+  "id": "zizhi-tongjian",
+  "title": "资治通鉴",
+  "originalTitle": "",
+  "author": "司马光 等",
+  "translator": "",
+  "publisher": "中华书局",
+  "themeColor": "#7B2D26",${coverExample}
+  "era": "前403年–959年 · 上起战国三家分晋，下迄五代后周显德六年",
+  "summary": "中国第一部编年体通史巨著，跨越一千三百六十二年、十六个朝代，以“鉴于往事，有资于治道”为主旨，全景呈现历代兴衰成败与政治军事博弈。",
+  "readingTips": "本书跨度极大，建议点击顶部「阶段演进」按时代切换；同一人物会随阶段切换阵营与身份，同时右上角「防剧透开关」在各阶段内依然可微调反转关系线与剧透角标。",
+  "factions": [
+    { "id": "qin-empire", "name": "秦国与秦帝国", "color": "#3D3B38", "bg": "rgba(61, 59, 56, 0.08)", "description": "商鞅变法至始皇一统天下" },
+    { "id": "anti-qin", "name": "秦末反秦义军", "color": "#B84A39", "bg": "rgba(184, 74, 57, 0.08)", "description": "陈胜吴广揭竿而起，楚汉英豪并起灭秦" }
+  ],
+  "characters": [
+    {
+      "id": "qin-shihuang",
+      "name": "嬴政（秦始皇）",
+      "shortName": "秦始皇",
+      "aliases": ["秦王政", "始皇帝"],
+      "faction": "qin-empire",
+      "role": "统一六国的始皇帝",
+      "importance": 3,
+      "memoryHook": "横扫六合、书同文车同轨、首创皇帝与郡县制的千古一帝。",
+      "bio": "十三岁即秦王位，亲政后重用李斯、王翦等人十年间灭六国，结束数百年分裂格局。",
+      "spoiler": "晚年焚书坑儒、大兴土木，病逝沙丘后赵高李斯矫诏立胡亥，大秦二世而亡。",
+      "pos": { "x": 42, "y": 32 }
+    },
+    {
+      "id": "liu-bang",
+      "name": "刘邦（汉高祖）",
+      "shortName": "刘邦",
+      "aliases": ["沛公", "汉王", "汉高祖"],
+      "faction": "anti-qin",
+      "role": "沛公 · 反秦义军领袖",
+      "importance": 3,
+      "memoryHook": "出身泗水亭长，豁达大度、极善知人善任的布衣逆袭者。",
+      "bio": "早年为沛县亭长，秦末起兵响应反秦大潮，率军率先西入关中并约法三章。",
+      "spoiler": "在楚汉争霸中凭张良、萧何、韩信之助反败为胜，垓下围歼项羽，建立大汉王朝。",
+      "pos": { "x": 76, "y": 66 }
+    },
+    {
+      "id": "xiang-yu",
+      "name": "项羽（西楚霸王）",
+      "shortName": "项羽",
+      "aliases": ["项籍", "西楚霸王"],
+      "faction": "anti-qin",
+      "role": "楚军统帅 · 巨鹿破秦主力",
+      "importance": 3,
+      "memoryHook": "力能扛鼎、破釜沉舟的天才战神，却刚愎自用、重旧贵族秩序。",
+      "bio": "楚国名将项燕之孙，巨鹿之战以少胜多击溃秦军主力，成为秦末群雄事实上的盟主。",
+      "spoiler": "鸿门宴放走刘邦后陷入长期拉锯，最终四面楚歌、自刎乌江。",
+      "pos": { "x": 76, "y": 38 }
+    }
+  ],
+  "relations": [],
+  "stages": [
+    {
+      "id": "stage-warring-qin",
+      "name": "战国争雄与秦一统",
+      "era": "前403–前206年",
+      "summary": "三家分晋开启战国，秦以法家崛起一统六国，末年楚汉联手推翻暴秦。",
+      "themeColor": "#7B5B3A",
+      "canvasStyle": "bronze",
+      "factions": [
+        { "id": "qin-empire", "name": "秦国霸业", "color": "#3D3B38", "bg": "rgba(61, 59, 56, 0.08)", "description": "变法强兵、横扫六合的关中帝国" },
+        { "id": "anti-qin", "name": "秦末反秦义军", "color": "#B84A39", "bg": "rgba(184, 74, 57, 0.08)", "description": "并肩伐秦的关东豪杰" }
+      ],
+      "characters": [
+        { "id": "qin-shihuang", "faction": "qin-empire", "pos": { "x": 30, "y": 42 }, "locations": ["xianyang"] },
+        { "id": "xiang-yu", "faction": "anti-qin", "role": "楚军统帅 · 破釜沉舟", "pos": { "x": 70, "y": 32 }, "locations": ["xianyang"] },
+        { "id": "liu-bang", "faction": "anti-qin", "role": "沛公 · 约法三章", "pos": { "x": 70, "y": 64 }, "locations": ["xianyang"] }
+      ],
+      "relations": [
+        { "from": "xiang-yu", "to": "liu-bang", "label": "反秦盟友·怀王之约", "type": "ally", "bidirectional": true, "spoiler": false },
+        { "from": "xiang-yu", "to": "liu-bang", "label": "鸿门暗流·反目伏笔", "type": "rival", "bidirectional": true, "spoiler": true },
+        { "from": "xiang-yu", "to": "qin-shihuang", "label": "掘墓灭秦", "type": "rival", "bidirectional": false, "spoiler": false }
+      ]${stage1MapEx}
+    },
+    {
+      "id": "stage-han-three-kingdoms",
+      "name": "大汉兴衰与三国鼎立",
+      "era": "前206–280年",
+      "summary": "刘邦与项羽反目成仇，大汉建基长安；数百年后群雄并起，天下三分。",
+      "themeColor": "#9B2226",
+      "canvasStyle": "imperial",
+      "factions": [
+        { "id": "han-dynasty", "name": "大汉王朝", "color": "#9B2226", "bg": "rgba(155, 34, 38, 0.08)", "description": "定鼎长安、开疆拓土的大一统帝国" },
+        { "id": "chu-rival", "name": "西楚霸王", "color": "#4A3F55", "bg": "rgba(74, 63, 85, 0.08)", "description": "分封十八路诸侯的西楚阵营" }
+      ],
+      "characters": [
+        { "id": "liu-bang", "faction": "han-dynasty", "role": "汉高祖 · 开国帝王", "stageBadge": "称帝建汉", "pos": { "x": 32, "y": 46 }, "locations": ["changan-han"] },
+        { "id": "xiang-yu", "faction": "chu-rival", "role": "西楚霸王 · 楚汉决战", "stageBadge": "盟友反目", "pos": { "x": 72, "y": 46 } }
+      ],
+      "relations": [
+        { "from": "liu-bang", "to": "xiang-yu", "label": "楚汉争霸·垓下决战", "type": "rival", "bidirectional": true, "spoiler": false }
+      ]${stage2MapEx}
+    }
+  ]
+}
+\`\`\`
+
+（说明：relations 的 type 可选值为 family / marriage / love / friend / rival / servant / ally；locations 的 type 可选值为 estate / city / landmark / region；stage 的 canvasStyle 与 map.style 可选 parchment / bronze / imperial / mist / warfare / blueprint；importance 为 1/2/3。）
+现在请严格按以上标准，为《${title || '目标书籍'}》输出完整的 \`\`\`json 代码块：`;
+  }
+
   const mapExample = includeMap
     ? `,
   "map": {
@@ -2073,12 +2936,25 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, coverS
   }`
     : '';
 
+  const stageStrategyLine = isAutoMode
+    ? '防剧透为基础必选；阶段演进（stages）与防剧透不互斥，但**仅在阶段较多（通常 ≥ 3 个）且不同阶段人物出场/阵营/关系/场景变化极大时**才叠加启用；普通书籍默认单图 + 防剧透微调即可'
+    : '仅单图结构 + 防剧透开关微调（本次不拆分 stages）';
+
+  const stageRuleBlock = isAutoMode
+    ? `6. **何时叠加「多阶段演进 (\`stages\`)」（与防剧透共存，不互斥）**：
+   - **默认不启用 \`stages\`**：绝大多数小说、传记、社科书人物与场景主体稳定，仅用单图 + \`relations[].spoiler: true\`（及可选人物 \`spoilerRole / spoilerBadge / spoilerFaction\`）通过防剧透开关微调即可，切勿画蛇添足强拆阶段。
+   - **仅当阶段较多（≥ 3 个）且不同阶段变化极大时启用 \`stages\`**（如《资治通鉴》《三体》《冰与火之歌》等跨朝代/多纪元巨著）：在保留顶层 \`characters\` 总库与严格防剧透的前提下，额外增加 \`stages\` 数组，允许每个阶段独立变更 \`factions\`（阵营）、\`characters\`（出场名单与跨阶段 \`faction / role / stageBadge / pos\` 覆盖）、\`relations\`（含阶段内 \`spoiler: true\` 反转线）以及 \`map\`（专属 \`style\` 风格：\`parchment / bronze / imperial / mist / warfare / blueprint\`、\`legend\`、\`backgroundSvg\`、\`locations\`）。
+   - 《资治通鉴》\`stages\` 结构简例（仅在满足上述条件时叠加）：
+     \`"stages": [{ "id": "stage-1", "name": "战国争雄与秦一统", "era": "前403–前206年", "themeColor": "#7B5B3A", "canvasStyle": "bronze", "factions": [...], "characters": ["qin-shihuang", { "id": "liu-bang", "faction": "anti-qin", "role": "沛公", "pos": { "x": 70, "y": 64 } }], "relations": [{ "from": "xiang-yu", "to": "liu-bang", "label": "反秦盟友", "type": "ally", "spoiler": false }, { "from": "xiang-yu", "to": "liu-bang", "label": "鸿门暗流", "type": "rival", "spoiler": true }], "map": { "title": "...", "style": "bronze", "backgroundSvg": "...", "locations": [...] } }]\``
+    : '6. **保持单图结构**：本次不要拆分 `stages`，仅通过防剧透字段（`spoiler` 文本、`relations[].spoiler: true` 以及可选的 `spoilerRole / spoilerBadge`）微调展示即可。';
+
   return `你是一位精通世界文学与不同中译本差异的阅读导览专家。请为 BookHelper（书海人物志）生成一本完整的书籍图谱 JSON 数据，让我直接一键导入网页查看。
 
 【目标书籍】
 - 书名：${bookTitle}
 - 指定译本/译者：${transText}
 - 作者：${authorText}
+- 防剧透与阶段策略：${stageStrategyLine}
 - 书本封面风格：${coverRequirement}
 - 是否生成场景/地图总览：${mapRequirement}
 - 额外要求：${extraNotes || '人物与阵营不硬性限制数量，核心标准是「足够重要、对理清剧情与克服人名混乱有帮助」，宁精勿滥。'}
@@ -2086,12 +2962,13 @@ function buildExternalBookPrompt({ title, translator, author, includeMap, coverS
 【核心编写准则】
 1. 译名严格统一：所有人物名与地名必须严格遵循指定译本；可在 aliases 中附上外文原名、小名、外号或常见旧译，方便读者对照。
 2. 人物与阵营以“重要度”为准：不限数量，但必须覆盖所有推动主线或极易混淆的关键角色与家族/阵营；不堆砌无关龙套。
-3. 严格防剧透：role、memoryHook、bio、description 绝对不能剧透结局或后期反转；重大转折与结局统一写入 spoiler 字段；后期才发生的剧透关系请标注 "spoiler": true。
+3. **严格防剧透（始终必选）**：role、memoryHook、bio、description 绝对不能剧透结局或后期反转；重大转折与结局统一写入 spoiler 字段；后期才发生的剧透关系请标注 \`"spoiler": true\`（防剧透模式下自动隐藏，关闭后显现）；若某角色后期阵营/身份有剧透级反转，也可附加可选 \`spoilerRole / spoilerBadge / spoilerFaction\`。
 4. 排版坐标清晰：为每位人物提供合理的 pos: { "x": 12-88, "y": 16-86 }（百分比坐标），同一阵营聚拢在同一区块、节点之间留足间距避免卡片重叠，主角放画布中段便于连线辐射。
 5. 场景地图精美化（如启用地图）：请参考下方范例中的 \`backgroundSvg\`，结合本书真实地理或建筑格局绘制简洁典雅的矢量底图（边框、河流/海湾/道路、区域色块、地名文字与指南针），让读者打开一目了然。
-6. 纯净输出：只输出一个合法的 \`\`\`json 代码块，不要输出代码块之外的多余解释。
+${stageRuleBlock}
+7. 纯净输出：只输出一个合法的 \`\`\`json 代码块，不要输出代码块之外的多余解释。
 
-【高质量参考范例（节选自《飘》李美华译本）】
+【标准单图参考范例（节选自《飘》李美华译本）】
 \`\`\`json
 {
   "id": "gone-with-the-wind-lmh",
@@ -2156,6 +3033,7 @@ function updateGeneratedPrompt() {
     author: $('aiAuthor')?.value.trim() || '',
     includeMap: $('aiIncludeMap')?.checked ?? true,
     coverStyle: $('aiCoverStyle')?.value || 'pixel',
+    graphMode: $('aiGraphMode')?.value || 'auto',
     extraNotes: $('aiExtraNotes')?.value.trim() || '',
   });
 }
@@ -2213,13 +3091,24 @@ function updateImportPreview() {
     }
     const existingTitles = new Set(state.books.map((b) => b.title));
     const willRename = existingTitles.has(String(book.title).trim());
+    const stageCount = Array.isArray(book.stages) ? book.stages.length : 0;
+    const totalRelCount =
+      stageCount > 0
+        ? book.stages.reduce((acc, s) => acc + (Array.isArray(s.relations) ? s.relations.length : 0), 0) ||
+          book.relations?.length ||
+          0
+        : book.relations?.length || 0;
+    const locSet = new Set((book.map?.locations || []).map((l) => l.id));
+    if (stageCount > 0) {
+      book.stages.forEach((s) => (s.map?.locations || []).forEach((l) => l?.id && locSet.add(l.id)));
+    }
     btn.disabled = false;
     preview.innerHTML = `✅ 已自动识别：<strong>《${escapeHtml(book.title)}》</strong>${
       book.translator ? `（${escapeHtml(book.translator)}译本）` : ''
-    }${book.author ? ` · ${escapeHtml(book.author)}` : ''} — <strong>${
-      book.characters?.length || 0
-    }</strong> 位人物、<strong>${book.relations?.length || 0}</strong> 条关系${
-      book.map?.locations?.length ? `、<strong>${book.map.locations.length}</strong> 处场景` : ''
+    }${book.author ? ` · ${escapeHtml(book.author)}` : ''} — ${
+      stageCount > 0 ? `<strong>${stageCount}</strong> 个演化阶段、` : ''
+    }<strong>${book.characters?.length || 0}</strong> 位人物、<strong>${totalRelCount}</strong> 条关系${
+      locSet.size ? `、<strong>${locSet.size}</strong> 处场景` : ''
     }。${willRename ? '<br>ℹ️ 书架中已有同名书籍，导入时将自动重命名为「书名（2）」「（3）」等。' : ''}`;
   } catch (err) {
     btn.disabled = true;
@@ -2355,11 +3244,24 @@ function bindEvents() {
     state.spoilerGuard = !state.spoilerGuard;
     updateSpoilerGuardUI();
     if (state.route === 'book') {
+      renderStageSwitcher();
       if (state.bookTab === 'graph') renderGraph();
+      if (state.bookTab === 'map') renderMap();
+      if (state.bookTab === 'roster') renderRoster();
       if (state.selectedEntity?.type === 'character') openCharacterDrawer(state.selectedEntity.id, state.drawerEditMode);
       if (state.selectedEntity?.type === 'location') openLocationDrawer(state.selectedEntity.id, state.drawerEditMode);
     }
     showToast(state.spoilerGuard ? '已开启防剧透模式' : '已关闭防剧透模式（将直接展示剧透内容）');
+  });
+
+  $('stagePrevBtn')?.addEventListener('click', () => switchStage(state.activeStageIndex - 1));
+  $('stageNextBtn')?.addEventListener('click', () => switchStage(state.activeStageIndex + 1));
+
+  document.querySelectorAll('#rosterScopePills .sort-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.rosterScope = btn.dataset.rosterScope;
+      renderRoster();
+    });
   });
 
   document.querySelectorAll('#bookViewTabs .tab-pill').forEach((btn) => {
@@ -2406,6 +3308,7 @@ function bindEvents() {
   });
   $('aiIncludeMap').addEventListener('change', updateGeneratedPrompt);
   $('aiCoverStyle')?.addEventListener('change', updateGeneratedPrompt);
+  $('aiGraphMode')?.addEventListener('change', updateGeneratedPrompt);
   $('btnCopyPrompt').addEventListener('click', () => {
     updateGeneratedPrompt();
     copyTextToClipboard($('generatedPromptBox').value, '已复制外部 AI 建书提示词！直接粘贴给任意 AI 即可');
@@ -2459,7 +3362,15 @@ function bindEvents() {
   $('btnCopyEnrichPrompt').addEventListener('click', () => {
     const jsonText = $('bookJsonEditor').value.trim();
     if (!jsonText) return;
-    const prompt = `请帮我补充完善以下 BookHelper 书籍 JSON（例如补全遗漏的重要配角、关系连线或场景细节）。请严格保持原有译本译名、原有 id 与 JSON 结构不变，并遵守防剧透原则（剧透放 spoiler 字段）。只输出更新后的完整 \`\`\`json 代码块：\n\n\`\`\`json\n${jsonText}\n\`\`\``;
+    let hasStages = false;
+    try {
+      const parsed = JSON.parse(jsonText);
+      hasStages = Array.isArray(parsed.stages) && parsed.stages.length > 0;
+    } catch {}
+    const stageHint = hasStages
+      ? '本书已启用多阶段演进（stages）并与防剧透机制共存，请保持各阶段的阵营、出场人物、关系、场景样式及阶段内防剧透标记（spoiler / spoilerRole / spoilerBadge）完整协调。'
+      : '请保持单图防剧透结构，仅在阶段较多且不同阶段阵营/人物/场景变化极大时才考虑新增 stages；常规补充只需通过 spoiler 字段微调即可。';
+    const prompt = `请帮我补充完善以下 BookHelper 书籍 JSON（例如补全遗漏的重要配角、关系连线或场景细节）。请严格保持原有译本译名、原有 id 与 JSON 结构不变，${stageHint}并遵守防剧透原则（剧透放 spoiler 字段）。只输出更新后的完整 \`\`\`json 代码块：\n\n\`\`\`json\n${jsonText}\n\`\`\``;
     copyTextToClipboard(prompt, '已复制「AI 补全此书」提示词！');
   });
 
@@ -2497,6 +3408,9 @@ function bindEvents() {
 async function init() {
   applyTheme(state.theme);
   updateSpoilerGuardUI();
+  if (window.innerWidth <= 820) {
+    $('sidebar')?.classList.add('collapsed');
+  }
   bindEvents();
   await loadBooks();
   switchRoute('shelf');

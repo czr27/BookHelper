@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>BookHelper · 书海人物志</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -155,6 +155,23 @@
 
       <!-- 视图 2：单本书阅读图谱 -->
       <main class="view-container book-workspace" id="viewBook" hidden>
+        <!-- 多阶段演进切换条（仅复杂多阶段书籍自动显示） -->
+        <div class="stage-switcher-bar" id="stageSwitcherBar" hidden>
+          <div class="stage-switcher-row">
+            <div class="stage-switcher-label">
+              <span class="stage-badge-icon">⏳</span>
+              <span>阶段演进</span>
+            </div>
+            <button class="icon-btn small stage-nav-btn" id="stagePrevBtn" title="上一阶段" aria-label="上一阶段">◀</button>
+            <div class="stage-pills-track" id="stagePillsTrack"></div>
+            <button class="icon-btn small stage-nav-btn" id="stageNextBtn" title="下一阶段" aria-label="下一阶段">▶</button>
+          </div>
+          <div class="stage-meta-strip" id="stageMetaStrip" hidden>
+            <span class="stage-era-pill" id="stageEraPill"></span>
+            <span class="stage-summary-text" id="stageSummaryText"></span>
+          </div>
+        </div>
+
         <!-- 子视图 A：人物关系图 -->
         <section class="canvas-stage" id="subviewGraph">
           <div class="stage-toolbar">
@@ -213,7 +230,7 @@
             <svg id="mapSvg" width="100%" height="100%"></svg>
           </div>
 
-          <div class="stage-legend">
+          <div class="stage-legend" id="mapLegend">
             <span class="legend-item"><i class="pin-dot estate"></i>庄园/宅邸</span>
             <span class="legend-item"><i class="pin-dot city"></i>城镇/都会</span>
             <span class="legend-item"><i class="pin-dot landmark"></i>地标/街道</span>
@@ -229,11 +246,17 @@
               <h2 class="serif-heading" id="rosterBookTitle">人物速查表</h2>
               <p class="muted-text" id="rosterReadingTips"></p>
             </div>
-            <div class="search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-              <input type="text" id="rosterSearchInput" placeholder="按人名、身份或特征筛选..." />
+            <div class="roster-header-actions">
+              <div class="sort-pills" id="rosterScopePills" hidden>
+                <button class="sort-pill active" data-roster-scope="stage">当前阶段</button>
+                <button class="sort-pill" data-roster-scope="all">全书人物</button>
+              </div>
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="rosterSearchInput" placeholder="按人名、身份或特征筛选..." />
+              </div>
             </div>
           </div>
           <div class="roster-groups" id="rosterGroups"></div>
@@ -286,6 +309,14 @@
                 </div>
                 <div class="form-grid-2">
                   <label class="field">
+                    <span>阶段演进策略（与防剧透共存）</span>
+                    <select class="field-select" id="aiGraphMode">
+                      <option value="auto" selected>智能按需（默认单图；仅阶段多且变化大时叠加 stages）</option>
+                      <option value="single">仅单图（仅用防剧透微调，不拆阶段）</option>
+                      <option value="stages">叠加多阶段演进（3+ 阶段，同时保留防剧透）</option>
+                    </select>
+                  </label>
+                  <label class="field">
                     <span>封面风格（AI 生成）</span>
                     <select class="field-select" id="aiCoverStyle">
                       <option value="pixel" selected>像素风</option>
@@ -294,21 +325,21 @@
                       <option value="text">仅文字封面兜底</option>
                     </select>
                   </label>
-                  <label class="checkbox-field" style="align-self:end;padding-bottom:10px;">
-                    <input type="checkbox" id="aiIncludeMap" checked />
-                    <span>同时生成「场景与地图总览」</span>
-                  </label>
                 </div>
                 <div class="form-grid-2">
                   <label class="field">
                     <span>作者（选填）</span>
                     <input type="text" id="aiAuthor" placeholder="可留空，让 AI 自动补全" />
                   </label>
-                  <label class="field">
-                    <span>额外要求（选填）</span>
-                    <input type="text" id="aiExtraNotes" placeholder="例如：重点区分同名人；配手绘风地图" />
+                  <label class="checkbox-field" style="align-self:end;padding-bottom:10px;">
+                    <input type="checkbox" id="aiIncludeMap" checked />
+                    <span>同时生成「场景与地图总览」</span>
                   </label>
                 </div>
+                <label class="field">
+                  <span>额外要求（选填）</span>
+                  <input type="text" id="aiExtraNotes" placeholder="例如：重点区分同名人；配手绘风地图；或指定阶段划分方式" />
+                </label>
                 <label class="field">
                   <span>生成的提示词（复制发给 DeepSeek / ChatGPT / Claude / Kimi 等任意 AI）</span>
                   <textarea class="code-editor prompt-box" id="generatedPromptBox" readonly></textarea>
